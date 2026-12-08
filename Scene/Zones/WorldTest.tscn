@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://djcyvq02nl216" path="res://Scripts/World3D/world3D.gd" id="1_0mra5"]
 [ext_resource type="Texture2D" uid="uid://jowkedgx35g5" path="res://Graphics/World3D/_f.png" id="1_a6jsl"]
 [ext_resource type="AudioStream" uid="uid://v1ed2ymggt61" path="res://Audio/Soundtrack/Sonic World.ogg" id="2_21u7o"]
+[ext_resource type="Texture2D" uid="uid://ecm4d6tqmgj7" path="res://Models/Tex/49.png" id="4_fjdrd"]
+[ext_resource type="PackedScene" uid="uid://gibwd6wtsqp6" path="res://Entitites3D/WorldTest/3d_map_player.tscn" id="5_iex7x"]
+[ext_resource type="PackedScene" uid="uid://63e2h7q7su5r" path="res://Entitites3D/monitor_Object.tscn" id="7_1lqp6"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_wfcgl"]
 panorama = ExtResource("1_a6jsl")
@@ -23,6 +26,12 @@ volumetric_fog_density = 1.0
 volumetric_fog_length = 48.41
 volumetric_fog_ambient_inject = 0.61
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60ke6"]
+shading_mode = 0
+albedo_texture = ExtResource("4_fjdrd")
+uv1_triplanar = true
+texture_filter = 0
+
 [node name="WorldTest" type="Node3D" unique_id=507816604]
 process_mode = 1
 script = ExtResource("1_0mra5")
@@ -30,3 +39,27 @@ music = ExtResource("2_21u7o")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1326539956]
 environment = SubResource("Environment_d2d7o")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1232421655]
+use_collision = true
+collision_mask = 0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1765688000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(200, 1, 200)
+material = SubResource("StandardMaterial3D_60ke6")
+
+[node name="3DMapPlayer" parent="." unique_id=1365510568 instance=ExtResource("5_iex7x")]
+
+[node name="Monitor" parent="." unique_id=295632238 instance=ExtResource("7_1lqp6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
+item_type = 2
+
+[node name="Monitor2" parent="." unique_id=950385817 instance=ExtResource("7_1lqp6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Monitor3" parent="." unique_id=309318270 instance=ExtResource("7_1lqp6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -4)
+
+[node name="Monitor4" parent="." unique_id=1284363431 instance=ExtResource("7_1lqp6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)

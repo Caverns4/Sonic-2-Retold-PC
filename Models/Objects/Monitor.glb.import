@@ -1,0 +1,60 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://2rxyful3vr46"
+path="res://.godot/imported/Monitor.glb-be4a380ff7e99da0eadb8e97addea3b9.scn"
+
+[deps]
+
+source_file="res://Models/Objects/Monitor.glb"
+dest_files=["res://.godot/imported/Monitor.glb-be4a380ff7e99da0eadb8e97addea3b9.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"GlassTex": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Models/Objects/GlassTex.tres",
+"use_external/path": "uid://v0yjhlb8kwsw"
+},
+"MonitorBaseTex": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Models/Objects/MonitorBaseTex.tres",
+"use_external/path": "uid://bek78t3dskdqj"
+},
+"MonitorTex": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Models/Objects/MonitorTex.tres",
+"use_external/path": "uid://q4mwht088lu6"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1

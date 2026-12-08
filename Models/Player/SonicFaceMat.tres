@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bam6ukuirdx8t"]
+
+[ext_resource type="Texture2D" uid="uid://cl36lg1mi41hj" path="res://Models/Player/Sonic_Sonic.png" id="1_x4g3n"]
+
+[resource]
+resource_name = "SonicFaceMat"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_operator = 1
+emission_texture = ExtResource("1_x4g3n")
+texture_filter = 0
+texture_repeat = false

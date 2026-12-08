@@ -1,17 +1,40 @@
-[gd_scene load_steps=3 format=3 uid="uid://63e2h7q7su5r"]
+[gd_scene format=3 uid="uid://63e2h7q7su5r"]
 
-[ext_resource type="PackedScene" uid="uid://uofvn2ttloib" path="res://Models/Objects/monitor.tscn" id="1_jck2u"]
+[ext_resource type="Script" uid="uid://d0n38def1jjbt" path="res://Scripts/World3D/monitor3D.gd" id="1_3sm4s"]
+[ext_resource type="PackedScene" uid="uid://2rxyful3vr46" path="res://Models/Objects/Monitor.glb" id="1_r41k7"]
+[ext_resource type="Texture2D" uid="uid://bf6cekji71vif" path="res://Graphics/Items/MonitorIcons.png" id="2_nwv4f"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_axhfu"]
-size = Vector3(0.5, 0.5, 0.5)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3sm4s"]
+height = 0.9
 
-[node name="Monitor" type="StaticBody3D"]
-collision_layer = 8192
+[node name="Monitor3D" type="StaticBody3D" unique_id=950385817]
+collision_layer = 1048576
 collision_mask = 0
+script = ExtResource("1_3sm4s")
 
-[node name="Monitor" parent="." instance=ExtResource("1_jck2u")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=133284623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_3sm4s")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_axhfu")
+[node name="Monitor" parent="." unique_id=1697411554 instance=ExtResource("1_r41k7")]
+
+[node name="Icon" type="Sprite3D" parent="." unique_id=1608605250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4983533, 0)
+pixel_size = 0.04
+billboard = 2
+transparent = false
+texture_filter = 0
+texture = ExtResource("2_nwv4f")
+hframes = 11
+vframes = 2
+frame = 2
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=653093531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+collision_layer = 0
+collision_mask = 4096
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1018672550]
+shape = SubResource("CylinderShape3D_3sm4s")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

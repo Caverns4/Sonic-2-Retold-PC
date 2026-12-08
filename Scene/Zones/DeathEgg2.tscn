@@ -37,6 +37,7 @@ defaultBottomBoundry = 416
 [node name="HUD" parent="." unique_id=1904799572 instance=ExtResource("3_l1prs")]
 
 [node name="Layout_DEZ2" parent="." unique_id=752875959 instance=ExtResource("5_uwhgd")]
+z_index = -1
 
 [node name="Player" parent="." unique_id=2085307665 instance=ExtResource("4_lrbjf")]
 position = Vector2(96, 300)
@@ -123,6 +124,7 @@ keepRightLocked = false
 
 [node name="SilverSonic" parent="Boss" unique_id=2097144010 instance=ExtResource("11_6iumj")]
 position = Vector2(840, 360)
+hp = 1
 boss_name = "Silver Sonic"
 
 [node name="EggmanWindow" parent="Boss" unique_id=198920814 instance=ExtResource("12_iu1cr")]

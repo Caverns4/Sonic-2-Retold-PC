@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bigposh0ijeqk"]
+
+[ext_resource type="Texture2D" uid="uid://co6f6ml3ekjt0" path="res://Models/Player/Eggman_EggMechTex.png" id="1_fe86n"]
+
+[resource]
+resource_name = "EggMechTex"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_operator = 1
+emission_texture = ExtResource("1_fe86n")
+texture_filter = 0

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cxoxdgljg0ary"]
+
+[ext_resource type="Texture2D" uid="uid://brm4vp47806kw" path="res://Models/Player/Eggman_MissileTex.png" id="1_rjda3"]
+
+[resource]
+resource_name = "MissileTex"
+cull_mode = 2
+albedo_texture = ExtResource("1_rjda3")
+roughness = 0.87475514
+texture_filter = 0
