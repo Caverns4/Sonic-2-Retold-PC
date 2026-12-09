@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dtxlqqojq48mo"]
+
+[ext_resource type="Script" uid="uid://ceukvo5hnws1o" path="res://Scripts/World3D/character_shadow.gd" id="1_ffl3x"]
+[ext_resource type="Material" uid="uid://v3sr4whl4pv" path="res://Resources/3DMaterials/Shadow.tres" id="2_ur0iw"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bqp0k"]
+height = 0.001
+radial_segments = 8
+rings = 0
+cap_bottom = false
+
+[node name="CharacterShadow" type="Node3D" unique_id=134830940]
+script = ExtResource("1_ffl3x")
+
+[node name="ShadowRay" type="RayCast3D" parent="." unique_id=824602461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+target_position = Vector3(0, -10, 0)
+
+[node name="ShadowSprite" type="MeshInstance3D" parent="." unique_id=1686384594]
+mesh = SubResource("CylinderMesh_bqp0k")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("2_ur0iw")

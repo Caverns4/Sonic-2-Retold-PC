@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://brhngubcqwg7i"]
+[gd_scene format=3 uid="uid://brhngubcqwg7i"]
 
 [ext_resource type="Script" uid="uid://bot5byyje7c5v" path="res://Scripts/Special3D/bomb_ss.gd" id="1_eorbs"]
 [ext_resource type="Texture2D" uid="uid://t8grr0cwn5ki" path="res://Graphics/Special Stage/SS_Bombs.png" id="2_87gsc"]
+[ext_resource type="PackedScene" uid="uid://dtxlqqojq48mo" path="res://Entitites3D/WorldTest/character_shadow.tscn" id="3_mwd7u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_et0js"]
 atlas = ExtResource("2_87gsc")
@@ -21,10 +22,10 @@ animations = [{
 [sub_resource type="SphereShape3D" id="SphereShape3D_vieij"]
 radius = 1.0
 
-[node name="Bomb_SS" type="Node3D"]
+[node name="Bomb_SS" type="Node3D" unique_id=1803738203]
 script = ExtResource("1_eorbs")
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=2014862063]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0742631, 0)
 pixel_size = 0.1
 billboard = 1
@@ -32,13 +33,16 @@ texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_pd86d")
 autoplay = "default"
 
-[node name="Hitbox" type="Area3D" parent="."]
+[node name="Hitbox" type="Area3D" parent="." unique_id=799088365]
 collision_layer = 0
 collision_mask = 4096
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1057297693]
 shape = SubResource("SphereShape3D_vieij")
 debug_color = Color(0.719454, 1.82897e-06, 5.77569e-07, 1)
+
+[node name="CharacterShadow" parent="." unique_id=134830940 instance=ExtResource("3_mwd7u")]
+base_scale = 2.0
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]

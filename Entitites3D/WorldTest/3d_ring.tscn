@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://jogsxnjcsqss"]
+
+[ext_resource type="Script" uid="uid://cjfolnycolh0o" path="res://Scripts/Special3D/ring_ss.gd" id="1_pc3a5"]
+[ext_resource type="Texture2D" uid="uid://g5aeup5eta7h" path="res://Graphics/Special Stage/Rings_SS.png" id="2_dkfwh"]
+[ext_resource type="PackedScene" uid="uid://dtxlqqojq48mo" path="res://Entitites3D/WorldTest/character_shadow.tscn" id="3_pc3a5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cb3av"]
+atlas = ExtResource("2_dkfwh")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6rc6"]
+atlas = ExtResource("2_dkfwh")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpseh"]
+atlas = ExtResource("2_dkfwh")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uejvs"]
+atlas = ExtResource("2_dkfwh")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vq6t"]
+atlas = ExtResource("2_dkfwh")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b532u"]
+atlas = ExtResource("2_dkfwh")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktvmv"]
+atlas = ExtResource("2_dkfwh")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4ovg"]
+atlas = ExtResource("2_dkfwh")
+region = Rect2(168, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qpk80"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cb3av")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6rc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rpseh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uejvs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vq6t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b532u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktvmv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4ovg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bdeih"]
+radius = 0.35
+
+[node name="3DRing" type="Node3D" unique_id=208273851]
+script = ExtResource("1_pc3a5")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=10898006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0742631, 0)
+pixel_size = 0.03
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_qpk80")
+autoplay = "default"
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=1987158423]
+collision_layer = 0
+collision_mask = 4096
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1035405671]
+shape = SubResource("SphereShape3D_bdeih")
+
+[node name="CharacterShadow" parent="." unique_id=134830940 instance=ExtResource("3_pc3a5")]
+base_scale = 0.8
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]

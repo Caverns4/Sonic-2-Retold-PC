@@ -2,13 +2,19 @@
 
 [ext_resource type="Script" uid="uid://5jne10irpb01" path="res://Scripts/World3D/3d_map_player.gd" id="1_2s5wh"]
 [ext_resource type="PackedScene" uid="uid://djgc60ig1v7rb" path="res://Models/Player/Sonic.glb" id="2_kpvvr"]
+[ext_resource type="Script" uid="uid://bisl22tpsy217" path="res://Scripts/World3D/camera_rig.gd" id="3_bqp0k"]
+[ext_resource type="PackedScene" uid="uid://dtxlqqojq48mo" path="res://Entitites3D/WorldTest/character_shadow.tscn" id="3_kpvvr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fjdrd"]
 height = 1.0
 
 [node name="3DMapPlayer" type="CharacterBody3D" unique_id=1365510568]
 collision_layer = 4096
-collision_mask = 15
+collision_mask = 8207
+floor_stop_on_slope = false
+floor_constant_speed = true
+floor_max_angle = 0.61086524
+floor_snap_length = 0.5
 script = ExtResource("1_2s5wh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=626087690]
@@ -21,13 +27,28 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 [node name="AnimationPlayer" parent="Sonic" index="1" unique_id=685115734]
 autoplay = &"Idle"
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1230605967]
-transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 1, 2)
+[node name="TrackPoint" type="Node3D" parent="." unique_id=1725948020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="RayCast3D" type="RayCast3D" parent="." unique_id=483382784]
+[node name="CameraRig" type="Node3D" parent="." unique_id=307333719 node_paths=PackedStringArray("tracking_node")]
+top_level = true
+script = ExtResource("3_bqp0k")
+tracking_node = NodePath("../TrackPoint")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=505463903]
+collision_mask = 0
+spring_length = 2.5
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D" unique_id=1230605967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+
+[node name="FloorSensor" type="RayCast3D" parent="." unique_id=483382784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 target_position = Vector3(0, -0.25, 0)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1074570129]
+
+[node name="CharacterShadow" parent="." unique_id=134830940 instance=ExtResource("3_kpvvr")]
+base_scale = 0.8
 
 [editable path="Sonic"]

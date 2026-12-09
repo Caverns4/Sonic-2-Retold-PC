@@ -1,0 +1,62 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://c7qk1sa62owln"
+path="res://.godot/imported/RedSpring.glb-7acab126b8b6a0958cdbdaf6dcf068cc.scn"
+
+[deps]
+
+source_file="res://Models/Objects/RedSpring.glb"
+dest_files=["res://.godot/imported/RedSpring.glb-7acab126b8b6a0958cdbdaf6dcf068cc.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Spring00": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Models/Objects/Spring00.tres",
+"use_external/path": "uid://rrxuj41titfa"
+},
+"Spring01": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Models/Objects/Spring01.tres",
+"use_external/path": "uid://biyfdev5xw38w"
+}
+},
+"nodes": {
+"PATH:SpringMDL": {
+"mesh_instance/visibility_range_begin_margin": 0.1,
+"mesh_instance/visibility_range_end": 30.0,
+"mesh_instance/visibility_range_end_margin": 0.1
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
