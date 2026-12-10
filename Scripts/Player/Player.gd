@@ -94,12 +94,15 @@ var enemyCounter: int = 0
 var respawnPosition: Vector2i = Vector2.ZERO
 ## Global.CHARACTERS ID
 var character: int = Global.CHARACTERS.SONIC
+## The Character Data resource.
+var character_data: CharacterData = null
+
 ## Strength level of this character.
 var strength: Global.STRENGTH_TIER = Global.STRENGTH_TIER.NORMAL
 
 ## Physics update info
 enum PHYSICS{NORMAL,SPEED_SHOES,SUPER_SONIC,SUPER_CHARACTER}
-const physics_list: Dictionary = {
+const physics_list: Dictionary[PHYSICS,Dictionary] = {
 	PHYSICS.NORMAL: {
 		acc = 0.046875, dec = 0.5, frc = 0.046875,
 		top = 6*60, air = 0.09375,
@@ -350,8 +353,6 @@ func _ready() -> void:
 	# set super palettes
 	playerPal = newSprite.super_palette
 	sprite.material = playerPal
-	if Global.hud:
-		Global.hud.set_life_icon_palette(playerPal)
 
 	# Checkpoints
 	await get_tree().process_frame

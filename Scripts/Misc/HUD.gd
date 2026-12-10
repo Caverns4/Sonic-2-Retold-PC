@@ -7,6 +7,10 @@ extends CanvasLayer
 @onready var lifeText: Label = $LifeCounter/Icon/LifeText
 @onready var iconAnim: AnimationPlayer = $Counters/Text/IconAnim
 
+@onready var life_icon: LifeIcon = $HudLifeCounter
+@onready var life_icon_p1: LifeIcon = $P1Counters/HudLifeCounter
+@onready var life_icon_p2: LifeIcon = $P2Counters/HudLifeCounter
+
 ## If true, play the level card animator and use the Zone Name Text
 var playLevelCard: bool = true
 var end_cutscene: bool = false
@@ -46,10 +50,6 @@ var boss_current_health: int = 0
 signal tally_clear
 
 var two_player_results: String = "res://Scene/Presentation/two_player_results.tscn"
-var lifeTextures: Array[Texture2D] = [
-	preload("res://Graphics/HUD/hud_lives.png"),
-	preload("res://Graphics/HUD/hud_lives_Miles.png")
-]
 
 func _ready() -> void:
 	set_hud_visibility(false)
@@ -66,21 +66,15 @@ func _ready() -> void:
 		$Counters/Text.self_modulate = Color.RED
 	
 	# Set Life Icon textures
-	var iconTex: int = 1 if Global.tails_name_cheat else 0
+	#var iconTex: int = 1 if Global.tails_name_cheat else 0
 	# If Tails' name is set to Miles, use an alrenate texture set
-	$LifeCounter/Icon.texture = lifeTextures[iconTex]
-	$P1Counters/LifeIcon.texture = lifeTextures[iconTex]
-	$P2Counters/LifeIcon.texture = lifeTextures[iconTex]
+	#$LifeCounter/Icon.texture = lifeTextures[iconTex]
+	#$P1Counters/LifeIcon.texture = lifeTextures[iconTex]
+	#$P2Counters/LifeIcon.texture = lifeTextures[iconTex]
 	
-	if Global.livesMode or Global.two_player_mode:
-		var life_icons: Array[Sprite2D] = [$P1Counters/LifeIcon,$P2Counters/LifeIcon,$LifeCounter/Icon]
-		var indexes: Array[int] = [Global.PlayerChar1,Global.PlayerChar2,Global.PlayerChar1]
-		for i:int in life_icons.size():
-			if indexes[i] == Global.CHARACTERS.SONIC and Global.beta_mode:
-				indexes[i] = Global.CHARACTERS.SONIC_BETA
-			life_icons[i].frame = indexes[i]
-	else:
-		$LifeCounter/Icon.frame = 0
+	if Global.livesMode:
+		life_icon.setup(Global.CHARACTER_DATA_SLOTS.get(Global.PlayerChar1),Global.lives)
+		life_icon_p1.setup(Global.CHARACTER_DATA_SLOTS.get(Global.PlayerChar1),Global.lives)
 
 func initialize_hud(zone_name: String,zone_text: String,act_number: int) -> void:
 	# set level name strings
@@ -104,19 +98,16 @@ func initialize_hud(zone_name: String,zone_text: String,act_number: int) -> void
 func set_hud_visibility(vis: bool) -> void:
 	if vis:
 		$Counters.visible = !Global.two_player_mode
-		$LifeCounter.visible = !Global.two_player_mode
+		$HudLifeCounter.visible = !Global.two_player_mode
 		$P1Counters.visible = Global.two_player_mode
 		$P2Counters.visible = Global.two_player_mode
 		$DeathTimers.visible = Global.two_player_mode
 	else:
-		$LifeCounter.hide()
+		$HudLifeCounter.hide()
 		$Counters.hide()
 		$P1Counters.hide()
 		$P2Counters.hide()
 		$DeathTimers.hide()
-
-func set_life_icon_palette(res: Resource) -> void:
-	$LifeCounter/Icon.material = res
 
 func PlayTitleCardAnimaiton() -> void:
 	$LevelCard.visible = true
@@ -257,9 +248,6 @@ func UpdateHUD(_delta: float) -> void:
 		if (playerCount > 1):
 			$P2Counters/Text/RingCount.text = "%3d" % Global.players[1].rings
 		
-		# Life Counter
-		$P1Counters/LifeIcon/LifeText.text = "%3d" % Global.lives
-		$P2Counters/LifeIcon/LifeText.text = "%3d" % Global.livesP2
 		if $Timer.time_left > 0:
 			$DeathTimers/CountdownP1.text = str( int($Timer.time_left) ).pad_zeros(2)
 			$DeathTimers/CountdownP2.text = str( int($Timer.time_left) ).pad_zeros(2)
@@ -272,10 +260,10 @@ func UpdateHUD(_delta: float) -> void:
 		if Global.players:
 			ringText.text = "%3d" % Global.players[0].rings
 		# Life Counter
-		if Global.livesMode:
-			lifeText.text = "%3d" % Global.lives
-		else:
-			lifeText.text = "%3d" % min(Global.totalCoins + Global.temporary_coins,999)
+		#if Global.livesMode:
+		#	lifeText.text = "%3d" % Global.lives
+		#else:
+		#	lifeText.text = "%3d" % min(Global.totalCoins + Global.temporary_coins,999)
 
 ## Called when the Water Level is updated.
 func UpdateWaterOverlay(value: int) -> void:

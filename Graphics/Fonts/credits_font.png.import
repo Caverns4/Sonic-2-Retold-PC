@@ -12,10 +12,10 @@ dest_files=["res://.godot/imported/credits_font.png-94213a9b44de9c40cd87d4b0a20c
 
 [params]
 
-character_ranges=PackedStringArray("65-90", "32", "97-122", "95", "48-57", "40-42", "58")
+character_ranges=PackedStringArray("48-57", "65-90", "32", "58", "40-41", "0x5F", "39")
 kerning_pairs=PackedStringArray()
-columns=9
-rows=8
+columns=10
+rows=5
 image_margin=Rect2i(0, 0, 0, 0)
 character_margin=Rect2i(0, 0, 0, 0)
 ascent=0

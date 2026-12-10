@@ -1,8 +1,8 @@
-[gd_scene load_steps=42 format=3 uid="uid://dl60ab8cdu0iq"]
+[gd_scene format=3 uid="uid://dl60ab8cdu0iq"]
 
 [ext_resource type="Texture2D" uid="uid://cf4j1ed0nh7oq" path="res://Graphics/Items/ChaosEmeralds.png" id="1"]
 [ext_resource type="Script" uid="uid://chob38ab6gf8k" path="res://Scripts/Misc/SpecialStageResult.gd" id="3"]
-[ext_resource type="FontFile" uid="uid://corcgkvvv7msb" path="res://Graphics/HUD/LevelCards/font/TitleCard_Normal.png" id="3_fyibw"]
+[ext_resource type="FontFile" uid="uid://corcgkvvv7msb" path="res://Graphics/Fonts/TitleCard_Normal.png" id="3_fyibw"]
 [ext_resource type="Texture2D" uid="uid://bn4id4yr1lron" path="res://Graphics/HUD/hud_results_text.png" id="4_0ktv8"]
 [ext_resource type="FontFile" uid="uid://cticydrc4dda2" path="res://Graphics/HUD/hud_numerals.png" id="5_26jf7"]
 [ext_resource type="AudioStream" uid="uid://kqq77sj3uqur" path="res://Audio/SFX/Misc/s2br_Beep.wav" id="6_ehcj4"]

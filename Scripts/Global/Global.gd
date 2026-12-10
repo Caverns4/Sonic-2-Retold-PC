@@ -84,8 +84,17 @@ var gameOver: bool = false
 enum CHARACTERS {NONE,SONIC,TAILS,KNUCKLES,AMY,MIGHTY,RAY,SONIC_BETA}
 var PlayerChar1: int = CHARACTERS.SONIC
 var PlayerChar2: int = CHARACTERS.NONE
+
+var character_resources: Array[CharacterData] = []
+
+
 # character name strings, used for "[player] has cleared", this matches the players character ID so you'll want to add the characters name in here matching the ID if you want more characters
 var characterNames: PackedStringArray = ["SONIC","TAILS","KNUCKLES","AMY","MIGHTY","RAY","SONIC"]
+const CHARACTER_DATA_SLOTS: Dictionary[CHARACTERS,CharacterData] = {
+	CHARACTERS.NONE: preload("res://Resources/Characters/Coins.tres"),
+	CHARACTERS.SONIC: preload("res://Resources/Characters/Sonic.tres"),
+}
+
 # Player Modes in menus
 enum PLAYER_MODES {SONIC_AND_TAILS,SONIC,TAILS,KNUCKLES,AMY,MIGHTY,RAY}
 #Only used in menus for single player mode.

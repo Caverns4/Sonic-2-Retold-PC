@@ -1,0 +1,25 @@
+[remap]
+
+importer="font_data_image"
+type="FontFile"
+uid="uid://cud2qodg0jspj"
+path="res://.godot/imported/LifeText.png-3c0d4614d55cd0068fd6cd65815c7fbe.fontdata"
+
+[deps]
+
+source_file="res://Graphics/Fonts/LifeText.png"
+dest_files=["res://.godot/imported/LifeText.png-3c0d4614d55cd0068fd6cd65815c7fbe.fontdata"]
+
+[params]
+
+character_ranges=PackedStringArray("65-90", "32", "0x2E", "39")
+kerning_pairs=PackedStringArray("S O -1", "N I -2", "I C -3", "T A -2", "A I -2", "I L -3", "L S -2", "M I -2", "L E -1", "E S -1", ") T -3", "S \' -3", "K . -2", ". T -2", "T . -2", ". E -2", "I G -3", "G H -1", "K I -2", "N \' -3")
+columns=10
+rows=3
+image_margin=Rect2i(0, 0, 0, 0)
+character_margin=Rect2i(0, 0, 0, 0)
+ascent=0
+descent=0
+fallbacks=[]
+compress=true
+scaling_mode=0
