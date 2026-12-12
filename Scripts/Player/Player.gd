@@ -198,6 +198,9 @@ var reflective: bool = false # used for reflecting projectiles
 @onready var superAnimator: AnimationPlayer = $Sonic/SuperPalette
 @onready var sprite: Sprite2D = $Sonic/Sprite2D
 @onready var spriteController: Node2D = $Sonic
+@onready var invincible_time: Timer = $Timers/InvincibleTimer
+@onready var speed_shoes_time: Timer = $Timers/SpeedShoesTime
+@onready var invulnerable_time: Timer = $Timers/InvulnerableTime
 var centerReference:Sprite2D = null # center reference is a center reference point used for hitboxes and shields (the sprite node need a node called "CenterReference" for this to work)
 var lastActiveAnimation: String = ""
 var defaultSpriteOffset: Vector2 = Vector2.ZERO
@@ -268,22 +271,14 @@ const INPUT_MEMORY_LENGTH = 20
 
 var Player: PackedScene = load("res://Entities/MainObjects/Player.tscn")
 
-#An array of, well, Arrays, in order of Global.CHARACTERS, skipping 0.
-var playerskins: Array[PackedScene] = [
-	preload("res://Graphics/Players/PlayerAnimations/Sonic.tscn"),
-	preload("res://Graphics/Players/PlayerAnimations/Tails.tscn"),
-	preload("res://Graphics/Players/PlayerAnimations/Knuckles.tscn"),
-	preload("res://Graphics/Players/PlayerAnimations/Amy.tscn"),
-	preload("res://Graphics/Players/PlayerAnimations/Mighty.tscn"),
-	preload("res://Graphics/Players/PlayerAnimations/Ray.tscn"),
-	preload("res://Graphics/Players/PlayerAnimations/Sonic_Old.tscn"),
-]
-
 # Get sfx list
 @onready var sfx: Array[Node] = $SFX.get_children()
 
 # Ring-related values
-var rings: int = 0
+var rings: int = 0:
+	set(value):
+		rings = value
+		update_ring_count.emit(rings)
 var ring1upCounter: int = 100
 var totalRings: int = 0 #The perminant counter, never decreased. For perfect check.
 var superRingTimer: float = 1.0 #Time before a ring is taken.
@@ -298,6 +293,13 @@ var camera_limits_target: Array[float] = [0,0,320,224]
 var poleGrabID: Node = null
 ## A node, if any, that id overrideing normal object control.
 var controlObject: Node = null
+
+signal update_ring_count(amt: int)
+signal update_life_count(amt: int)
+signal invincibility_over
+signal speed_shoes_over
+@warning_ignore("unused_signal")
+signal turn_super
 
 func _ready() -> void:
 	super()
@@ -322,23 +324,23 @@ func _ready() -> void:
 		# Partner (if player character 2 isn't none)
 		if Global.PlayerChar2 > Global.CHARACTERS.NONE and (!disablePartner):
 			partner = Player.instantiate()
+			partner.character = Global.PlayerChar2
 			partner.name = "Partner"
 			get_parent().call_deferred("add_child", (partner))
 			partner.playerControl = 2 if Global.two_player_mode else 0
 			partner.partner = self
 			partner.z_index = z_index-1
 			partner.global_position = round(global_position+Vector2(-24,0))
-			partner.character = Global.PlayerChar2
 			partner.inputActions = INPUTACTIONS_P2
-	if character == Global.CHARACTERS.SONIC and Global.beta_mode:
-		character = Global.CHARACTERS.SONIC_BETA
+	
+	#if character == Global.CHARACTERS.SONIC and Global.beta_mode:
+	#	character = Global.CHARACTERS.SONIC_BETA
 	# Character settings
-	currentHitbox = HITBOXESSONIC
-	if (character == Global.CHARACTERS.TAILS or
-	character == Global.CHARACTERS.AMY):
-		currentHitbox = HITBOXESTAILS
+	character_data = Global.character_resources.get(character,Global.CHARACTERS.SONIC)
+	# Character settings
+	currentHitbox = HITBOXESSONIC if !character_data.hitbox_size else HITBOXESTAILS
 	spriteController.name = "OldSprite"
-	var skin: PackedScene = playerskins[max(min(character-1,playerskins.size()),0)]
+	var skin: PackedScene = character_data.character_sprite
 	var newSprite: Node2D = skin.instantiate()
 	add_child(newSprite)
 	sprite = newSprite.get_node("Sprite2D")
@@ -346,11 +348,8 @@ func _ready() -> void:
 	superAnimator = newSprite.get_node_or_null("SuperPalette")
 	spriteController.queue_free()
 	spriteController = newSprite
-	
 	superAnimator.play("RESET")
 	superSprite = spriteController.super_sprites
-	
-	# set super palettes
 	playerPal = newSprite.super_palette
 	sprite.material = playerPal
 
@@ -565,9 +564,8 @@ func _process(delta:float ) -> void:
 			else:
 				# Deactivate super
 				super_time = 0
-				if character == Global.CHARACTERS.SONIC:
-					sprite.texture = normalSprite
-					#strength = get_player_strength()
+				invincibility_over.emit()
+				if normalSprite: sprite.texture = normalSprite
 				
 		if (super_time <= 0):
 			if (shield != SHIELDS.NONE):
@@ -586,6 +584,7 @@ func _process(delta:float ) -> void:
 		shoe_time -= delta
 		if (shoe_time <= 0):
 			switch_physics()
+			speed_shoes_over.emit()
 			SoundDriver.playNormalMusic()
 	
 	# Invulnerability timer
@@ -594,6 +593,7 @@ func _process(delta:float ) -> void:
 		invTime -= delta*60
 		if (invTime <= 0):
 			invTime = 0
+			invincibility_over.emit()
 			visible = true
 			
 	
@@ -604,7 +604,7 @@ func _process(delta:float ) -> void:
 	if rings >= ring1upCounter:
 		ring1upCounter += 100
 		# Award Exra Life
-		Global.lives += 1
+		update_lives_by(1)
 		if !Global.two_player_mode:
 			Global.temporary_coins += 1
 		await SoundDriver.playExtraLifeMusic()
@@ -956,25 +956,18 @@ func set_state(newState: STATES, forceMask: Vector2 = Vector2.ZERO) -> void:
 			STATES.JUMP, STATES.ROLL:
 				# adjust y position
 				forcePoseChange = ((currentHitbox.ROLL-hitbox.shape.size)*Vector2.UP).rotated(rotation)*0.5
-				
-				# change hitbox size
 				hitbox.shape.size = currentHitbox.ROLL
 			STATES.SPINDASH:
-				# change hitbox size
 				hitbox.shape.size = currentHitbox.CROUCH
 				
 			_:
 				# adjust y position
 				forcePoseChange = ((currentHitbox.NORMAL-hitbox.shape.size)*Vector2.UP).rotated(rotation)*0.5
-				
-				# change hitbox size
 				hitbox.shape.size = currentHitbox.NORMAL
 	else:
 		# adjust y position
 		forcePoseChange = ((forceMask-hitbox.shape.size)*Vector2.UP).rotated(rotation)*0.5
-		# change hitbox size
 		hitbox.shape.size = forceMask
-	
 	position += forcePoseChange
 	
 	sprite.get_node("DashDust").visible = false
@@ -1124,6 +1117,7 @@ func get_ring() -> void:
 		sfx[7+ringChannel].play()
 		sfx[7].play()
 		ringChannel = int(!ringChannel)
+		
 		if Global.hud and super_form_ready():
 			Global.hud.super_icon_ready(true)
 		
@@ -1264,19 +1258,10 @@ func determine_physics() -> PHYSICS:
 	return PHYSICS.NORMAL #Default
 
 func determine_jump_property() -> float:
-	if !is_in_water:
-		match (character):
-			Global.CHARACTERS.SONIC:
-				if is_super:
-					return 8*60
-			Global.CHARACTERS.KNUCKLES:
-				return 6*60
-		return 6.5*60
-	else:
-		match (character):
-			Global.CHARACTERS.KNUCKLES:
-				return 3*60
-		return 3.5*60
+	if is_in_water: return character_data.underwater_jump_height*60
+	elif is_super:
+		return character_data.super_jump_height*60
+	return character_data.jump_height*60
 
 const GRAVITY_NORMAL: float= 56.0 / 256.0
 const GRAVITY_WATER: float = 16.0 / 256.0
@@ -1316,17 +1301,17 @@ func cam_update(forceMove: bool = false) -> void:
 	camera.drag_bottom_margin = camera.drag_top_margin
 	
 	# Extra drag margin for rolling
-	match(character):
-		Global.CHARACTERS.TAILS or Global.CHARACTERS.AMY:
-			match(hitbox.shape.size):
-				currentHitbox.ROLL:
-					camAdjust = Vector2(0,-1)
-				_:
-					camAdjust = Vector2.ZERO
-		_: # default
+	match(character_data.hitbox_size):
+		0: # default
 			match(hitbox.shape.size):
 				currentHitbox.ROLL:
 					camAdjust = Vector2(0,-5)
+				_:
+					camAdjust = Vector2.ZERO
+		1:
+			match(hitbox.shape.size):
+				currentHitbox.ROLL:
+					camAdjust = Vector2(0,-1)
 				_:
 					camAdjust = Vector2.ZERO
 
@@ -1505,6 +1490,26 @@ func handle_animation_speed(gSpeed: float = groundSpeed) -> void:
 		_:
 			animator.speed_scale = 1
 
+
+func update_lives_by(amt: int) -> void:
+	if self == Global.players[0] or !Global.two_player_mode:
+		Global.lives += amt
+		update_life_count.emit(Global.lives)
+	else:
+		Global.livesP2 += amt
+		update_life_count.emit(Global.livesP2)
+
+func set_invincibility_time(time: float) -> void:
+	if invincible_time.is_stopped() and time:
+		invincible_time.start(time)
+
+func set_speed_shoe_time(time: float) -> void:
+	if speed_shoes_time.is_stopped():
+		speed_shoes_time.start(time)
+
+func set_invulnerable_time(time: float) -> void:
+	if invulnerable_time.is_stopped():
+		invulnerable_time.start(time)
 
 func _on_tree_exiting() -> void:
 	Global.players.erase(self)

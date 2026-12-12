@@ -82,18 +82,20 @@ var gameOver: bool = false
 
 # characters (if you want more you should add one here, see the player script too for more settings)
 enum CHARACTERS {NONE,SONIC,TAILS,KNUCKLES,AMY,MIGHTY,RAY,SONIC_BETA}
-var PlayerChar1: int = CHARACTERS.SONIC
+var PlayerChar1: int = CHARACTERS.TAILS
 var PlayerChar2: int = CHARACTERS.NONE
 
-var character_resources: Array[CharacterData] = []
+const character_resources: Dictionary[CHARACTERS,CharacterData] = {
+	CHARACTERS.NONE: preload("res://Resources/Characters/Coins.tres"),
+	CHARACTERS.SONIC: preload("res://Resources/Characters/Sonic.tres"),
+	CHARACTERS.TAILS: preload("res://Resources/Characters/Miles.tres"),
+	CHARACTERS.KNUCKLES: preload("res://Resources/Characters/Knuckles.tres"),
+}
 
 
 # character name strings, used for "[player] has cleared", this matches the players character ID so you'll want to add the characters name in here matching the ID if you want more characters
 var characterNames: PackedStringArray = ["SONIC","TAILS","KNUCKLES","AMY","MIGHTY","RAY","SONIC"]
-const CHARACTER_DATA_SLOTS: Dictionary[CHARACTERS,CharacterData] = {
-	CHARACTERS.NONE: preload("res://Resources/Characters/Coins.tres"),
-	CHARACTERS.SONIC: preload("res://Resources/Characters/Sonic.tres"),
-}
+
 
 # Player Modes in menus
 enum PLAYER_MODES {SONIC_AND_TAILS,SONIC,TAILS,KNUCKLES,AMY,MIGHTY,RAY}
@@ -123,7 +125,7 @@ enum EMERALD {
 	}
 	#RED = 1, BLUE = 2, GREEN = 4, YELLOW = 8, CYAN = 16, SILVER = 32, PURPLE = 64}
 ## The next special stage to play.
-var special_stage_id: int = 1
+var special_stage_id: int = 0
 ## Prevoius Special Stage result. true for win.
 var special_stage_result: bool = false
 ## Saved Ring Count from the special stage.

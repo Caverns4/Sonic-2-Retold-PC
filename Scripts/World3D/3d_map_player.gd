@@ -1,10 +1,15 @@
 class_name Player3D
 extends CharacterBody3D
 
+var character: int = Global.CHARACTERS.SONIC
+var character_data: CharacterData = null
+
 @onready var player_skin: Node3D = $Sonic #TODO: Create resources
 @onready var floor_sensor: RayCast3D = $FloorSensor
-var animator: AnimationPlayer = null
-
+@onready var invincible_time: Timer = $Timers/InvincibleTimer
+@onready var speed_shoes_time: Timer = $Timers/SpeedShoesTime
+@onready var invulnerable_time: Timer = $Timers/InvulnerableTime
+@onready var animator: AnimationPlayer = null
 
 ## TODO: Rework all of this into a resource.
 const SPEED: float = 6.0*2
@@ -14,16 +19,6 @@ const SLOPE_RESIST: float = 20.0
 var JUMP_VELOCITY: float = 6.5
 const AIR_DRAG: float = 0.5
 const TILT_SPEED: float = 24.0
-var player_models: Array[Resource] = [
-	load("res://Models/Player/Eggman.glb"),
-	load("res://Models/Player/Sonic.glb"),
-	load("res://Models/Player/Miles.glb"),
-	load("res://Models/Player/Knuckles.glb"),
-	load("res://Models/Player/Miles.glb"),
-	load("res://Models/Player/Mighty.glb"),
-	load("res://Models/Player/Sonic.glb"),
-	load("res://Models/Player/Sonic.glb"),
-]
 
 
 const REPEL_LOCK_TIME: float = 0.5
@@ -44,7 +39,8 @@ var is_attacking: bool = false :
 		return false
 
 #signals, mostly unused currently.
-signal update_ring_count
+signal update_ring_count(amt: int)
+signal update_life_count(amt: int)
 signal invincibility_over
 signal speed_shoes_over
 signal turn_super
@@ -52,9 +48,15 @@ signal turn_super
 
 func _ready() -> void:
 	player_skin.queue_free()
-	var new_player: Node3D = player_models[Global.PlayerChar1].instantiate()
+	
+	character = Global.PlayerChar1
+	# Character settings
+	character_data = Global.character_resources.get(character,Global.CHARACTERS.SONIC)
+	
+	var new_player: Node3D = character_data.character_3D_model.instantiate()
 	add_child(new_player)
 	player_skin = new_player
+	
 	await get_tree().process_frame
 	for i in player_skin.get_children():
 		if i is AnimationPlayer:
@@ -169,7 +171,6 @@ func _do_slope_repel() -> void:
 	velocity += Vector3.UP
 	up_direction = Vector3.UP
 	control_lock = REPEL_LOCK_TIME
-	
 
 
 ## Placeholder until I code a proper animation system
@@ -192,10 +193,37 @@ func do_animation() ->void:
 func get_ring(amt: int = 1) -> void:
 	SoundDriver.play_sound2(ring_sfx)
 	ring_count += amt
-	update_ring_count.emit()
+	update_ring_count.emit(ring_count)
+
+func update_lives_by(amt: int) -> void:
+	Global.lives += amt
+	update_life_count.emit(amt)
 
 func hit_player(damagePoint: Vector3 = global_position) -> void:
 	pass
 
 func kill(soundID: int = 6) -> void:
 	pass
+
+func set_invincibility_time(time: float) -> void:
+	if invincible_time.is_stopped() and time:
+		invincible_time.start(time)
+
+func set_speed_shoe_time(time: float) -> void:
+	if speed_shoes_time.is_stopped():
+		speed_shoes_time.start(time)
+
+func set_invulnerable_time(time: float) -> void:
+	if invulnerable_time.is_stopped():
+		invulnerable_time.start(time)
+
+func _on_invincibility_time_timeout() -> void:
+	SoundDriver.playMusic(SoundDriver.themes[SoundDriver.THEME.NORMAL])
+
+
+func _on_speed_shoes_time_timeout() -> void:
+	SoundDriver.playMusic(SoundDriver.themes[SoundDriver.THEME.NORMAL])
+
+
+func _on_invulnerable_time_timeout() -> void:
+	pass # Replace with function body.

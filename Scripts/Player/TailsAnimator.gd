@@ -1,10 +1,12 @@
+class_name DependentSubSprite
 extends Sprite2D
 
 @onready var tailsAnimator: AnimationPlayer = $TailsAnimator
-@onready var animator: AnimationPlayer = get_parent().get_parent().get_node("PlayerAnimation")
 
 enum HANDLE {DEFAULT, ROTATE, SPEED}
 var currentHandle: HANDLE = HANDLE.DEFAULT
+
+var player: Player2D
 
 func _process(_delta: float) -> void:
 	match(currentHandle):
@@ -12,7 +14,6 @@ func _process(_delta: float) -> void:
 			rotation = 0
 			scale = Vector2(1-(int(get_parent().flip_h)*2),1)
 		HANDLE.ROTATE:
-			var player: Player2D = get_parent().get_parent().get_parent()
 			if player:
 				if player.ground:
 					global_rotation = deg_to_rad(snapped(rad_to_deg(player.angle),45))-player.gravityAngle
@@ -28,42 +29,46 @@ func _process(_delta: float) -> void:
 				
 
 func _on_PlayerAnimation_animation_started(anim_name: StringName) -> void:
-	if tailsAnimator == null:
-		return
+	if !tailsAnimator: return
 	match(anim_name):
 		"idle", "idle1", "crouch", "lookUp":
 			tailsAnimator.speed_scale = 1
 			tailsAnimator.play("default")
-			tailsAnimator.advance(0)
+			#tailsAnimator.advance(0)
 			currentHandle = HANDLE.DEFAULT
 		"spinDash", "push", "skid", "edge1", "edge2", "edge3":
 			tailsAnimator.speed_scale = .5
 			tailsAnimator.play("spinDash")
-			tailsAnimator.advance(0)
+			#tailsAnimator.advance(0)
 			currentHandle = HANDLE.DEFAULT
 		"roll":
 			tailsAnimator.speed_scale = 1
 			tailsAnimator.play("roll")
-			tailsAnimator.advance(0)
+			#tailsAnimator.advance(0)
 			currentHandle = HANDLE.ROTATE
 		"fly", "flyCarry", "flyCarryUP":
 			tailsAnimator.speed_scale = 1
 			tailsAnimator.play("fly")
-			tailsAnimator.advance(0)
+			#tailsAnimator.advance(0)
 			currentHandle = HANDLE.DEFAULT
 		"tired":
 			tailsAnimator.speed_scale = .2
 			tailsAnimator.play("fly")
-			tailsAnimator.advance(0)
+			#tailsAnimator.advance(0)
 			currentHandle = HANDLE.DEFAULT
 		"hang":
 			tailsAnimator.speed_scale = .5
 			tailsAnimator.play("hang")
-			tailsAnimator.advance(0)
+			#tailsAnimator.advance(0)
+			currentHandle = HANDLE.DEFAULT
+		"victory":
+			tailsAnimator.speed_scale = 1.0
+			tailsAnimator.play("victory")
+			#tailsAnimator.advance(0)
 			currentHandle = HANDLE.DEFAULT
 		"RESET":
 			currentHandle = HANDLE.DEFAULT
 		_:
 			tailsAnimator.play("stop")
-			tailsAnimator.advance(0)
+			#tailsAnimator.advance(0)
 			currentHandle = HANDLE.DEFAULT

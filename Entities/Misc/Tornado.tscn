@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bbk1lqyklbxgi" path="res://Scripts/Misc/tornado.gd" id="1_gohbb"]
 [ext_resource type="Texture2D" uid="uid://efvmmjbj4otb" path="res://Graphics/Misc/Tornado_Main.png" id="2_8cebi"]
 [ext_resource type="Texture2D" uid="uid://bjf2dsnw7ea5g" path="res://Graphics/Players/Sonic.png" id="2_bfbtt"]
-[ext_resource type="Texture2D" uid="uid://c05fsbnx0p7xf" path="res://Graphics/Players/Tails.png" id="2_jit23"]
+[ext_resource type="Texture2D" uid="uid://c05fsbnx0p7xf" path="res://Graphics/Players/Miles.png" id="2_jit23"]
 [ext_resource type="Texture2D" uid="uid://jea1meugvs4b" path="res://Graphics/Misc/Tornado_Blade.png" id="3_va0b2"]
 [ext_resource type="Texture2D" uid="uid://lguk2n18twhg" path="res://Graphics/Misc/Tornado_Jet.png" id="5_pk086"]
 [ext_resource type="Texture2D" uid="uid://cl12sj2lb8bka" path="res://Graphics/Misc/Tornado_Fire.png" id="6_p5rm2"]

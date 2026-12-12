@@ -1,3 +1,4 @@
+class_name SpecialStagePlayer
 extends CharacterBody3D
 
 @onready var sfx = $SFX.get_children()
@@ -17,16 +18,10 @@ const UPRIGHT_TIME = 4
 var floor_ray = RayCast3D.new()
 var ray_length = 6.0  # Length for surface detection
 
-#Player parameters
-var character = Global.CHARACTERS.SONIC
-var playerSkins = [
-	preload("res://Graphics/Special Stage/SS_Sonic_Test.tscn"),
-	preload("res://Graphics/Special Stage/SS_Tails.tscn"),
-	preload("res://Graphics/Special Stage/SS_Knuckles.tscn"),
-	preload("res://Graphics/Special Stage/SS_Amy.tscn"),
-	preload("res://Graphics/Special Stage/SS_Mighty.tscn"),
-	preload("res://Graphics/Special Stage/SS_Sonic_Test.tscn")
-]
+## Global.CHARACTERS ID
+var character: int = Global.CHARACTERS.SONIC
+## The Character Data resource.
+var character_data: CharacterData = null
 
 #Current Ring count
 var rings: int = 0
@@ -60,7 +55,7 @@ func _ready() -> void:
 		inputActions = INPUTACTIONS_P1
 		$Camera3D.current = true
 		if Global.PlayerChar2 > 0 and Global.two_player_mode:
-			var partner = self.duplicate()
+			var partner: SpecialStagePlayer = self.duplicate()
 			get_parent().add_child(partner)
 			partner.name = "Partner"
 			partner.global_position = global_position - Vector3(0,0,-2)
@@ -69,10 +64,12 @@ func _ready() -> void:
 		playerControl = 2
 		inputActions = INPUTACTIONS_P2
 	
+	# Character settings
+	character_data = Global.character_resources.get(character,Global.CHARACTERS.SONIC)
+	
 	#instantiate the player's skin
-	var character_skin = min(character,playerSkins.size())
 	sprite.queue_free()
-	var newSprite = playerSkins[character_skin-1].instantiate()
+	var newSprite: AnimatedSprite3D = character_data.special_stage_sprite.instantiate()
 	add_child(newSprite)
 	sprite = newSprite
 	

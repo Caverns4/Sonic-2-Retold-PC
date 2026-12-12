@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://drluh4ybrbqf3"]
+
+[ext_resource type="PackedScene" uid="uid://coulja3t41ofa" path="res://Models/Player/Knuckles.glb" id="1_6yxde"]
+[ext_resource type="PackedScene" uid="uid://bdaih80dlev3f" path="res://Graphics/Players/PlayerAnimations/Knuckles.tscn" id="2_elwvo"]
+[ext_resource type="Texture2D" uid="uid://jfwrrstdg1lh" path="res://Graphics/HUD/LifeIconKnux.png" id="3_6yxde"]
+[ext_resource type="Material" uid="uid://b44jqk8r8tw4c" path="res://Models/Player/KnuxFaceMat.tres" id="4_lqr5h"]
+[ext_resource type="Script" uid="uid://c3n21l6vapp5s" path="res://Resources/CharacterData.gd" id="5_8260w"]
+[ext_resource type="PackedScene" uid="uid://dmul72m462uy8" path="res://Graphics/Special Stage/SS_Knuckles.tscn" id="6_vagg8"]
+[ext_resource type="Material" uid="uid://bs7lisq455a7" path="res://Resources/CharacterPalettes/Knuckles_Pal.tres" id="7_8260w"]
+
+[resource]
+script = ExtResource("5_8260w")
+display_name = "Knuckles"
+life_name_text = "K.T.E"
+life_icon = ExtResource("3_6yxde")
+character_sprite = ExtResource("2_elwvo")
+special_stage_sprite = ExtResource("6_vagg8")
+character_3D_model = ExtResource("1_6yxde")
+model_face_material = ExtResource("4_lqr5h")
+super_palette = ExtResource("7_8260w")
+jump_height = 6.0
+underwater_jump_height = 3.0
+super_jump_height = 6.0
+metadata/_custom_type_script = "uid://c3n21l6vapp5s"

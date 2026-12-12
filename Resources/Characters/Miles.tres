@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://bvggekop6qut6"]
+
+[ext_resource type="PackedScene" uid="uid://b4yby0m6c5iqn" path="res://Models/Player/Miles.glb" id="1_stdxc"]
+[ext_resource type="PackedScene" uid="uid://by3kgbgiinm60" path="res://Graphics/Players/PlayerAnimations/Miles.tscn" id="2_stdxc"]
+[ext_resource type="Texture2D" uid="uid://c0a58gtlhw3l5" path="res://Graphics/HUD/LifeIconMiles.png" id="3_8eqy4"]
+[ext_resource type="Material" uid="uid://8rc7ao4rmh8f" path="res://Models/Player/MilesFaceMat.tres" id="4_stdxc"]
+[ext_resource type="Script" uid="uid://c3n21l6vapp5s" path="res://Resources/CharacterData.gd" id="5_701lq"]
+[ext_resource type="PackedScene" uid="uid://qb3ksdheu1st" path="res://Graphics/Special Stage/SS_Miles.tscn" id="6_8eqy4"]
+[ext_resource type="Material" uid="uid://duk8sk5otwu4l" path="res://Resources/CharacterPalettes/Miles_Pal.tres" id="7_8eqy4"]
+
+[resource]
+script = ExtResource("5_701lq")
+display_name = "Tails"
+display_name_miles_mode = "Miles"
+life_icon = ExtResource("3_8eqy4")
+character_sprite = ExtResource("2_stdxc")
+special_stage_sprite = ExtResource("6_8eqy4")
+character_3D_model = ExtResource("1_stdxc")
+model_face_material = ExtResource("4_stdxc")
+super_palette = ExtResource("7_8eqy4")
+hitbox_size = 1
+super_top_speed = 10.0
+metadata/_custom_type_script = "uid://c3n21l6vapp5s"

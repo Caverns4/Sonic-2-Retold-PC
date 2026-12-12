@@ -1242,6 +1242,8 @@ animations = [{
 collision_layer = 4096
 collision_mask = 8192
 script = ExtResource("1")
+disablePartner = null
+pixelObjectStep = null
 
 [node name="HitBox" type="CollisionShape2D" parent="." unique_id=1565732860]
 shape = SubResource("1")
@@ -1593,6 +1595,20 @@ sprite_frames = SubResource("SpriteFrames_77phq")
 autoplay = "default"
 frame_progress = 0.400739
 offset = Vector2(-16, -8)
+
+[node name="Timers" type="Node" parent="." unique_id=1924220871]
+
+[node name="InvincibleTimer" type="Timer" parent="Timers" unique_id=917086983]
+wait_time = 20.0
+one_shot = true
+
+[node name="SpeedShoesTime" type="Timer" parent="Timers" unique_id=1410626120]
+wait_time = 20.0
+one_shot = true
+
+[node name="InvulnerableTime" type="Timer" parent="Timers" unique_id=1068933854]
+wait_time = 2.0
+one_shot = true
 
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
 [connection signal="timeout" from="States/Fly/FlyBugStop" to="States/Fly" method="_on_FlyBugStop_timeout"]

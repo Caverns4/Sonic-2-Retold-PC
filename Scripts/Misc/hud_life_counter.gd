@@ -5,7 +5,16 @@ extends Control
 @onready var name_text: Label = $NameText
 @onready var life_label: Label = $LifeText
 
-func setup(data: CharacterData, life_count: int) -> void:
+var player: Player2D
+var player3D: Player3D
+
+func setup(new_player: Node, life_count: int) -> void:
+	if new_player is Player3D:
+		player3D = new_player
+	else:
+		player = new_player
+	
+	var data: CharacterData = new_player.character_data
 	icon.texture = data.life_icon
 	var new_name: String = data.display_name
 	if data.life_name_text:
@@ -19,6 +28,10 @@ func setup(data: CharacterData, life_count: int) -> void:
 		icon.material = data.super_palette
 	else:
 		icon.material = null
+	
+	if !new_player.update_life_count.is_connected(update_life_text):
+		new_player.update_life_count.connect(update_life_text)
+	
 
 func update_life_text(life_count: int) -> void:
 	life_count = min(life_count,100)

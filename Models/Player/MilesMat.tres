@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://crjnf35upsxuk"]
+
+[ext_resource type="Texture2D" uid="uid://bnpn2uw66wdqw" path="res://Models/Player/Miles_Miles.png" id="1_pbjrn"]
+
+[resource]
+resource_name = "MilesMat"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_operator = 1
+emission_texture = ExtResource("1_pbjrn")
+texture_filter = 0

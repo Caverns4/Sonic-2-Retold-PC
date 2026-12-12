@@ -1,7 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://c7hxeyh0pldsk"]
+[gd_scene format=3 uid="uid://c7hxeyh0pldsk"]
 
 [ext_resource type="Script" uid="uid://dipdx24xvrnqt" path="res://Scripts/Scene/cutscene_character.gd" id="1_ed2g8"]
-[ext_resource type="Texture2D" uid="uid://c05fsbnx0p7xf" path="res://Graphics/Players/Tails.png" id="2_r6ojf"]
+[ext_resource type="Texture2D" uid="uid://c05fsbnx0p7xf" path="res://Graphics/Players/Miles.png" id="2_r6ojf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wk1bh"]
 size = Vector2(20, 32)

@@ -4,7 +4,6 @@ extends CanvasLayer
 @onready var scoreText: Label = $Counters/Text/ScoreNumber
 @onready var timeText: Label = $Counters/Text/TimeNumbers
 @onready var ringText: Label = $Counters/Text/RingCount
-@onready var lifeText: Label = $LifeCounter/Icon/LifeText
 @onready var iconAnim: AnimationPlayer = $Counters/Text/IconAnim
 
 @onready var life_icon: LifeIcon = $HudLifeCounter
@@ -65,16 +64,17 @@ func _ready() -> void:
 	if cheating:
 		$Counters/Text.self_modulate = Color.RED
 	
-	# Set Life Icon textures
-	#var iconTex: int = 1 if Global.tails_name_cheat else 0
-	# If Tails' name is set to Miles, use an alrenate texture set
-	#$LifeCounter/Icon.texture = lifeTextures[iconTex]
-	#$P1Counters/LifeIcon.texture = lifeTextures[iconTex]
-	#$P2Counters/LifeIcon.texture = lifeTextures[iconTex]
-	
-	if Global.livesMode:
-		life_icon.setup(Global.CHARACTER_DATA_SLOTS.get(Global.PlayerChar1),Global.lives)
-		life_icon_p1.setup(Global.CHARACTER_DATA_SLOTS.get(Global.PlayerChar1),Global.lives)
+	await get_tree().process_frame
+	update_life_icons()
+
+@onready var life_icons: Array[LifeIcon] = [life_icon_p1,life_icon_p2]
+
+func update_life_icons() -> void:
+	life_icon.setup(Global.players[0],Global.lives)
+	var life_counts: Array[int] = [Global.lives,Global.livesP2]
+	for i in Global.players.size():
+		life_icons[i].setup(Global.players[i],life_counts[i])
+
 
 func initialize_hud(zone_name: String,zone_text: String,act_number: int) -> void:
 	# set level name strings
@@ -259,11 +259,6 @@ func UpdateHUD(_delta: float) -> void:
 		#Ring Text Player 1
 		if Global.players:
 			ringText.text = "%3d" % Global.players[0].rings
-		# Life Counter
-		#if Global.livesMode:
-		#	lifeText.text = "%3d" % Global.lives
-		#else:
-		#	lifeText.text = "%3d" % min(Global.totalCoins + Global.temporary_coins,999)
 
 ## Called when the Water Level is updated.
 func UpdateWaterOverlay(value: int) -> void:

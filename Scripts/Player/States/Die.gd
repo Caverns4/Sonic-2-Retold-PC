@@ -21,7 +21,7 @@ func runDeathinSinglePlayer() -> void:
 		if parent.movement.y > 1000 and (Global.lives > 0 or !Global.livesMode) and !Global.gameOver:
 			parent.movement = Vector2.ZERO
 			if Global.livesMode and Global.hud:
-				Global.lives -= 1
+				parent.update_lives_by(-1)
 			await CheckGameOver(Global.lives,Global.levelTime)
 	else:
 	# if not run respawn code
@@ -32,12 +32,12 @@ func runDeathInTwoPlayer() -> void:
 	if parent.playerControl == 1:
 		if parent.movement.y > 1000 and Global.lives > 0 and !Global.gameOver:
 			parent.movement = Vector2.ZERO
-			Global.lives -= 1
+			parent.update_lives_by(-1)
 			await CheckGameOver(Global.lives,Global.levelTime)
 	else:
 		if parent.movement.y > 1000 and Global.livesP2 > 0 and !Global.gameOver:
 			parent.movement = Vector2.ZERO
-			Global.livesP2 -= 1
+			parent.update_lives_by(-1)
 			await CheckGameOver(Global.livesP2,Global.levelTimeP2)
 
 func CheckGameOver(lifeCount: int,timerVal: float) -> void:

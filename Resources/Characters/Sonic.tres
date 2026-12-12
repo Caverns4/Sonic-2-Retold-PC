@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c3n21l6vapp5s" path="res://Resources/CharacterData.gd" id="2_7ogli"]
 [ext_resource type="PackedScene" uid="uid://d1e4muavtnun6" path="res://Graphics/Players/PlayerAnimations/Sonic.tscn" id="2_x7pvv"]
 [ext_resource type="Texture2D" uid="uid://bbay4a22mu6dr" path="res://Graphics/HUD/LifeIcon_SonicNew.png" id="3_s4h8x"]
+[ext_resource type="Material" uid="uid://bam6ukuirdx8t" path="res://Models/Player/SonicFaceMat.tres" id="4_s4h8x"]
 [ext_resource type="PackedScene" uid="uid://c62dv25je5kes" path="res://Graphics/Special Stage/SS_Sonic_Test.tscn" id="5_kof1u"]
 [ext_resource type="Material" uid="uid://dnu0ybveitkt4" path="res://Resources/CharacterPalettes/Sonic_Pal.tres" id="6_x7pvv"]
 
@@ -16,6 +17,7 @@ life_icon = ExtResource("3_s4h8x")
 character_sprite = ExtResource("2_x7pvv")
 special_stage_sprite = ExtResource("5_kof1u")
 character_3D_model = ExtResource("1_4kqo8")
+model_face_material = ExtResource("4_s4h8x")
 super_palette = ExtResource("6_x7pvv")
 super_jump_height = 8.0
 super_top_speed = 10.0

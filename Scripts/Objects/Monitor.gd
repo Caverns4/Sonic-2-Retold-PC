@@ -162,12 +162,12 @@ func destroy() -> void:
 		ITEMTYPES.QMARK:
 			pass
 		ITEMTYPES.LIFEP1: # 1up
-			Global.lives += 1
+			playerTouch.update_lives_by(1)
 			if !Global.two_player_mode:
 				Global.temporary_coins += 1
 			await SoundDriver.playExtraLifeMusic()
 		ITEMTYPES.LIFEP2: #2-Player 1up
-			Global.livesP2 +=1
+			playerTouch.update_lives_by(1)
 			await SoundDriver.playExtraLifeMusic()
 
 

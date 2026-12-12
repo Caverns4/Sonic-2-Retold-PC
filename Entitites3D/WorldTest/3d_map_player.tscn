@@ -51,4 +51,22 @@ target_position = Vector3(0, -0.25, 0)
 [node name="CharacterShadow" parent="." unique_id=134830940 instance=ExtResource("3_kpvvr")]
 base_scale = 0.8
 
+[node name="Timers" type="Node" parent="." unique_id=921922560]
+
+[node name="InvincibleTimer" type="Timer" parent="Timers" unique_id=1415254577]
+wait_time = 20.0
+one_shot = true
+
+[node name="SpeedShoesTime" type="Timer" parent="Timers" unique_id=556409289]
+wait_time = 20.0
+one_shot = true
+
+[node name="InvulnerableTime" type="Timer" parent="Timers" unique_id=1274648681]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="Timers/InvincibleTimer" to="." method="_on_invincibility_time_timeout"]
+[connection signal="timeout" from="Timers/SpeedShoesTime" to="." method="_on_speed_shoes_time_timeout"]
+[connection signal="timeout" from="Timers/InvulnerableTime" to="." method="_on_invulnerable_time_timeout"]
+
 [editable path="Sonic"]

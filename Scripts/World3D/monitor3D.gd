@@ -52,5 +52,14 @@ func give_item() -> void:
 		gift_player.get_ring(10)
 	if item_type == TYPE.INVINCIBILITY:
 		SoundDriver.playMusic(SoundDriver.themes[SoundDriver.THEME.INVINCIBLE])
+		gift_player.set_invulnerable_time(20.0)
 	if item_type == TYPE.SPEED_SHOES:
 		SoundDriver.playMusic(SoundDriver.themes[SoundDriver.THEME.SPEED])
+		gift_player.set_speed_shoe_time(20.0)
+	if item_type == TYPE.LIFE:
+			gift_player.update_lives_by(1)
+			if !Global.two_player_mode:
+				Global.temporary_coins += 1
+			@warning_ignore("missing_await")
+			SoundDriver.playExtraLifeMusic()
+		

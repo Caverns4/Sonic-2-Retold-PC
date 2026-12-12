@@ -18,6 +18,7 @@ func _process(_delta: float) -> void:
 		# play super animation
 		parent.sfx[18].play()
 		parent.animator.play("super")
+		parent.turn_super.emit()
 		# wait for aniamtion to finish before activating super completely
 		await parent.animator.animation_finished
 		
