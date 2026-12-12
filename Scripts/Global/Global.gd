@@ -82,7 +82,7 @@ var gameOver: bool = false
 
 # characters (if you want more you should add one here, see the player script too for more settings)
 enum CHARACTERS {NONE,SONIC,TAILS,KNUCKLES,AMY,MIGHTY,RAY,SONIC_BETA}
-var PlayerChar1: int = CHARACTERS.TAILS
+var PlayerChar1: int = CHARACTERS.SONIC
 var PlayerChar2: int = CHARACTERS.NONE
 
 const character_resources: Dictionary[CHARACTERS,CharacterData] = {
@@ -90,6 +90,9 @@ const character_resources: Dictionary[CHARACTERS,CharacterData] = {
 	CHARACTERS.SONIC: preload("res://Resources/Characters/Sonic.tres"),
 	CHARACTERS.TAILS: preload("res://Resources/Characters/Miles.tres"),
 	CHARACTERS.KNUCKLES: preload("res://Resources/Characters/Knuckles.tres"),
+	CHARACTERS.AMY: preload("res://Resources/Characters/Amy.tres"),
+	CHARACTERS.MIGHTY: preload("res://Resources/Characters/Mighty.tres"),
+	CHARACTERS.RAY: preload("res://Resources/Characters/Ray.tres"),
 }
 
 

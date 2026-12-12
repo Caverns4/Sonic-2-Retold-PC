@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://rkopnvq0apu0"]
+
+[ext_resource type="PackedScene" uid="uid://d3vtvdbdn6g8v" path="res://Graphics/Players/PlayerAnimations/Amy.tscn" id="1_ep4wo"]
+[ext_resource type="Texture2D" uid="uid://dtb4olo2n0bc6" path="res://Graphics/HUD/LifeIconAmy.png" id="2_raafh"]
+[ext_resource type="PackedScene" uid="uid://8gum31xicqi1" path="res://Graphics/Special Stage/SS_Amy.tscn" id="4_hnj4t"]
+[ext_resource type="Script" uid="uid://c3n21l6vapp5s" path="res://Resources/CharacterData.gd" id="5_x7xjw"]
+[ext_resource type="Material" uid="uid://csk3c6y5h1s4u" path="res://Resources/CharacterPalettes/Amy_Pal.tres" id="5_xdn6t"]
+
+[resource]
+script = ExtResource("5_x7xjw")
+display_name = "Amy"
+life_icon = ExtResource("2_raafh")
+character_sprite = ExtResource("1_ep4wo")
+special_stage_sprite = ExtResource("4_hnj4t")
+super_palette = ExtResource("5_xdn6t")
+hitbox_size = 1
+metadata/_custom_type_script = "uid://c3n21l6vapp5s"

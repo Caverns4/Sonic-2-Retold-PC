@@ -61,7 +61,7 @@ func _ready() -> void:
 	for i in player_skin.get_children():
 		if i is AnimationPlayer:
 			animator = i
-			animator.playback_default_blend_time = 0.5
+			animator.playback_default_blend_time = 0.25
 			break
 	if Global.PlayerChar1 == Global.CHARACTERS.KNUCKLES:
 		JUMP_VELOCITY = 6.0

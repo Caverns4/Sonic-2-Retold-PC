@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://dwogbpqlj186v"]
+
+[ext_resource type="PackedScene" uid="uid://bid0smn88vc0n" path="res://Models/Player/Mighty.glb" id="1_aehna"]
+[ext_resource type="PackedScene" uid="uid://sbta787c4fwk" path="res://Graphics/Players/PlayerAnimations/Mighty.tscn" id="2_aehna"]
+[ext_resource type="Texture2D" uid="uid://byqqnyn7oexs0" path="res://Graphics/HUD/LifeIconMighty.png" id="3_8gncs"]
+[ext_resource type="Material" uid="uid://coej2843ngy03" path="res://Models/Player/MightyFaceMat.tres" id="4_aehna"]
+[ext_resource type="Script" uid="uid://c3n21l6vapp5s" path="res://Resources/CharacterData.gd" id="5_x8646"]
+[ext_resource type="PackedScene" uid="uid://31281xrcuftt" path="res://Graphics/Special Stage/SS_Mighty.tscn" id="6_6t4qw"]
+[ext_resource type="Material" uid="uid://bs7lisq455a7" path="res://Resources/CharacterPalettes/Knuckles_Pal.tres" id="7_g58y6"]
+
+[resource]
+script = ExtResource("5_x8646")
+display_name = "Mighty"
+life_icon = ExtResource("3_8gncs")
+character_sprite = ExtResource("2_aehna")
+special_stage_sprite = ExtResource("6_6t4qw")
+character_3D_model = ExtResource("1_aehna")
+model_face_material = ExtResource("4_aehna")
+super_palette = ExtResource("7_g58y6")
+metadata/_custom_type_script = "uid://c3n21l6vapp5s"

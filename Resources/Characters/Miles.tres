@@ -19,5 +19,4 @@ character_3D_model = ExtResource("1_stdxc")
 model_face_material = ExtResource("4_stdxc")
 super_palette = ExtResource("7_8eqy4")
 hitbox_size = 1
-super_top_speed = 10.0
 metadata/_custom_type_script = "uid://c3n21l6vapp5s"

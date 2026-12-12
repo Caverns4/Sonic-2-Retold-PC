@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://bxhlagfu884ri"]
+
+[ext_resource type="PackedScene" uid="uid://ducsw3pxib650" path="res://Graphics/Players/PlayerAnimations/Ray.tscn" id="1_bbg4y"]
+[ext_resource type="Texture2D" uid="uid://bwmq511y047pa" path="res://Graphics/HUD/LifeIconRay.png" id="2_avr8t"]
+[ext_resource type="PackedScene" uid="uid://cdt4t4dvc0ash" path="res://Graphics/Special Stage/SS_Ray.tscn" id="4_vykcg"]
+[ext_resource type="Script" uid="uid://c3n21l6vapp5s" path="res://Resources/CharacterData.gd" id="5_pki0i"]
+
+[resource]
+script = ExtResource("5_pki0i")
+display_name = "Ray"
+life_icon = ExtResource("2_avr8t")
+character_sprite = ExtResource("1_bbg4y")
+special_stage_sprite = ExtResource("4_vykcg")
+metadata/_custom_type_script = "uid://c3n21l6vapp5s"
