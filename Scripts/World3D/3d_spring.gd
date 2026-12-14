@@ -12,7 +12,7 @@ func _on_bounce_area_body_entered(body: Node3D) -> void:
 	body.velocity = global_position.direction_to(
 		base_pos.global_position) * spring_power
 	SoundDriver.play_sound(spring_sfx)
-	var player:Player3D = body as Player3D
-	if player is Player3D and !player.floor_sensor.is_colliding():
+	var player:PhysicsPlayer3D = body as PhysicsPlayer3D
+	if player and !player.floor_sensor.is_colliding():
 		player.animator.play("Spring",0.0)
 	

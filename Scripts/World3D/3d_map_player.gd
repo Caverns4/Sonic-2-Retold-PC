@@ -1,24 +1,24 @@
-class_name Player3D
-extends CharacterBody3D
+class_name PhysicsPlayer3D
+extends CharacterBase3D
 
 var character: int = Global.CHARACTERS.SONIC
 var character_data: CharacterData = null
 
-@onready var player_skin: Node3D = $Sonic #TODO: Create resources
-@onready var floor_sensor: RayCast3D = $FloorSensor
 @onready var invincible_time: Timer = $Timers/InvincibleTimer
 @onready var speed_shoes_time: Timer = $Timers/SpeedShoesTime
 @onready var invulnerable_time: Timer = $Timers/InvulnerableTime
-@onready var animator: AnimationPlayer = null
+@onready var camera: Camera3D = $CameraRig/SpringArm3D/Camera3D
 
-## TODO: Rework all of this into a resource.
-const SPEED: float = 6.0*2
-const ACCEL: float = 12.0
-const BRAKE: float = 32.0
-const SLOPE_RESIST: float = 20.0
-var JUMP_VELOCITY: float = 6.5
-const AIR_DRAG: float = 0.5
-const TILT_SPEED: float = 24.0
+@export_group("Ground movement")
+const top_speed: float = 12.0
+const acceleration: float = 12.0
+const brake_speed: float = 32.0
+const slop_resistance: float = 20.0
+
+@export_group("Air movement")
+@export var jump_vel: float = 6.5
+@export var jump_hold_vel: float = 20.0
+@export var air_drag: float = 0.5
 
 
 const REPEL_LOCK_TIME: float = 0.5
@@ -30,13 +30,21 @@ var speed: float = 0.0
 
 var control_lock: float = 0.0
 
-var ring_count: int = 0
-var attacking_animations: Array[StringName] = ["Roll"]
+var ring_count: int = 0:
+	set(value):
+		ring_count = value
+		update_ring_count.emit(ring_count)
+
+var attacking_animations: Array[StringName] = [&"Roll",&"Jump"]
 var is_attacking: bool = false :
 	get:
 		if animator and attacking_animations.has(animator.current_animation):
 			return true
 		return false
+
+var has_invincibility: bool = false
+var has_speed_shoes: bool = false
+var is_vulnerable: bool = true
 
 #signals, mostly unused currently.
 signal update_ring_count(amt: int)
@@ -47,7 +55,7 @@ signal turn_super
 
 
 func _ready() -> void:
-	player_skin.queue_free()
+	character_puppet.queue_free()
 	
 	character = Global.PlayerChar1
 	# Character settings
@@ -55,24 +63,24 @@ func _ready() -> void:
 	
 	var new_player: Node3D = character_data.character_3D_model.instantiate()
 	add_child(new_player)
-	player_skin = new_player
+	character_puppet = new_player
 	
 	await get_tree().process_frame
-	for i in player_skin.get_children():
-		if i is AnimationPlayer:
-			animator = i
-			animator.playback_default_blend_time = 0.25
-			break
-	if Global.PlayerChar1 == Global.CHARACTERS.KNUCKLES:
-		JUMP_VELOCITY = 6.0
+	super()
+	
+	jump_vel = character_data.jump_height
 
 func _physics_process(delta: float) -> void:
 	_align_to_floor(delta)
 	
+	if current_state:
+		current_state.process_state(delta)
+	
 	if !is_on_floor():
 		velocity += get_gravity() * delta * 1.2
 	elif is_on_floor() and Input.is_action_just_pressed("ui_accept"):
-		velocity += up_direction * JUMP_VELOCITY
+		apply_floor_snap()
+		velocity += up_direction * jump_vel
 		animator.play("Roll")
 		SoundDriver.play_sound(jump_sfx)
 
@@ -87,18 +95,20 @@ func _physics_process(delta: float) -> void:
 		input_dir = Vector2.ZERO
 		control_lock -= delta
 	var direction: Vector3 = (global_basis * Vector3(input_dir.x, 0, input_dir.y))
+	
+	
 	if direction.length() > 1.0: direction = direction.normalized()
 	if direction:
 		var is_braking: bool = linear_velocity.dot(direction) < 0.0
 		if is_braking: #Braking, in air or on the ground.
-			linear_velocity = linear_velocity.move_toward(direction*SPEED,BRAKE*delta)
-		elif speed > SPEED and is_on_floor(): #Over top speed on ground
-			var steering: Vector3 = linear_velocity.move_toward(direction*SPEED,ACCEL*delta)
+			linear_velocity = linear_velocity.move_toward(direction*top_speed,brake_speed*delta)
+		elif speed > top_speed and is_on_floor(): #Over top speed on ground
+			var steering: Vector3 = linear_velocity.move_toward(direction*top_speed,acceleration*delta)
 			linear_velocity = steering.normalized() * speed
-		elif speed > SPEED and !is_on_floor():
-			linear_velocity *= exp(-AIR_DRAG * delta)
+		elif speed > top_speed and !is_on_floor():
+			linear_velocity *= exp(-air_drag * delta)
 		else: #Below or equal top speed, or in air
-			linear_velocity = linear_velocity.move_toward(direction*SPEED,ACCEL*delta)
+			linear_velocity = linear_velocity.move_toward(direction*top_speed,acceleration*delta)
 		
 		if is_on_floor():
 			linear_velocity = _do_slope_resist(linear_velocity,delta)
@@ -106,64 +116,52 @@ func _physics_process(delta: float) -> void:
 		var local_vel: Vector3 = global_basis.inverse() * linear_velocity
 		
 		
-		var new_rotation_y: float = lerp_angle(player_skin.rotation.y,
+		var new_rotation_y: float = lerp_angle(character_puppet.rotation.y,
 		atan2(local_vel.x,local_vel.z), delta*60.0)
-		player_skin.rotation.y = new_rotation_y
+		character_puppet.rotation.y = new_rotation_y
 		
 		
 	else:
-		linear_velocity = linear_velocity.move_toward(Vector3.ZERO, ACCEL * delta)
-	speed = linear_velocity.length()
+		linear_velocity = linear_velocity.move_toward(Vector3.ZERO, acceleration * delta)
 	velocity = linear_velocity + vertical_vel
 
 	move_and_slide()
+	
+	vertical_vel = up_direction * velocity.dot(up_direction)
+	linear_velocity = velocity - vertical_vel
+	speed = linear_velocity.length()
+	
 	if is_on_floor() and up_direction.dot(Vector3.UP) < 0.6 and speed < 2.0:
 		_do_slope_repel()
 	
 	do_animation()
 	set_collision_mask_value(21,!is_attacking)
 
+func get_direction_from_input() -> Vector3:
+	# Direction locked: keep going the way we're already going (on the ground plane only)
+	if control_lock > 0.0:
+		return velocity.slide(up_direction)
 
-func _align_to_floor(delta: float) -> void:
-	var up: Vector3 = up_direction
-	var new_up: Vector3
-	if is_on_floor():
-		new_up = get_floor_normal()
-		velocity = Quaternion(up, new_up) * velocity
-	else:
-		var weight: float = 1.0 - exp(-8.0 * delta)
-		if up_direction.dot(Vector3.UP) < -0.99:
-			new_up = (up_direction + global_basis.x * 0.5).normalized()  # dodge the upside-down slerp edge case
-		else:
-			new_up = up_direction.slerp(Vector3.UP, weight).normalized()
+	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward", 0.125)
 
-	up_direction = new_up
-	_xform_to_up(delta)
-	_correct_heading()
+	# Camera axes, flattened onto the surface plane
+	var cam_forward: Vector3 = (-camera.global_basis.z).slide(up_direction)
+	var cam_right: Vector3 = camera.global_basis.x.slide(up_direction)
 
-# If the player is on an even floor, fix the controls. 
-func _correct_heading() -> void:
-	if up_direction.dot(Vector3.UP) < 0.7: return
+	# Camera looking straight along "up": fall back to the camera's own up axis
+	if cam_forward.length_squared() < 0.001:
+		cam_forward = camera.global_basis.y.slide(up_direction)
 
-	var up: Vector3 = global_basis.y
-	var forward: Vector3 = (Vector3.BACK - up * Vector3.BACK.dot(up)).normalized()
-	var right: Vector3 = up.cross(forward)
+	cam_forward = cam_forward.normalized()
+	cam_right = cam_right.normalized()
 
-	# Remember where the skin is facing in the world, rebuild the body, then restore it
-	var skin_basis: Basis = player_skin.global_basis
-	global_basis = Basis(right, up, forward)
-	player_skin.global_basis = skin_basis
-
-# Shift the player towards the floor they should be on.
-func _xform_to_up(delta: float) -> void:
-	var up_dir: Vector3 = global_basis.y
-	var full_turn: Quaternion = Quaternion(up_dir, up_direction)
-	var next_xform: Quaternion = Quaternion.IDENTITY.slerp(full_turn, TILT_SPEED*delta)
-	global_basis = (Basis(next_xform) * global_basis).orthonormalized()
+	# input_dir.y is negative for "forward", so flip it
+	var direction: Vector3 = cam_right * input_dir.x + cam_forward * -input_dir.y
+	return direction
 
 func _do_slope_resist(linear_velocity: Vector3, delta: float) -> Vector3:
 	var downhill: Vector3 = Vector3.DOWN - up_direction * Vector3.DOWN.dot(up_direction)
-	return linear_velocity + downhill * SLOPE_RESIST * delta
+	return linear_velocity + downhill * slop_resistance * delta
 
 
 # Stop treating this surface as the floor
@@ -199,10 +197,10 @@ func update_lives_by(amt: int) -> void:
 	Global.lives += amt
 	update_life_count.emit(amt)
 
-func hit_player(damagePoint: Vector3 = global_position) -> void:
+func hit_player(damage_position: Vector3 = global_position) -> void:
 	pass
 
-func kill(soundID: int = 6) -> void:
+func kill(sound_id: int = 6) -> void:
 	pass
 
 func set_invincibility_time(time: float) -> void:
@@ -219,11 +217,14 @@ func set_invulnerable_time(time: float) -> void:
 
 func _on_invincibility_time_timeout() -> void:
 	SoundDriver.playMusic(SoundDriver.themes[SoundDriver.THEME.NORMAL])
-
+	invincibility_over.emit()
+	has_invincibility = false
 
 func _on_speed_shoes_time_timeout() -> void:
 	SoundDriver.playMusic(SoundDriver.themes[SoundDriver.THEME.NORMAL])
+	speed_shoes_over.emit()
+	has_speed_shoes = false
 
 
 func _on_invulnerable_time_timeout() -> void:
-	pass # Replace with function body.
+	is_vulnerable = true

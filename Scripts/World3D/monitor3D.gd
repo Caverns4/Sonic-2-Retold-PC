@@ -11,7 +11,7 @@ var pop_sfx: AudioStream = preload("res://Audio/SFX/Objects/s2br_Destroy.wav")
 
 @onready var icon: Sprite3D = $Icon
 
-var gift_player: Player3D = null
+var gift_player: PhysicsPlayer3D = null
 
 func _ready() -> void:
 	icon.frame = item_type+2
@@ -25,7 +25,7 @@ func _ready() -> void:
 
 
 func _on_hitbox_body_entered(body: Node3D) -> void:
-	var player: Player3D = body as Player3D
+	var player: PhysicsPlayer3D = body as PhysicsPlayer3D
 	if player and player.is_attacking:
 		if !player.is_on_floor():
 			if player.velocity.y > 0:

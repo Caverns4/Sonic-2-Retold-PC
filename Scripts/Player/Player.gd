@@ -23,10 +23,6 @@ const airWarning: float = 5.0 # time between air meter sound
 
 @export var disablePartner: bool = false
 
-# Signals
-signal enemy_bounced
-signal turned_super
-
 # Speed variables
 var acc: float = 0.046875			#acceleration
 var dec: float = 0.5				#deceleration
@@ -63,7 +59,7 @@ var super_time: float = 0
 ## True is the Character is in Super Form. Depends on invTime.
 var is_super: bool = false:
 	set(value):
-		turned_super.emit()
+		turn_super.emit()
 		is_super = value
 ## Speed Shoes time remaining (Seconds)
 var shoe_time: float = 0
@@ -294,12 +290,13 @@ var poleGrabID: Node = null
 ## A node, if any, that id overrideing normal object control.
 var controlObject: Node = null
 
+# Signals
+signal enemy_bounced
+signal turn_super
 signal update_ring_count(amt: int)
 signal update_life_count(amt: int)
 signal invincibility_over
 signal speed_shoes_over
-@warning_ignore("unused_signal")
-signal turn_super
 
 func _ready() -> void:
 	super()

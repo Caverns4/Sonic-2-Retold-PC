@@ -19,7 +19,7 @@ func _ready() -> void:
 		var sprite: Sprite2D = Sprite2D.new()
 		parent_node.call_deferred("add_child",sprite)
 		sprites.append(sprite)
-	player.turned_super.connect(activate)
+	player.turn_super.connect(activate)
 
 func _check_character() -> void:
 	if player.character != Global.CHARACTERS.SONIC:

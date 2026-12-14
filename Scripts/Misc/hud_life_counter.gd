@@ -6,10 +6,10 @@ extends Control
 @onready var life_label: Label = $LifeText
 
 var player: Player2D
-var player3D: Player3D
+var player3D: PhysicsPlayer3D
 
 func setup(new_player: Node, life_count: int) -> void:
-	if new_player is Player3D:
+	if new_player is PhysicsPlayer3D:
 		player3D = new_player
 	else:
 		player = new_player

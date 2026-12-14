@@ -4,11 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://djgc60ig1v7rb" path="res://Models/Player/Sonic.glb" id="2_kpvvr"]
 [ext_resource type="Script" uid="uid://bisl22tpsy217" path="res://Scripts/World3D/camera_rig.gd" id="3_bqp0k"]
 [ext_resource type="PackedScene" uid="uid://dtxlqqojq48mo" path="res://Entitites3D/WorldTest/character_shadow.tscn" id="3_kpvvr"]
+[ext_resource type="Script" uid="uid://cdjmj6c80bwt5" path="res://Scripts/World3D/PlayerStates/free.gd" id="4_fvko6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fjdrd"]
 height = 1.0
 
-[node name="3DMapPlayer" type="CharacterBody3D" unique_id=1365510568]
+[node name="3DMapPlayer" type="CharacterBody3D" unique_id=1365510568 node_paths=PackedStringArray("character_puppet")]
 collision_layer = 4096
 collision_mask = 8207
 floor_stop_on_slope = false
@@ -16,6 +17,7 @@ floor_constant_speed = true
 floor_max_angle = 0.61086524
 floor_snap_length = 0.5
 script = ExtResource("1_2s5wh")
+character_puppet = NodePath("Sonic")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=626087690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -24,7 +26,7 @@ shape = SubResource("CapsuleShape3D_fjdrd")
 [node name="Sonic" parent="." unique_id=1081596978 instance=ExtResource("2_kpvvr")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Sonic" index="1" unique_id=685115734]
+[node name="AnimationPlayer" parent="Sonic" index="1" unique_id=61325733]
 autoplay = &"Idle"
 
 [node name="TrackPoint" type="Node3D" parent="." unique_id=1725948020]
@@ -46,7 +48,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 target_position = Vector3(0, -0.25, 0)
 
-[node name="StateMachine" type="Node" parent="." unique_id=1074570129]
+[node name="StateContainer" type="Node" parent="." unique_id=1074570129]
+
+[node name="Free" type="Node" parent="StateContainer" unique_id=2033746778]
+script = ExtResource("4_fvko6")
+state_name = &"Free"
+metadata/_custom_type_script = "uid://c7il5iqarnsd8"
 
 [node name="CharacterShadow" parent="." unique_id=134830940 instance=ExtResource("3_kpvvr")]
 base_scale = 0.8

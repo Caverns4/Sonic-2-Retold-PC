@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dqeqlsrjg62qs"]
 
 [ext_resource type="Script" uid="uid://djcyvq02nl216" path="res://Scripts/World3D/world3D.gd" id="1_0mra5"]
-[ext_resource type="Texture2D" uid="uid://jowkedgx35g5" path="res://Graphics/World3D/_f.png" id="1_a6jsl"]
 [ext_resource type="AudioStream" uid="uid://b23aiesjup068" path="res://Audio/Soundtrack/s2br_HyperHyper.ogg" id="2_woe51"]
+[ext_resource type="Texture2D" uid="uid://bmivoi5hywmdk" path="res://Graphics/Backgrounds/CCZBG.png" id="3_fai44"]
 [ext_resource type="Texture2D" uid="uid://ecm4d6tqmgj7" path="res://Models/Tex/49.png" id="4_fjdrd"]
 [ext_resource type="PackedScene" uid="uid://gibwd6wtsqp6" path="res://Entitites3D/WorldTest/3d_map_player.tscn" id="5_iex7x"]
 [ext_resource type="Texture2D" uid="uid://qhrve003gy32" path="res://Models/Tex/WallTex1.png" id="5_woe51"]
@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bw1rwvidahu7t" path="res://Models/Tex/FenceTx.png" id="10_fai44"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_wfcgl"]
-panorama = ExtResource("1_a6jsl")
+panorama = ExtResource("3_fai44")
 filter = false
 
 [sub_resource type="Sky" id="Sky_2viih"]
@@ -190,10 +190,6 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1190742643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19, 0)
 shape = SubResource("BoxShape3D_woe51")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1883814568]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
-mesh = SubResource("PlaneMesh_cmbwt")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1259823512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
