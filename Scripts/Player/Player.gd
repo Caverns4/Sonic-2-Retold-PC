@@ -293,6 +293,7 @@ var controlObject: Node = null
 # Signals
 signal enemy_bounced
 signal turn_super
+signal update_score(amt: int)
 signal update_ring_count(amt: int)
 signal update_life_count(amt: int)
 signal invincibility_over
@@ -381,7 +382,9 @@ func _ready() -> void:
 	# set partner sounds to share players (prevents sound overlap)
 	if playerControl == 1 and partner:
 		partner.sfx = sfx
-	
+		update_score.emit(Global.score)
+	else:
+		update_score.emit(Global.scoreP2)
 
 func setup_initial_state() -> void:
 	# set secondary hitboxes
@@ -1063,9 +1066,7 @@ func hit_player(damagePoint: Vector2 = global_position, damageType: int = 0, sou
 		if (shield == SHIELDS.NONE and rings > 0 and (playerControl == 1 or Global.two_player_mode)):
 			sfx[9].play()
 			#ringDisTime = 30.0/60.0 # ignore rings for 64 frames
-			if Global.hud:
-				Global.hud.perfectEnabled = false
-				Global.hud.super_icon_ready(false)
+			if Global.hud: Global.hud.perfectEnabled = false
 			call_deferred('deferred_spill_rings')
 		elif shield == SHIELDS.NONE and (playerControl == 1 or Global.two_player_mode):
 			if Global.debug_mode:
@@ -1114,9 +1115,6 @@ func get_ring() -> void:
 		sfx[7+ringChannel].play()
 		sfx[7].play()
 		ringChannel = int(!ringChannel)
-		
-		if Global.hud and super_form_ready():
-			Global.hud.super_icon_ready(true)
 		
 	elif partner != null:
 		partner.get_ring()

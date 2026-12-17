@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://cex21tixtxlet"]
+
+[ext_resource type="Script" uid="uid://mkcbsbejlme4" path="res://Scripts/Misc/hud_score_time_rings.gd" id="1_2prkq"]
+[ext_resource type="Texture2D" uid="uid://c7d6313minexh" path="res://Graphics/HUD/hud_text.png" id="2_5cfge"]
+[ext_resource type="FontFile" uid="uid://cticydrc4dda2" path="res://Graphics/HUD/hud_numerals.png" id="3_a3syc"]
+[ext_resource type="Texture2D" uid="uid://cjyag5wmcqw5j" path="res://Graphics/HUD/YIcon.png" id="4_qokqq"]
+
+[sub_resource type="Animation" id="Animation_uxdxe"]
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vengb"]
+resource_name = "Super"
+length = 1.2
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3qsc1"]
+_data = {
+&"RESET": SubResource("Animation_uxdxe"),
+&"Super": SubResource("Animation_vengb")
+}
+
+[node name="HUDScoreTimeRings" type="Control" unique_id=47278200]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 112.0
+offset_bottom = 64.0
+script = ExtResource("1_2prkq")
+
+[node name="Score" type="Sprite2D" parent="." unique_id=1091410115]
+texture = ExtResource("2_5cfge")
+centered = false
+vframes = 6
+region_rect = Rect2(0, 0, 40, 48)
+
+[node name="ScoreNumber" type="Label" parent="Score" unique_id=1286198806]
+offset_left = 48.0
+offset_right = 56.0
+offset_bottom = 16.0
+theme_override_fonts/font = ExtResource("3_a3syc")
+text = "     0"
+
+[node name="Time" type="Sprite2D" parent="." unique_id=463759582]
+position = Vector2(0, 16)
+texture = ExtResource("2_5cfge")
+centered = false
+vframes = 6
+frame = 1
+region_rect = Rect2(0, 0, 40, 48)
+
+[node name="Red" type="Sprite2D" parent="Time" unique_id=1967915717]
+visible = false
+texture = ExtResource("2_5cfge")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 48, 40, 16)
+
+[node name="TimeNumbers" type="Label" parent="Time" unique_id=915818911]
+offset_left = 32.0
+offset_right = 96.0
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("3_a3syc")
+text = "00:00:00"
+
+[node name="Rings" type="Sprite2D" parent="." unique_id=1638106800]
+position = Vector2(0, 32)
+texture = ExtResource("2_5cfge")
+centered = false
+vframes = 6
+frame = 2
+region_rect = Rect2(0, 0, 40, 48)
+
+[node name="Red" type="Sprite2D" parent="Rings" unique_id=1737393099]
+visible = false
+texture = ExtResource("2_5cfge")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 64, 40, 16)
+
+[node name="RingCount" type="Label" parent="Rings" unique_id=1436223323]
+offset_left = 48.0
+offset_right = 56.0
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("3_a3syc")
+text = "  0"
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=100973537]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, 56)
+texture = ExtResource("4_qokqq")
+centered = false
+vframes = 8
+frame = 4
+
+[node name="IconAnim" type="AnimationPlayer" parent="Icon" unique_id=1686681289]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_3qsc1")
+autoplay = &"Super"
+
+[node name="FlashTimer" type="Timer" parent="." unique_id=872491511]
+wait_time = 0.25
+autostart = true
+
+[connection signal="timeout" from="FlashTimer" to="." method="_on_flash_timer_timeout"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dtlk8krmkmm4a"]
+[gd_scene format=3 uid="uid://dtlk8krmkmm4a"]
 
 [ext_resource type="Script" uid="uid://c8ft0gla487bm" path="res://Scripts/Menu/filter_intro.gd" id="1_1k4ub"]
 [ext_resource type="Texture2D" uid="uid://djgyh2vkmwqyx" path="res://Graphics/title/SEGA_BG.png" id="1_ks5kd"]
@@ -21,13 +21,13 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.93333334, 0.93333334, 0, 1)
 
-[node name="FilterIntro" type="Node"]
+[node name="FilterIntro" type="Node" unique_id=1641496481]
 script = ExtResource("1_1k4ub")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1918878718]
 layer = -1
 
-[node name="Backdrop" type="TextureRect" parent="CanvasLayer"]
+[node name="Backdrop" type="TextureRect" parent="CanvasLayer" unique_id=394753152]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -37,7 +37,7 @@ texture = ExtResource("1_ks5kd")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Labels" type="Control" parent="CanvasLayer"]
+[node name="Labels" type="Control" parent="CanvasLayer" unique_id=1716944389]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,7 +45,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Title" type="Label" parent="CanvasLayer/Labels"]
+[node name="Title" type="Label" parent="CanvasLayer/Labels" unique_id=689999795]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,7 +59,7 @@ text = "CRT Filter"
 horizontal_alignment = 1
 uppercase = true
 
-[node name="Title2" type="Label" parent="CanvasLayer/Labels"]
+[node name="Title2" type="Label" parent="CanvasLayer/Labels" unique_id=71387385]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -86,7 +86,7 @@ the CRT filter?"
 horizontal_alignment = 1
 uppercase = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=577386654]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -100,19 +100,19 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
-[node name="YesButton" type="Button" parent="CanvasLayer/HBoxContainer"]
+[node name="YesButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=538168215]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_ks5kd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ks5kd")
 theme_override_styles/focus = SubResource("StyleBoxFlat_1k4ub")
 text = " YES "
 
-[node name="NoButton" type="Button" parent="CanvasLayer/HBoxContainer"]
+[node name="NoButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=521645397]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_ks5kd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ks5kd")
 theme_override_styles/focus = SubResource("StyleBoxFlat_1k4ub")
-text = "  No "
+text = " NO  "
 
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/YesButton" to="." method="_on_yes_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/NoButton" to="." method="_on_no_button_pressed"]

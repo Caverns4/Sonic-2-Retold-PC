@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bfj2xbnvabtva"]
+
+[ext_resource type="Texture2D" uid="uid://60ak1q0xrn1s" path="res://Graphics/HUD/hud_gametimeover.png" id="1_2tyk8"]
+[ext_resource type="Script" uid="uid://bv485iq1xlmnh" path="res://Scripts/Misc/hud_game_over.gd" id="1_pd3qj"]
+[ext_resource type="AudioStream" uid="uid://c3tsd0xi30f6s" path="res://Audio/Soundtrack/s2br_GameOver.ogg" id="2_pd3qj"]
+
+[sub_resource type="Animation" id="9"]
+resource_name = "GameOver"
+length = 13.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Game:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-256, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Over:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(256, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="10"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Game:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-256, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Over:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(256, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dmnhc"]
+_data = {
+&"GameOver": SubResource("9"),
+&"RESET": SubResource("10")
+}
+
+[node name="GameOver" type="Control" unique_id=531206185]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pd3qj")
+
+[node name="Game" type="Sprite2D" parent="." unique_id=2000748178]
+position = Vector2(-256, 0)
+texture = ExtResource("1_2tyk8")
+offset = Vector2(-40, 0)
+vframes = 3
+
+[node name="Over" type="Sprite2D" parent="." unique_id=705128071]
+position = Vector2(256, 0)
+texture = ExtResource("1_2tyk8")
+offset = Vector2(40, 0)
+vframes = 3
+frame = 2
+
+[node name="GameOver" type="AnimationPlayer" parent="." unique_id=429703410]
+libraries/ = SubResource("AnimationLibrary_dmnhc")
+
+[node name="GameOverMusic" type="AudioStreamPlayer" parent="." unique_id=570802701]
+stream = ExtResource("2_pd3qj")
+bus = &"Music"

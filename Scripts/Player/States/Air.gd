@@ -28,8 +28,6 @@ func _process(_delta: float) -> void:
 		if (parent.inputs[parent.INPUTS.SUPER] == 1
 		and (parent.movement.y > 0) and parent.super_form_ready()):
 			parent.set_state(parent.STATES.SUPER)
-			if Global.hud:
-				Global.hud.iconAnim.play("RESET")
 		# Shield actions
 		elif (parent.any_action_pressed() and !parent.abilityUsed):
 			# Super actions

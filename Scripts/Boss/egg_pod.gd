@@ -62,7 +62,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 			pass
 		elif !connected and (player.is_attacking() or player.super_time):
 			queue_free()
-			Global.add_score_object(global_position,1,Global.players.find(player))
+			var play_id: int = Global.players.find(player) if Global.two_player_mode else 0
+			Global.add_score_object(global_position,1,play_id)
 			
 			var skipBounce: bool = (player.animator.current_animation == "drop")
 			if !player.ground and !(skipBounce):

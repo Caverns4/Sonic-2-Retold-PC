@@ -83,7 +83,7 @@ layout_mode = 0
 offset_right = 84.0
 offset_bottom = 24.0
 theme_override_constants/h_separation = 0
-text = "Options"
+text = "OPTIONS"
 icon = ExtResource("4_wvq33")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1662878450]

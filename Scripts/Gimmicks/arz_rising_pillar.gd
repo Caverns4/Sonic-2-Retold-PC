@@ -55,10 +55,10 @@ func BreakPillar(body):
 	SoundDriver.play_sound(sound)
 	
 	if score:
-		Global.add_score_object(
-			global_position,
+		var play_id: int = Global.players.find(body) if Global.two_player_mode else 0
+		Global.add_score_object(global_position,
 		Global.SCORE_COMBO[min(Global.SCORE_COMBO.size()-1,body.enemyCounter)],
-		Global.players.find(body))
+		play_id)
 	body.enemyCounter += 1
 	
 	# generate pieces of the block to scatter, use i and j to determine the velocity of each one

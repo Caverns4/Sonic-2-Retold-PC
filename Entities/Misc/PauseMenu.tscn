@@ -69,22 +69,22 @@ theme_override_styles/separator = SubResource("StyleBoxLine_abihq")
 [node name="Continue" parent="PauseMenu/VBoxContainer" unique_id=1390657914 instance=ExtResource("4_0jcpr")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "continue"
+text = "CONTINUE"
 
 [node name="Options" parent="PauseMenu/VBoxContainer" unique_id=200700822 instance=ExtResource("4_0jcpr")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "options"
+text = "OPTION"
 
 [node name="Restart" parent="PauseMenu/VBoxContainer" unique_id=2120541823 instance=ExtResource("4_0jcpr")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "restart"
+text = "RESTART"
 
 [node name="Quit" parent="PauseMenu/VBoxContainer" unique_id=1586281111 instance=ExtResource("4_0jcpr")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "quit"
+text = "QUIT"
 
 [node name="MenuVert" type="AudioStreamPlayer" parent="." unique_id=790286006]
 stream = ExtResource("4_rtnwk")

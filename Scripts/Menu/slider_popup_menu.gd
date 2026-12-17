@@ -24,7 +24,7 @@ var sound_effect: AudioStreamPlayer = null
 
 func  _ready() -> void:
 	SoundDriver.play_sound(sfx_select)
-	title_label.text = title + str(int(initial_value)).lpad(3)
+	title_label.text = title + str(int(initial_value)).lpad(3).to_upper()
 	slider.value = initial_value
 	slider.max_value = max_slider_value
 
@@ -32,7 +32,7 @@ func activate_menu() -> void:
 	$Panel/NinePatchRect/MenuOptions/HSlider.grab_focus()
 
 func _on_h_slider_value_changed(value: float) -> void:
-	title_label.text = title + str(int(value)).lpad(3)
+	title_label.text = title + str(int(value)).lpad(3).to_upper()
 	if sound_effect and !sound_effect.playing:
 		sound_effect.play()
 		var get_bus: String = sound_effect.bus

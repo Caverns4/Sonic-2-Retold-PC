@@ -43,5 +43,5 @@ VBoxContainer/constants/separation = 0
 offset_right = 128.0
 offset_bottom = 8.0
 theme = SubResource("Theme_xig2q")
-text = "Option Text"
+text = "OPTION TEXT"
 alignment = 0

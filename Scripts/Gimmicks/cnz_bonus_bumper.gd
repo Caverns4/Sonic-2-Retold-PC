@@ -11,7 +11,8 @@ func physics_collision(body: Player2D, hitVector: Vector2) -> void:
 	else:
 		body.movement = hitVector.rotated(deg_to_rad(180)) * 360
 	SoundDriver.play_sound(sfx)
-	Global.add_score_object(global_position,0,Global.players.find(body))
+	var play_id: int = Global.players.find(body) if Global.two_player_mode else 0
+	Global.add_score_object(global_position,0,play_id)
 	state +=1
 	$Sprite2D.frame = wrapi(state,0,3)
 	if state > 2:

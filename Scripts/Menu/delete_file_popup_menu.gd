@@ -10,7 +10,7 @@ var file_number: int = 1
 func _ready() -> void:
 	SoundDriver.play_sound(sfx_select)
 	cancel_button.grab_focus()
-	query_text.text = "Delete file " + str(file_number) + "?"
+	query_text.text = ("Delete file " + str(file_number) + "?").to_upper()
 
 func _on_cancel_button_pressed() -> void:
 	SoundDriver.play_sound(sfx_cancel)

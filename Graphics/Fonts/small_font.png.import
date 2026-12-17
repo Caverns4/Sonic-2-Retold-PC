@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/small_font.png-62d5a8b2d86f2c466425e37aa153cb
 
 [params]
 
-character_ranges=PackedStringArray("33-126", "32")
+character_ranges=PackedStringArray("0x20-0x7E")
 kerning_pairs=PackedStringArray()
 columns=16
 rows=6

@@ -603,18 +603,19 @@ theme_override_constants/separation = 0
 
 [node name="1Player" parent="CanvasLayer/Menu" unique_id=1390657914 instance=ExtResource("9_8i1fh")]
 layout_mode = 2
+text = "1 PLAYER"
 
 [node name="2PlayerVS" parent="CanvasLayer/Menu" unique_id=1940073986 instance=ExtResource("9_8i1fh")]
 layout_mode = 2
-text = "2 Player vs"
+text = "2 PLAYER VS"
 
 [node name="Options" parent="CanvasLayer/Menu" unique_id=849526015 instance=ExtResource("9_8i1fh")]
 layout_mode = 2
-text = "options"
+text = "OPTIONS"
 
 [node name="Quit" parent="CanvasLayer/Menu" unique_id=165990656 instance=ExtResource("9_8i1fh")]
 layout_mode = 2
-text = "quit to desktop"
+text = "QUIT TO DESKTOP"
 
 [node name="Cover" type="CanvasLayer" parent="." unique_id=877930667]
 layer = -1

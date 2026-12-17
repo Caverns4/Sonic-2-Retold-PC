@@ -83,7 +83,7 @@ var gameOver: bool = false
 # characters (if you want more you should add one here, see the player script too for more settings)
 enum CHARACTERS {NONE,SONIC,TAILS,KNUCKLES,AMY,MIGHTY,RAY,SONIC_BETA}
 var PlayerChar1: int = CHARACTERS.SONIC
-var PlayerChar2: int = CHARACTERS.NONE
+var PlayerChar2: int = CHARACTERS.TAILS
 
 const character_resources: Dictionary[CHARACTERS,CharacterData] = {
 	CHARACTERS.NONE: preload("res://Resources/Characters/Coins.tres"),
@@ -267,8 +267,8 @@ var crt_resolutions: Array[Vector2] = [
 ]
 
 ## On or off strings
-const on_off: Array = ["off","on"]
-const aspect_strings: Array = ["4x3","16x9"]
+const on_off: Array = ["OFF","ON"]
+const aspect_strings: Array = ["4X3","16X9"]
 
 # Hazard type references
 enum HAZARDS {NORMAL, FIRE, ELEC, WATER}

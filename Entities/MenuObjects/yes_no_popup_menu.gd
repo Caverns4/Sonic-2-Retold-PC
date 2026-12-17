@@ -9,7 +9,7 @@ var start_on_yes: bool = true
 
 func  _ready() -> void:
 	SoundDriver.play_sound(sfx_select)
-	title_label.text = question
+	title_label.text = question.to_upper()
 	if start_on_yes:
 		$Panel/NinePatchRect/MenuOptions/AcceptButton.grab_focus()
 	else:

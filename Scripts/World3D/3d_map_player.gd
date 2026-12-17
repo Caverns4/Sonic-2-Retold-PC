@@ -47,6 +47,7 @@ var has_speed_shoes: bool = false
 var is_vulnerable: bool = true
 
 #signals, mostly unused currently.
+signal update_score(amt: int)
 signal update_ring_count(amt: int)
 signal update_life_count(amt: int)
 signal invincibility_over
@@ -72,6 +73,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_align_to_floor(delta)
+	if control_lock > 0.0:
+		control_lock -= delta
 	
 	if current_state:
 		current_state.process_state(delta)
@@ -82,6 +85,7 @@ func _physics_process(delta: float) -> void:
 		apply_floor_snap()
 		velocity += up_direction * jump_vel
 		animator.play("Roll")
+		control_lock = 0.0
 		SoundDriver.play_sound(jump_sfx)
 
 	# Split velocity into "along up" and "along the surface".
@@ -90,12 +94,12 @@ func _physics_process(delta: float) -> void:
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	if control_lock > 0.0:
-		input_dir = Vector2.ZERO
-		control_lock -= delta
-	var direction: Vector3 = (global_basis * Vector3(input_dir.x, 0, input_dir.y))
-	
+	#var input_dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	#if control_lock > 0.0:
+	#	input_dir = Vector2.ZERO
+	#	control_lock -= delta
+	#var direction: Vector3 = (global_basis * Vector3(input_dir.x, 0, input_dir.y))
+	var direction: Vector3 = get_direction_from_input()
 	
 	if direction.length() > 1.0: direction = direction.normalized()
 	if direction:
@@ -142,8 +146,14 @@ func get_direction_from_input() -> Vector3:
 	if control_lock > 0.0:
 		return velocity.slide(up_direction)
 
-	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward", 0.125)
-
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var input_dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var direction: Vector3 = (global_basis * Vector3(input_dir.x, 0, input_dir.y))
+	
+	direction = direction.rotated(Vector3.UP,camera.rotation.y)
+	print(direction)
+	return direction
 	# Camera axes, flattened onto the surface plane
 	var cam_forward: Vector3 = (-camera.global_basis.z).slide(up_direction)
 	var cam_right: Vector3 = camera.global_basis.x.slide(up_direction)
@@ -156,7 +166,7 @@ func get_direction_from_input() -> Vector3:
 	cam_right = cam_right.normalized()
 
 	# input_dir.y is negative for "forward", so flip it
-	var direction: Vector3 = cam_right * input_dir.x + cam_forward * -input_dir.y
+	#var direction: Vector3 = cam_right * input_dir.x + cam_forward * -input_dir.y
 	return direction
 
 func _do_slope_resist(linear_velocity: Vector3, delta: float) -> Vector3:

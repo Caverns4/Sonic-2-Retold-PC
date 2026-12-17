@@ -37,6 +37,8 @@ metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1376870408 instance=ExtResource("15_005t2")]
 position = Vector2(96, 656)
+disablePartner = false
+pixelObjectStep = 4
 
 [node name="Entities" type="Node" parent="." unique_id=2040554361]
 

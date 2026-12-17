@@ -45,7 +45,7 @@ offset_left = 16.0
 offset_top = 72.0
 offset_right = 72.0
 offset_bottom = 80.0
-text = "no save"
+text = "NO SAVE"
 
 [node name="CharacterIcon" type="Sprite2D" parent="." unique_id=633381395]
 unique_name_in_owner = true

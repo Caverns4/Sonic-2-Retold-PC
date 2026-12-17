@@ -293,7 +293,7 @@ offset_top = 96.0
 offset_right = 80.0
 offset_bottom = 120.0
 theme = SubResource("Theme_v6wle")
-text = "accept"
+text = "ACCEPT"
 
 [node name="Label" type="Label" parent="Panel/NinePatchRect/Control/AcceptButton" unique_id=1277001849]
 layout_mode = 0
@@ -301,7 +301,7 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 56.0
 offset_bottom = 16.0
-text = "Accept"
+text = "ACCEPT"
 
 [node name="CancelButton" type="Button" parent="Panel/NinePatchRect/Control" unique_id=2095380607]
 self_modulate = Color(0.93333334, 0.13333334, 0.4, 1)
@@ -311,7 +311,7 @@ offset_top = 96.0
 offset_right = 144.0
 offset_bottom = 120.0
 theme = SubResource("Theme_v6wle")
-text = "cancel"
+text = "CANCEL"
 
 [node name="Label" type="Label" parent="Panel/NinePatchRect/Control/CancelButton" unique_id=2076291133]
 layout_mode = 0
@@ -319,7 +319,7 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 56.0
 offset_bottom = 16.0
-text = "Cancel"
+text = "CANCEL"
 
 [node name="QueryText" type="Label" parent="Panel/NinePatchRect" unique_id=1470670407]
 modulate = Color(0.53333336, 0.53333336, 0.53333336, 1)
@@ -328,7 +328,7 @@ offset_left = 16.0
 offset_top = 8.0
 offset_right = 136.0
 offset_bottom = 16.0
-text = " Select a level "
+text = "  SELECT ZONE"
 
 [node name="ParamText" type="Label" parent="Panel/NinePatchRect" unique_id=139478606]
 modulate = Color(0.53333336, 0.53333336, 0.53333336, 1)
@@ -336,7 +336,7 @@ layout_mode = 0
 offset_top = 80.0
 offset_right = 160.0
 offset_bottom = 88.0
-text = "level name"
+text = "LEVEL NAME"
 horizontal_alignment = 1
 
 [node name="LevelBanner" type="TextureRect" parent="Panel/NinePatchRect" unique_id=532374033]
