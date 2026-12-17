@@ -28,17 +28,17 @@ func _ready() -> void:
 		SoundDriver.music.stream = music
 		SoundDriver.music.play()
 	else:
-		quit_button.text = "return to game"
+		quit_button.text = "RETURN TO GAME"
 		aspect_ratio_button.queue_free()
 		aspect_ratio_button = null
 		$Backdrop.queue_free()
 
-	crt_filter_button.text = "Crt Filter:      " + Global.on_off[int(Main.crt_filter.visible)]
+	crt_filter_button.text = "CRT FILTER:      " + Global.on_off[int(Main.crt_filter.visible)]
 	if aspect_ratio_button:
-		aspect_ratio_button.text = "Aspect Ratio:    " + Global.aspect_strings[int(Global.aspectRatio)]
-	scale_button.text = "scale:" + (str(int(Global.zoomSize))+"x")
+		aspect_ratio_button.text = "ASPECT RATIO:    " + Global.aspect_strings[int(Global.aspectRatio)]
+	scale_button.text = "SCALE:" + (str(int(Global.zoomSize))+"X")
 	var onoff: String = Global.on_off[int(((get_window().mode == Window.MODE_EXCLUSIVE_FULLSCREEN) or (get_window().mode == Window.MODE_FULLSCREEN)))]
-	full_screen_button.text = "Full Screen: " + onoff
+	full_screen_button.text = "FULL SCREEN: " + onoff
 	
 	await get_tree().create_timer(0.5).timeout
 	$Menu/SFXVolumeButton.grab_focus()
@@ -50,7 +50,7 @@ func _on_sfx_volume_button_pressed() -> void:
 	var sfx_menu: SliderPopUpMenu = slider_menu_scene.instantiate()
 	sfx_menu.initial_value = volume_to_int
 	sfx_menu.sound_effect = $MenuSfxVolume
-	sfx_menu.title = "SFX Volume: "
+	sfx_menu.title = "SFX VOLUME: "
 	add_child(sfx_menu)
 	var new_volume: int = await sfx_menu.menu_exit
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"),
@@ -69,7 +69,7 @@ func _on_music_volume_button_pressed() -> void:
 	var sfx_menu: SliderPopUpMenu = slider_menu_scene.instantiate()
 	sfx_menu.initial_value = volume_to_int
 	sfx_menu.sound_effect = $MenuMusicVolume
-	sfx_menu.title = "Music Volume:"
+	sfx_menu.title = "MUSIC VOLUME:"
 	add_child(sfx_menu)
 	var new_volume: int = await sfx_menu.menu_exit
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"),
@@ -85,7 +85,7 @@ func _on_music_volume_button_pressed() -> void:
 func _on_crt_filter_button_pressed() -> void:
 	menu_option = crt_filter_button
 	Main.crt_filter.visible = !Main.crt_filter.visible
-	crt_filter_button.text = "Crt Filter:      " + Global.on_off[int(Main.crt_filter.visible)]
+	crt_filter_button.text = "CRT FILTER:      " + Global.on_off[int(Main.crt_filter.visible)]
 
 
 func _on_aspect_ratio_button_pressed() -> void:
@@ -96,7 +96,7 @@ func _on_aspect_ratio_button_pressed() -> void:
 	#else:
 	#	var resolution = Global.aspectResolutions[Global.aspectRatio]
 	#	get_window().content_scale_size = Vector2i(resolution.x*Global.zoomSize, resolution.y*Global.zoomSize)
-	aspect_ratio_button.text = "Aspect Ratio:    " + Global.aspect_strings[int(Global.aspectRatio)]
+	aspect_ratio_button.text = "ASPECT RATIO:    " + Global.aspect_strings[int(Global.aspectRatio)]
 
 
 func _on_scale_button_pressed() -> void:
@@ -106,7 +106,7 @@ func _on_scale_button_pressed() -> void:
 	sfx_menu.initial_value = Global.zoomSize
 	sfx_menu.min_slider_value = 1
 	sfx_menu.max_slider_value = 5
-	sfx_menu.title = "Scale:"
+	sfx_menu.title = "SCALE:"
 	add_child(sfx_menu)
 	var new_scale: int = await sfx_menu.menu_exit
 	Global.zoomSize = new_scale
@@ -115,7 +115,7 @@ func _on_scale_button_pressed() -> void:
 		(get_window().mode != Window.MODE_FULLSCREEN)):
 			get_window().set_size(get_viewport().get_visible_rect().size*Global.zoomSize)
 	await set_control_lock_state(false)
-	scale_button.text = "scale:" + (str(int(Global.zoomSize))+"x")
+	scale_button.text = ("SCALE:" + (str(int(Global.zoomSize))+"X")).to_upper()
 	scale_button.grab_focus()
 
 
@@ -124,7 +124,7 @@ func _on_fullscreen_button_pressed() -> void:
 	menu_option = full_screen_button
 	get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (!((get_window().mode == Window.MODE_EXCLUSIVE_FULLSCREEN) or (get_window().mode == Window.MODE_FULLSCREEN))) else Window.MODE_WINDOWED
 	var onoff: String = Global.on_off[int(((get_window().mode == Window.MODE_EXCLUSIVE_FULLSCREEN) or (get_window().mode == Window.MODE_FULLSCREEN)))]
-	full_screen_button.text = "Full Screen: " + onoff
+	full_screen_button.text = ("FULL SCREEN: " + onoff).to_upper()
 
 
 func _on_controls_button_pressed() -> void:

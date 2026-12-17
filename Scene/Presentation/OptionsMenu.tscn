@@ -95,36 +95,36 @@ theme = SubResource("Theme_pbrim")
 
 [node name="SFXVolumeButton" parent="Menu" unique_id=1390657914 instance=ExtResource("5_lbgyq")]
 layout_mode = 2
-text = "SFX Volume"
+text = "SFX VOLUME"
 
 [node name="MusicVolumeButton" parent="Menu" unique_id=491141629 instance=ExtResource("5_lbgyq")]
 layout_mode = 2
-text = "Music Volume"
+text = "MUSIC VOLUME"
 
 [node name="CRTFilterButton" parent="Menu" unique_id=503826889 instance=ExtResource("5_lbgyq")]
 layout_mode = 2
-text = "CRT Filter"
+text = "CRT FILTER"
 
 [node name="AspectRatioButton" parent="Menu" unique_id=652605200 instance=ExtResource("5_lbgyq")]
 layout_mode = 2
-text = "Aspect Ratio"
+text = "ASPECT RATIO"
 
 [node name="ScaleButton" parent="Menu" unique_id=1123021765 instance=ExtResource("5_lbgyq")]
 layout_mode = 2
-text = "Scale"
+text = "SCALE"
 
 [node name="FullscreenButton" parent="Menu" unique_id=50793408 instance=ExtResource("5_lbgyq")]
 layout_mode = 2
-text = "Fullscreen
+text = "FULLSCREEN
 "
 
 [node name="ControlsButton" parent="Menu" unique_id=1415996320 instance=ExtResource("5_lbgyq")]
 layout_mode = 2
-text = "Controls"
+text = "CONTROLS"
 
 [node name="BackToTitleButton" parent="Menu" unique_id=513809566 instance=ExtResource("5_lbgyq")]
 layout_mode = 2
-text = "Back To Title"
+text = "BACK TO TITLE"
 
 [node name="Cover" type="CanvasLayer" parent="." unique_id=17616086]
 layer = 0

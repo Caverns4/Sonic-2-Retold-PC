@@ -98,7 +98,7 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 56.0
 offset_bottom = 16.0
-text = "Yes"
+text = "YES"
 horizontal_alignment = 1
 
 [node name="CancelButton" type="Button" parent="Panel/NinePatchRect/MenuOptions" index="1" unique_id=957020853]
@@ -117,7 +117,7 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 56.0
 offset_bottom = 16.0
-text = "No"
+text = "NO"
 horizontal_alignment = 1
 
 [node name="Question" type="Label" parent="Panel/NinePatchRect/MenuOptions" index="2" unique_id=441053542]
@@ -126,7 +126,7 @@ offset_left = 8.0
 offset_top = 4.0
 offset_right = 88.0
 offset_bottom = 12.0
-text = "Question?"
+text = "QUESTION?"
 label_settings = SubResource("LabelSettings_hesfh")
 
 [connection signal="pressed" from="Panel/NinePatchRect/MenuOptions/AcceptButton" to="." method="_on_accept_button_pressed"]

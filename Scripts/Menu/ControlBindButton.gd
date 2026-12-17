@@ -36,7 +36,7 @@ func _ready() -> void:
 func _toggled(toggled_on: bool) -> void:
 	set_process_unhandled_input(toggled_on)
 	if toggled_on:
-		text = "Press key..."
+		text = "PRESS KEY..."
 		control_menu.set_unchecked_buttons(self,true)
 	else:
 		disabled = true
@@ -92,11 +92,11 @@ func update_text() -> void:
 	var events: Array = InputMap.action_get_events(input_str)
 	if events.size() > bind_index:
 		if events[bind_index] is InputEventJoypadButton:
-			text = events[bind_index].as_text().right(8).trim_suffix(")")
-			text = "JP btn " + str(events[bind_index].button_index)
+			text = (events[bind_index].as_text().right(8).trim_suffix(")")).to_upper()
+			text = ("JP btn " + str(events[bind_index].button_index)).to_upper()
 		elif events[bind_index] is InputEventJoypadMotion:
-			text = str(joyAxisNameList[events[bind_index].axis]+str(int(events[bind_index].axis_value)))
+			text = str(joyAxisNameList[events[bind_index].axis]+str(int(events[bind_index].axis_value))).to_upper()
 		else:
-			text = InputMap.action_get_events(input_str)[bind_index].as_text()
+			text = InputMap.action_get_events(input_str)[bind_index].as_text().to_upper()
 	else:
 		text = "---"

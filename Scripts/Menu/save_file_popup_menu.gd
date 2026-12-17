@@ -18,11 +18,11 @@ var level_select_id: int = 0
 func _ready() -> void:
 	SoundDriver.play_sound(sfx_select)
 	if !save_file_id:
-		query_text.text = "Play without\nsaving"
+		query_text.text = "Play without\nsaving".to_upper()
 		level_select.get_parent().queue_free()
 	elif save_data:
 		char_select.queue_free()
-		query_text.text = "Continue file " + str(save_file_id) + "?"
+		query_text.text = ("Continue file " + str(save_file_id) + "?").to_upper()
 		selection_id = save_data[3]
 		if !save_data[3] == Global.ZONES.ENDING:
 			left_button.disabled = true
@@ -33,7 +33,7 @@ func _ready() -> void:
 		print(GlobalFunctions.get_chaos_emerald_count(save_data[4]))
 	else:
 		level_select.get_parent().queue_free()
-		query_text.text = "Select character\nfor file " + str(save_file_id)
+		query_text.text = ("Select character\nfor file " + str(save_file_id)).to_upper()
 		print(GlobalFunctions.get_chaos_emerald_count(0))
 	accept_button.grab_focus()
 

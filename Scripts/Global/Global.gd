@@ -267,8 +267,8 @@ var crt_resolutions: Array[Vector2] = [
 ]
 
 ## On or off strings
-const on_off: Array = ["off","on"]
-const aspect_strings: Array = ["4x3","16x9"]
+const on_off: Array = ["OFF","ON"]
+const aspect_strings: Array = ["4X3","16X9"]
 
 # Hazard type references
 enum HAZARDS {NORMAL, FIRE, ELEC, WATER}

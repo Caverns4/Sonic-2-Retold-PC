@@ -293,7 +293,8 @@ offset_top = 96.0
 offset_right = 72.0
 offset_bottom = 120.0
 theme = SubResource("Theme_yjmvn")
-text = "accept"
+text = "
+"
 
 [node name="Label" type="Label" parent="Panel/NinePatchRect/Control/AcceptButton" unique_id=927047686]
 layout_mode = 0
@@ -301,7 +302,7 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 56.0
 offset_bottom = 16.0
-text = "Accept"
+text = "ACCEPT"
 
 [node name="CancelButton" type="Button" parent="Panel/NinePatchRect/Control" unique_id=123154814]
 self_modulate = Color(0.93333334, 0.13333334, 0.4, 1)
@@ -311,7 +312,7 @@ offset_top = 96.0
 offset_right = 136.0
 offset_bottom = 120.0
 theme = SubResource("Theme_yjmvn")
-text = "cancel"
+text = "CANCEL"
 
 [node name="Label" type="Label" parent="Panel/NinePatchRect/Control/CancelButton" unique_id=1649125097]
 layout_mode = 0
@@ -319,7 +320,7 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 56.0
 offset_bottom = 16.0
-text = "Cancel"
+text = "CANCEL"
 
 [node name="QueryText" type="Label" parent="Panel/NinePatchRect" unique_id=1465527008]
 modulate = Color(0.53333336, 0.53333336, 0.53333336, 1)
@@ -328,7 +329,7 @@ offset_left = 8.0
 offset_top = 4.0
 offset_right = 128.0
 offset_bottom = 12.0
-text = "load this file?"
+text = "LOAD THIS FILE?"
 
 [node name="ParamText" type="Label" parent="Panel/NinePatchRect" unique_id=2075319518]
 modulate = Color(0.53333336, 0.53333336, 0.53333336, 1)

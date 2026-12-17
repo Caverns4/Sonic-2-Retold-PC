@@ -93,7 +93,7 @@ offset_left = 72.0
 offset_right = 144.0
 offset_bottom = 16.0
 focus_neighbor_bottom = NodePath("../../ButtonPanels/ui_up")
-text = "Player 1"
+text = "PLAYER 1"
 
 [node name="Player2" type="Button" parent="PlayerPanel" unique_id=1638098360]
 layout_mode = 0
@@ -101,7 +101,7 @@ offset_left = 160.0
 offset_right = 232.0
 offset_bottom = 16.0
 focus_neighbor_bottom = NodePath("../../ButtonPanels/ui_up2")
-text = "Player 2"
+text = "PLAYER 2"
 
 [node name="ButtonPanels" type="Panel" parent="." unique_id=1078348293]
 anchors_preset = -1
@@ -120,7 +120,7 @@ offset_left = 56.0
 offset_right = 112.0
 offset_bottom = 8.0
 mouse_filter = 0
-text = "Keyboard"
+text = "KEYBOARD"
 
 [node name="Label3" type="Label" parent="ButtonPanels" unique_id=472742621]
 layout_mode = 1
@@ -128,7 +128,7 @@ offset_left = 160.0
 offset_right = 232.0
 offset_bottom = 8.0
 mouse_filter = 0
-text = "Gamepad"
+text = "GAMEPAD"
 
 [node name="Label4" type="Label" parent="ButtonPanels" unique_id=1012365107]
 layout_mode = 1
@@ -136,7 +136,7 @@ offset_left = 280.0
 offset_right = 336.0
 offset_bottom = 8.0
 mouse_filter = 0
-text = "Axis"
+text = "AXIS"
 
 [node name="upText" type="Label" parent="ButtonPanels" unique_id=1117823430]
 layout_mode = 1
@@ -147,15 +147,15 @@ offset_top = -52.0
 offset_right = 40.0
 offset_bottom = 52.0
 grow_vertical = 2
-text = "up
-down
-left
-right
-a
-b
-c
-super
-start"
+text = "UP
+DOWN
+LEFT
+RIGHT
+A
+B
+C
+SUPER
+START"
 label_settings = SubResource("LabelSettings_adhws")
 horizontal_alignment = 2
 vertical_alignment = 2
@@ -180,7 +180,7 @@ offset_right = 240.0
 offset_bottom = 18.0
 focus_neighbor_top = NodePath("../../PlayerPanel/Player2")
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_up"
 bind_index = 1
@@ -193,7 +193,7 @@ offset_right = 344.0
 offset_bottom = 18.0
 focus_neighbor_top = NodePath("../../PlayerPanel/Player2")
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_up"
 bind_index = 2
@@ -205,7 +205,7 @@ offset_top = 20.0
 offset_right = 136.0
 offset_bottom = 30.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_down"
 
@@ -216,7 +216,7 @@ offset_top = 20.0
 offset_right = 240.0
 offset_bottom = 30.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_down"
 bind_index = 1
@@ -231,7 +231,7 @@ focus_neighbor_right = NodePath("../ui_select")
 focus_next = NodePath("../ui_up")
 focus_previous = NodePath("../ui_left")
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_down"
 bind_index = 2
@@ -243,7 +243,7 @@ offset_top = 32.0
 offset_right = 136.0
 offset_bottom = 42.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_left"
 
@@ -254,7 +254,7 @@ offset_top = 32.0
 offset_right = 240.0
 offset_bottom = 42.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_left"
 bind_index = 1
@@ -266,7 +266,7 @@ offset_top = 32.0
 offset_right = 344.0
 offset_bottom = 42.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_left"
 bind_index = 2
@@ -278,7 +278,7 @@ offset_top = 44.0
 offset_right = 136.0
 offset_bottom = 54.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_right"
 
@@ -289,7 +289,7 @@ offset_top = 44.0
 offset_right = 240.0
 offset_bottom = 54.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_right"
 bind_index = 1
@@ -301,7 +301,7 @@ offset_top = 44.0
 offset_right = 344.0
 offset_bottom = 54.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_right"
 bind_index = 2
@@ -314,7 +314,7 @@ offset_right = 136.0
 offset_bottom = 66.0
 focus_neighbor_left = NodePath("../ui_up")
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_accept"
 
@@ -325,7 +325,7 @@ offset_top = 56.0
 offset_right = 240.0
 offset_bottom = 66.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_accept"
 bind_index = 1
@@ -337,7 +337,7 @@ offset_top = 56.0
 offset_right = 344.0
 offset_bottom = 66.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_accept"
 bind_index = 2
@@ -349,7 +349,7 @@ offset_top = 68.0
 offset_right = 136.0
 offset_bottom = 78.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_select"
 
@@ -360,7 +360,7 @@ offset_top = 68.0
 offset_right = 240.0
 offset_bottom = 78.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_select"
 bind_index = 1
@@ -372,7 +372,7 @@ offset_top = 68.0
 offset_right = 344.0
 offset_bottom = 78.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_select"
 bind_index = 2
@@ -384,7 +384,7 @@ offset_top = 80.0
 offset_right = 136.0
 offset_bottom = 90.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_cancel"
 
@@ -395,7 +395,7 @@ offset_top = 80.0
 offset_right = 240.0
 offset_bottom = 90.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_cancel"
 bind_index = 1
@@ -407,7 +407,7 @@ offset_top = 80.0
 offset_right = 344.0
 offset_bottom = 90.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_cancel"
 bind_index = 2
@@ -419,7 +419,7 @@ offset_top = 92.0
 offset_right = 136.0
 offset_bottom = 102.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_super"
 
@@ -430,7 +430,7 @@ offset_top = 92.0
 offset_right = 240.0
 offset_bottom = 102.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_super"
 bind_index = 1
@@ -442,7 +442,7 @@ offset_top = 92.0
 offset_right = 344.0
 offset_bottom = 102.0
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_super"
 bind_index = 2
@@ -455,7 +455,7 @@ offset_right = 136.0
 offset_bottom = 114.0
 focus_neighbor_bottom = NodePath("../../ConfirmOrReset/Confirm")
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_pause"
 
@@ -467,7 +467,7 @@ offset_right = 240.0
 offset_bottom = 114.0
 focus_neighbor_bottom = NodePath("../../ConfirmOrReset/Defaults")
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_pause"
 bind_index = 1
@@ -480,7 +480,7 @@ offset_right = 344.0
 offset_bottom = 114.0
 focus_neighbor_bottom = NodePath("../../ConfirmOrReset/Defaults")
 theme = SubResource("Theme_adhws")
-text = "_"
+text = "-"
 script = ExtResource("3_xxoep")
 bind = "ui_pause"
 bind_index = 2

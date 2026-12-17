@@ -7,9 +7,9 @@ func _update_save_preview() -> void:
 	if data:
 		character_id = data[0]
 		level_id = data[3]
-		text_label.text = "file " + str(save_game_id).pad_zeros(2)
+		text_label.text = ("file " + str(save_game_id).pad_zeros(2)).to_upper()
 	else:
-		text_label.text = "empty"
+		text_label.text = " empty".to_upper()
 	%CharacterIcon.frame = character_id
 	%LevelIcon.frame = level_id
 

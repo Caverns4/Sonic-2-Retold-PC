@@ -45,7 +45,7 @@ offset_left = 16.0
 offset_top = 160.0
 offset_right = 72.0
 offset_bottom = 168.0
-text = "no save"
+text = " FILE 1"
 
 [node name="LevelIcon" type="Sprite2D" parent="." unique_id=519870549]
 unique_name_in_owner = true

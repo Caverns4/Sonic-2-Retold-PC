@@ -99,7 +99,7 @@ offset_top = 44.0
 offset_right = 72.0
 offset_bottom = 68.0
 theme = SubResource("Theme_6bx2a")
-text = "accept"
+text = "ACCEPT"
 
 [node name="Label" type="Label" parent="Panel/NinePatchRect/MenuOptions/AcceptButton" index="0" unique_id=959514356]
 layout_mode = 0
@@ -107,7 +107,7 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 56.0
 offset_bottom = 16.0
-text = "Accept"
+text = "ACCEPT"
 
 [node name="CancelButton" type="Button" parent="Panel/NinePatchRect/MenuOptions" index="2" unique_id=2116592866]
 self_modulate = Color(0.93333334, 0.13333334, 0.4, 1)
@@ -117,7 +117,7 @@ offset_top = 44.0
 offset_right = 136.0
 offset_bottom = 68.0
 theme = SubResource("Theme_6bx2a")
-text = "cancel"
+text = "CANCEL"
 
 [node name="Label" type="Label" parent="Panel/NinePatchRect/MenuOptions/CancelButton" index="0" unique_id=444111903]
 layout_mode = 0
@@ -125,7 +125,7 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 56.0
 offset_bottom = 16.0
-text = "Cancel"
+text = "CANCEL"
 
 [node name="Label" type="Label" parent="Panel/NinePatchRect/MenuOptions" index="3" unique_id=1443699236]
 layout_mode = 0
