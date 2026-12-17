@@ -35,10 +35,12 @@ func physics_collision(body:Player2D, hitVector: Vector2) -> void:
 		# set player variables
 		body.ground = false
 		body.movement.y = -3*60
-		Global.add_score_object(
-			global_position,
+		
+		var play_id: int = Global.players.find(body) if Global.two_player_mode else 0
+		Global.add_score_object(global_position,
 			Global.SCORE_COMBO[min(Global.SCORE_COMBO.size()-1,body.enemyCounter)],
-			Global.players.find(body))
+			play_id)
+
 		body.enemyCounter += 1
 		
 		_break_object_to_pieces()

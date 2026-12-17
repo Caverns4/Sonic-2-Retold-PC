@@ -15,7 +15,6 @@ func physics_collision(body, _hitVector) -> void:
 	SoundDriver.play_sound($BumperSFX.stream)
 	# score counter
 	if bumperCount < 10:
-		Global.add_score_object(global_position,
-		0,
-		Global.players.find(body))
+		var play_id: int = Global.players.find(body) if Global.two_player_mode else 0
+		Global.add_score_object(global_position,0,play_id)
 		bumperCount += 1

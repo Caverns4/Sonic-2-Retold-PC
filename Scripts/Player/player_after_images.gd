@@ -49,10 +49,11 @@ func update_transparency() -> void:
 	for i:Sprite2D in sprites:
 		i.visible = (fmod(round(Global.levelTime*60),mod_time) == 0)
 		mod_time -= 1
-		i.frame = source.frame
-		i.global_rotation = source.global_rotation
-		i.flip_h = source.flip_h
-		i.flip_v = source.flip_v
+		if i.texture:
+			i.frame = source.frame
+			i.global_rotation = source.global_rotation
+			i.flip_h = source.flip_h
+			i.flip_v = source.flip_v
 
 func copySprite() -> void:
 	var source: Sprite2D = player.sprite

@@ -46,8 +46,8 @@ func _process(delta: float) -> void:
 					if sfxTimer < 0.0:
 						SoundDriver.play_sound(SFX)
 						sfxTimer = 0.25
-						Global.add_score_object(global_position,1,
-						Global.players.find(player))
+						var play_id: int = Global.players.find(player) if Global.two_player_mode else 0
+						Global.add_score_object(global_position,1,play_id)
 				else:
 					dropPlayer()
 			_:

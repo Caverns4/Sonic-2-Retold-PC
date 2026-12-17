@@ -22,7 +22,14 @@ func runDeathinSinglePlayer() -> void:
 			parent.movement = Vector2.ZERO
 			if Global.livesMode and Global.hud:
 				parent.update_lives_by(-1)
-			await CheckGameOver(Global.lives,Global.levelTime)
+			var do_game_over: bool = CheckGameOver(Global.lives,Global.levelTime)
+			if do_game_over and Global.hud:
+				Global.hud.DoGameOver()
+			else:
+				if !Global.two_player_mode:
+					await Main.change_scene("","FadeOut",1,true)
+				else:
+					RespawnInTwoPlayer()
 	else:
 	# if not run respawn code
 		if parent.movement.y > 1000:
@@ -33,25 +40,22 @@ func runDeathInTwoPlayer() -> void:
 		if parent.movement.y > 1000 and Global.lives > 0 and !Global.gameOver:
 			parent.movement = Vector2.ZERO
 			parent.update_lives_by(-1)
-			await CheckGameOver(Global.lives,Global.levelTime)
+			CheckGameOver(Global.lives,Global.levelTime)
 	else:
 		if parent.movement.y > 1000 and Global.livesP2 > 0 and !Global.gameOver:
 			parent.movement = Vector2.ZERO
 			parent.update_lives_by(-1)
-			await CheckGameOver(Global.livesP2,Global.levelTimeP2)
+			CheckGameOver(Global.livesP2,Global.levelTimeP2)
 
-func CheckGameOver(lifeCount: int,timerVal: float) -> void:
+func CheckGameOver(lifeCount: int,timerVal: float) -> bool:
 	# check if lives are remaining or death was a time over
 	if (lifeCount > 0 or (!Global.livesMode and !Global.two_player_mode)) and timerVal < Global.maxTime:
-		if !Global.two_player_mode:
-			await Main.change_scene("","FadeOut",1,true)
-		else:
-			RespawnInTwoPlayer()
+		return false
 	else:
 		Global.gameOver = true
-		# reset checkpoint time
 		Global.checkpoint_time_p1 = 0
 		Global.checkpoint_time_p2 = 0
+		return true
 
 func RespawnInTwoPlayer() -> void:
 	parent.vulnerable = true

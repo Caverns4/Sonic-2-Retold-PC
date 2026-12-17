@@ -48,10 +48,10 @@ func _process(_delta: float) -> void:
 					if i.shield == i.SHIELDS.BUBBLE:
 							i.emit_enemy_bounce()
 				# destroy
-				var playerID: int = Global.players.find(i)
+				var play_id: int = Global.players.find(i) if Global.two_player_mode else 0
 				Global.add_score_object(global_position,
 				Global.SCORE_COMBO[min(Global.SCORE_COMBO.size()-1,i.enemyCounter)],
-				playerID)
+				play_id)
 				i.enemyCounter += 1
 				destroy()
 				# cut the script short

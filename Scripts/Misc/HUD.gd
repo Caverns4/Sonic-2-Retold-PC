@@ -1,14 +1,15 @@
 extends CanvasLayer
 
 # counter elements pointers
-@onready var scoreText: Label = $Counters/Text/ScoreNumber
-@onready var timeText: Label = $Counters/Text/TimeNumbers
-@onready var ringText: Label = $Counters/Text/RingCount
-@onready var iconAnim: AnimationPlayer = $Counters/Text/IconAnim
-
-@onready var life_icon: LifeIcon = $HudLifeCounter
-@onready var life_icon_p1: LifeIcon = $P1Counters/HudLifeCounter
-@onready var life_icon_p2: LifeIcon = $P2Counters/HudLifeCounter
+@onready var hud_p1: HUDScoreTimeRings = $HUDContainer/PanelContainer/ScoreTimeRings
+@onready var hud_p2: HUDScoreTimeRings = $HUDContainer/PanelContainer2/ScoreTimeRings
+@onready var life_icon_p1: LifeIcon = $HUDContainer/PanelContainer/HudLifeCounterP1
+@onready var life_icon_p2: LifeIcon = $HUDContainer/PanelContainer2/HudLifeCounterP2
+@onready var timeout_p1: Label = $HUDContainer/PanelContainer/CountdownP1
+@onready var timeout_p2: Label = $HUDContainer/PanelContainer2/CountdownP2
+@onready var panel_p1: PanelContainer = $HUDContainer/PanelContainer
+@onready var panel_p2: PanelContainer = $HUDContainer/PanelContainer2
+@onready var game_over_hud: Control = $GameOver
 
 ## If true, play the level card animator and use the Zone Name Text
 var playLevelCard: bool = true
@@ -23,10 +24,6 @@ var waterReplaceColor: Texture2D = preload("res://Graphics/Palettes/WetPal.png")
 ## The total number of rings required for a Perfect Bonus in this level. If 0, calculate automatically.
 var ringsForPerfect: int = 0
 
-# used for flashing ui elements (rings, time)
-var flashTimer: float = 0
-var cheating: bool = false
-
 # Used for level completion, stop loop recursions
 var isStageEnding: bool = false
 
@@ -35,8 +32,6 @@ var timeBonus: int = 0
 var ringBonus: int = 0
 var perfectBonus: int = 0
 var perfectEnabled: bool = true
-## Used to trigger the Game Over Animation
-var gameOver: bool = false
 
 # used for the score countdown
 var accumulatedDelta: float = 0.0
@@ -53,24 +48,32 @@ var two_player_results: String = "res://Scene/Presentation/two_player_results.ts
 func _ready() -> void:
 	set_hud_visibility(false)
 	Global.hud = self
-	cheating = (!Global.super_ring_drain or !Global.airSpeedCap)
-	# create a new stream for the tick sound (so the original stream
-	# will remain unchanged, as it's also used by the switch gimmick),
-	# and set loop parameters, but don't enable looping yet
-	$LevelClear/CounterSFX.stream = $LevelClear/CounterSFX.stream.duplicate()
-	$LevelClear/CounterSFX.stream.loop_end = roundi($LevelClear/CounterSFX.stream.mix_rate / (60.0 / 4))
-
+	if Global.two_player_mode:
+		$HUDContainer.size.y *= 1.4
+		$HUDContainer.scale.y = 0.5
+	
+	timeout_p1.hide()
+	timeout_p2.hide()
+	if !Global.two_player_mode:
+		panel_p2.hide()
+	
 	# If cheating, make it apparent on the HUD
+	var cheating: bool = (!Global.super_ring_drain or !Global.airSpeedCap)
 	if cheating:
-		$Counters/Text.self_modulate = Color.RED
+		hud_p1.modulate = Color.RED
+		hud_p2.modulate = Color.RED
 	
 	await get_tree().process_frame
 	update_life_icons()
+	var hud_list: Array[HUDScoreTimeRings] = [hud_p1,hud_p2]
+	for id: int in Global.players.size():
+		hud_list[id].setup(Global.players[id])
+
+
 
 @onready var life_icons: Array[LifeIcon] = [life_icon_p1,life_icon_p2]
 
 func update_life_icons() -> void:
-	life_icon.setup(Global.players[0],Global.lives)
 	var life_counts: Array[int] = [Global.lives,Global.livesP2]
 	for i in Global.players.size():
 		life_icons[i].setup(Global.players[i],life_counts[i])
@@ -97,17 +100,12 @@ func initialize_hud(zone_name: String,zone_text: String,act_number: int) -> void
 
 func set_hud_visibility(vis: bool) -> void:
 	if vis:
-		$Counters.visible = !Global.two_player_mode
-		$HudLifeCounter.visible = !Global.two_player_mode
-		$P1Counters.visible = Global.two_player_mode
-		$P2Counters.visible = Global.two_player_mode
-		$DeathTimers.visible = Global.two_player_mode
+		panel_p1.show()
+		if Global.two_player_mode:
+			panel_p2.show()
 	else:
-		$HudLifeCounter.hide()
-		$Counters.hide()
-		$P1Counters.hide()
-		$P2Counters.hide()
-		$DeathTimers.hide()
+		panel_p1.hide()
+		panel_p2.hide()
 
 func PlayTitleCardAnimaiton() -> void:
 	$LevelCard.visible = true
@@ -191,80 +189,18 @@ func respawnPlayer() -> void:
 		player.collision_layer = player.defaultLayer
 		player.collision_mask = player.defaultMask
 
-func _process(delta: float) -> void:
-	match state:
-		STATES.INTRO:
-			pass
-		STATES.LEVEL:
-			# HUD flashing text
-			HandleHUDBlinking(delta)
-			UpdateHUD(delta)
-			# Game Over Sequence if NOT stage complete
-			if Global.gameOver and !gameOver:
-				await SetupGameOver(delta)
-		STATES.END_OF_LEVEL:
-			pass
-	## Update the water display.
+func _process(_delta: float) -> void:
+	if Global.timerActive:
+		hud_p1.update_time(Global.levelTime)
+	if Global.timerActiveP2:
+		hud_p2.update_time(Global.levelTimeP2)
 	await WaterOverlay()
 
-
-## HUD flashing text
-func HandleHUDBlinking(delta: float) -> void:
-	flashTimer -= delta
-	if flashTimer <= 0:
-		flashTimer = 0.133333
-		if Global.players.size() > 0:
-			# if ring count at zero, flash rings
-			if Global.players[0].rings <= 0:
-				$Counters/Text/Rings.visible = !$Counters/Text/Rings.visible
-			else:
-				$Counters/Text/Rings.visible = false
-		# if minutes up to 9 then flash time
-		if Global.levelTime >= 60*9:
-			$Counters/Text/Time.visible = !$Counters/Text/Time.visible
-		else:
-			$Counters/Text/Time.visible = false
-
-## Update HUD Text
-func UpdateHUD(_delta: float) -> void:
-	# clamp time so that it won't go to 10 minutes
-	var hud_time: float = min(Global.levelTime,Global.maxTime-0.001)
-	@warning_ignore("integer_division")
-	var hud_time_minutes: int = int(hud_time)/60
-	var hud_time_seconds: int = int(hud_time)%60
-	var hud_time_hundredths:int = int(hud_time * 100) % 100
-	var timer_text: String = "%2d:%02d:%02d" % [hud_time_minutes,hud_time_seconds,hud_time_hundredths]
-	
-	if Global.two_player_mode:
-		# Time Text Player 1
-		if Global.timerActive:
-			$P1Counters/Text/TimeNumbers.text = timer_text
-		# Time Text Player 2
-		if Global.timerActiveP2:
-			$P2Counters/Text/TimeNumbers.text = timer_text
-		# check that there's player, if there is then track the focus players ring count
-		var playerCount: int = Global.players.size()
-		$P1Counters/Text/RingCount.text = "%3d" % Global.players[0].rings
-		if (playerCount > 1):
-			$P2Counters/Text/RingCount.text = "%3d" % Global.players[1].rings
-		
-		if $Timer.time_left > 0:
-			$DeathTimers/CountdownP1.text = str( int($Timer.time_left) ).pad_zeros(2)
-			$DeathTimers/CountdownP2.text = str( int($Timer.time_left) ).pad_zeros(2)
-	else:
-		# set score string to match global score with leading 0s
-		scoreText.text = "%6d" % Global.score
-		#Set Time Text
-		timeText.text = timer_text
-		#Ring Text Player 1
-		if Global.players:
-			ringText.text = "%3d" % Global.players[0].rings
-
-## Called when the Water Level is updated.
+## Refresh the water level display.
 func UpdateWaterOverlay(value: int) -> void:
 	$Water/WaterOverlay.visible = (value > 0)
 
-## Check that this level has water
+## Update the water level display.
 func WaterOverlay() -> void:
 	# get current camera
 	var cam: Camera2D = GlobalFunctions.getCurrentCamera2D()
@@ -292,7 +228,10 @@ func WaterOverlay() -> void:
 						for j in get_tree().get_nodes_in_group("Enemy"):
 							if j.global_position.y >= Global.waterLevel and i.global_position.distance_to(j.global_position) <= 256:
 								if j.has_method("destroy"):
-									Global.add_score_object(j.global_position,Global.SCORE_COMBO[0],Global.players.find(i))
+									var play_id: int = Global.players.find(i) if Global.two_player_mode else 0
+									Global.add_score_object(j.global_position,Global.SCORE_COMBO[0],play_id)
+									
+									
 									j.destroy()
 						# disable flash after a frame
 						await get_tree().process_frame
@@ -302,36 +241,25 @@ func WaterOverlay() -> void:
 						i.set_shield(i.SHIELDS.NONE)
 
 ## Run Game Over routine
-func SetupGameOver(_delta: float) -> void:
-		# set game over to true so this doesn't loop
-		gameOver = true
-		# determine if the game over is a time over (game over and time over sequences are the same but game says time)
-		if Global.levelTime >= Global.maxTime:
-			$GameOver/Game.frame = 1
-		# play game over animation and play music
-		$GameOver/GameOver.play("GameOver")
-		$GameOver/GameOverMusic.play()
-		# stop normal music tracks
-		SoundDriver.music.stop()
-		SoundDriver.life.stop()
-		# wait for animation to finish
-		await $GameOver/GameOver.animation_finished
-		# reset game
-		if Global.levelTime < Global.maxTime or (Global.lives <= 0 and Global.livesMode):
-			if Global.two_player_mode and Global.players.size() > 1:
-				var results: Array[Variant] = [Global.score,Global.levelTime,Global.players[0].rings,
-				Global.scoreP2,Global.levelTimeP2,Global.players[1].rings]
-				Global.twoPlayActResults.append(results)
-				#Set flag to load the results screen.
-				await Main.change_scene(two_player_results)
-			else:
-				await Main.change_scene(Global.start_scene)
-		# reset level (if time over and lives aren't out)
+func DoGameOver() -> void:
+	game_over_hud.setup()
+	await game_over_hud.finished
+	# reset game
+	if Global.levelTime < Global.maxTime or (Global.lives <= 0 and Global.livesMode):
+		if Global.two_player_mode and Global.players.size() > 1:
+			## TODO: Dictionaries
+			var results: Array[Variant] = [Global.score,Global.levelTime,Global.players[0].rings,
+			Global.scoreP2,Global.levelTimeP2,Global.players[1].rings]
+			Global.twoPlayActResults.append(results)
+			#Set flag to load the results screen.
+			await Main.change_scene(two_player_results)
 		else:
-			Main.change_scene_to_file(null,"FadeOut")
-			await Main.scene_faded
-			Global.levelTime = 0
-			Global.levelTimeP2 = 0
+			await Main.change_scene(Global.start_scene)
+	else:
+		Global.levelTime = 0
+		Global.levelTimeP2 = 0
+		await Main.change_scene("","FadeOut")
+
 
 func _on_stage_started() -> void:
 	set_hud_visibility(true)
@@ -361,7 +289,7 @@ func ProcessStageClear() -> void:
 	
 		# show level clear elements
 		$LevelClear.show()
-		$LevelClear/TotalText/TallyTotal.text = scoreText.text
+		$LevelClear/TotalText/TallyTotal.text = "%s" %Global.score
 		$LevelClear/Animator.play("LevelClear")
 	
 		# set bonuses
@@ -413,11 +341,11 @@ func _on_timer_timeout() -> void:
 	if Global.timerActive:
 		Global.players[0].kill(true)
 		Global.timerActive = false
-		Global.gameOver = true
+		await DoGameOver()
 	if Global.timerActiveP2:
 		Global.players[1].kill(true)
 		Global.timerActiveP2 = false
-		Global.gameOver = true
+		await DoGameOver()
 	#If neither are true, then both players made it past the goal.
 
 
@@ -446,7 +374,7 @@ func _on_counter_count_timeout(delta: float) -> void:
 		# emit tally clear signal
 		emit_signal("tally_clear")
 	# set the level clear strings to the bonuses
-	$LevelClear/TotalText/TallyTotal.text = scoreText.text
+	$LevelClear/TotalText/TallyTotal.text = "%6d" % Global.score
 	$LevelClear/TimeBonusText/TimeBonus.text = "%6d" % timeBonus
 	$LevelClear/PerfectBonusText/PerfectBonus.text = "%6d" % perfectBonus
 	$LevelClear/RingBonusText/RingBonus.text = "%6d" % ringBonus
@@ -490,10 +418,3 @@ func boss_hit() -> void:
 	$"Boss Life/EggMeterFull".set_size(Vector2((128/min(boss_max_health,8))*min(boss_current_health,8),8))
 	if boss_current_health <= 0:
 		$"Boss Life".visible = false
-
-
-func super_icon_ready(vis: bool = false) -> void:
-	if vis:
-		iconAnim.play("Super")
-	else:
-		iconAnim.play("RESET")

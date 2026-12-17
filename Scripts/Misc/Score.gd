@@ -14,8 +14,10 @@ func _ready() -> void:
 	# add score
 	if playerID == 0 or !Global.two_player_mode:
 		Global.score += SCORE[scoreID]
+		Global.players[playerID].update_score.emit(Global.score)
 	else:
 		Global.scoreP2 += SCORE[scoreID]
+		Global.players[playerID].update_score.emit(Global.scoreP2)
 	$Sprite2D.frame = scoreID
 	
 
