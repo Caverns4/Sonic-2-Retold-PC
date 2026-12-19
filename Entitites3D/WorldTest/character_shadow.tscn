@@ -15,6 +15,7 @@ script = ExtResource("1_ffl3x")
 [node name="ShadowRay" type="RayCast3D" parent="." unique_id=824602461]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 target_position = Vector3(0, -10, 0)
+debug_shape_custom_color = Color(0, 0, 0.26006752, 0.085)
 
 [node name="ShadowSprite" type="MeshInstance3D" parent="." unique_id=1686384594]
 mesh = SubResource("CylinderMesh_bqp0k")

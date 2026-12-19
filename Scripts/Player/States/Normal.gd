@@ -221,7 +221,7 @@ func _physics_process(delta: float) -> void:
 		skid = true
 		parent.sfx[19].play()
 		parent.animator.play("skid")
-		$"../../SkidDustTimer".start(0.1)
+		parent.skid_dust_timer.start(0.1)
 	
 	elif skid:
 		var inputX: float = parent.inputs[parent.INPUTS.XINPUT]
@@ -265,7 +265,7 @@ func _physics_process(delta: float) -> void:
 func _on_SkidDustTimer_timeout() -> void:
 	if parent.currentState == parent.STATES.NORMAL:
 		if !skid:
-			$"../../SkidDustTimer".stop()
+			parent.skid_dust_timer.stop()
 		else:
 			var dust: Node2D = parent.Particle.instantiate()
 			dust.play("SkidDust")

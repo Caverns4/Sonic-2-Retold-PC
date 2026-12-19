@@ -135,8 +135,9 @@ func _physics_process(delta: float) -> void:
 	linear_velocity = velocity - vertical_vel
 	speed = linear_velocity.length()
 	
-	if is_on_floor() and up_direction.dot(Vector3.UP) < 0.6 and speed < 2.0:
-		_do_slope_repel()
+	if is_on_floor():
+		if up_direction.dot(Vector3.UP) < 0.6 and speed < 2.0:
+			_do_slope_repel()
 	
 	do_animation()
 	set_collision_mask_value(21,!is_attacking)
@@ -152,21 +153,8 @@ func get_direction_from_input() -> Vector3:
 	var direction: Vector3 = (global_basis * Vector3(input_dir.x, 0, input_dir.y))
 	
 	direction = direction.rotated(Vector3.UP,camera.rotation.y)
-	print(direction)
-	return direction
-	# Camera axes, flattened onto the surface plane
-	var cam_forward: Vector3 = (-camera.global_basis.z).slide(up_direction)
-	var cam_right: Vector3 = camera.global_basis.x.slide(up_direction)
-
-	# Camera looking straight along "up": fall back to the camera's own up axis
-	if cam_forward.length_squared() < 0.001:
-		cam_forward = camera.global_basis.y.slide(up_direction)
-
-	cam_forward = cam_forward.normalized()
-	cam_right = cam_right.normalized()
-
-	# input_dir.y is negative for "forward", so flip it
-	#var direction: Vector3 = cam_right * input_dir.x + cam_forward * -input_dir.y
+	
+	# TODO: Figure out how to get the camera roation without messing up slope physics...?
 	return direction
 
 func _do_slope_resist(linear_velocity: Vector3, delta: float) -> Vector3:

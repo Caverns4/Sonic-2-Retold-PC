@@ -46,12 +46,13 @@ func _physics_process(delta: float) -> void:
 func _align_to_floor(delta: float) -> void:
 	var up: Vector3 = up_direction
 	var new_up: Vector3
-	if is_on_floor():
+	if floor_sensor.is_colliding() and is_on_floor():
 		new_up = get_floor_normal()
 		velocity = Quaternion(up, new_up) * velocity
 	else:
+		## Return to upright position if not standing on a slope
 		var weight: float = 1.0 - exp(-8.0 * delta)
-		if up_direction.dot(Vector3.UP) < -0.99:
+		if up_direction.normalized().dot(Vector3.UP) < -0.99:
 			new_up = (up_direction + global_basis.x * 0.5).normalized()  # dodge the upside-down slerp edge case
 		else:
 			new_up = up_direction.slerp(Vector3.UP, weight).normalized()

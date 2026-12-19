@@ -153,7 +153,6 @@ var ringChannel: int = 0
 var Particle: PackedScene = preload("res://Entities/Misc/GenericParticle.tscn")
 var Bubble: PackedScene = preload("res://Entities/Misc/Bubbles.tscn")
 var CountDown: PackedScene = preload("res://Entities/Misc/CountDownTimer.tscn")
-var RotatingParticle: PackedScene = preload("res://Entities/Misc/RotatingParticle.tscn")
 
 var superSprite: Texture2D
 @onready var normalSprite: Texture2D = $Sonic/Sprite2D.texture
@@ -185,6 +184,8 @@ var shield: int = SHIELDS.NONE
 @onready var shieldSprite: AnimatedSprite2D = $Shields
 var reflective: bool = false # used for reflecting projectiles
 
+@onready var invincibility_stars: Node2D = $InvincibilityBarrier
+
 # State array
 @onready var stateList: Array[Node] = $States.get_children()
 
@@ -197,6 +198,10 @@ var reflective: bool = false # used for reflecting projectiles
 @onready var invincible_time: Timer = $Timers/InvincibleTimer
 @onready var speed_shoes_time: Timer = $Timers/SpeedShoesTime
 @onready var invulnerable_time: Timer = $Timers/InvulnerableTime
+@onready var skid_dust_timer: Timer = $Timers/SkidDustTimer
+@onready var sparkle_timer: Timer = $Timers/SparkleTimer
+@onready var bubble_timer: Timer = $Timers/BubbleTimer
+
 var centerReference:Sprite2D = null # center reference is a center reference point used for hitboxes and shields (the sprite node need a node called "CenterReference" for this to work)
 var lastActiveAnimation: String = ""
 var defaultSpriteOffset: Vector2 = Vector2.ZERO
@@ -549,7 +554,7 @@ func _process(delta:float ) -> void:
 		if !is_super:
 			super_time -= delta
 		else:
-			$InvincibilityBarrier.visible = false
+			invincibility_stars.hide()
 			# Animate Palette
 			if is_instance_valid(superAnimator):
 				if !superAnimator.is_playing():
@@ -570,7 +575,7 @@ func _process(delta:float ) -> void:
 		if (super_time <= 0):
 			if (shield != SHIELDS.NONE):
 				shieldSprite.visible = true
-			$InvincibilityBarrier.visible = false
+			invincibility_stars.hide()
 			# turn off super palette and physics (if super)
 			if is_instance_valid(superAnimator) and is_super:
 				is_super = false
@@ -609,26 +614,6 @@ func _process(delta:float ) -> void:
 			Global.temporary_coins += 1
 		await SoundDriver.playExtraLifeMusic()
 
-	#Rotating stars
-	if ($InvincibilityBarrier.visible):
-		var stars: Array[Node] = $InvincibilityBarrier.get_children()
-		for i in stars:
-			i.position = i.position.rotated(deg_to_rad(360*delta*4))
-			i.visible = visible
-
-		if (fmod(Global.globalTimer,0.1)+delta > 0.1) and visible:
-			var star: Node2D = RotatingParticle.instantiate()
-			var starPart: Node2D = star.get_node("GenericParticle")
-			star.global_position = global_position
-			starPart.getTarget = self
-			starPart.direction = -direction
-			get_parent().add_child(star)
-			var options: Array[StringName] = ["StarSingle","StarSinglePat2","default"]
-			starPart.play(options[round(randf()*2)])
-			starPart.frame = randf_range(0,2)
-			starPart.velocity = velocity
-			starPart.position = stars[0].global_position-global_position
-
 	# Animator
 	if currentState != STATES.PEELOUT:
 		handle_animation_speed()
@@ -658,7 +643,7 @@ func _process(delta:float ) -> void:
 					count.global_position = global_position+Vector2(8*direction,0)
 			airTimer -= delta
 		elif currentState != STATES.DIE: # Drown (kill checks if air timer is greater then 0)
-			$BubbleTimer.start(0.1)
+			bubble_timer.start(0.1)
 			kill()
 	else:
 		if airTimer <= panicTime:
@@ -994,7 +979,7 @@ func set_shield_deffered(setShieldID: int) -> bool:
 	
 	shield = setShieldID
 	# make shield visible if not super and the invincibility barrier isn't going
-	shieldSprite.visible = !is_super and !$InvincibilityBarrier.visible
+	shieldSprite.visible = !is_super and !invincibility_stars.visible
 	match (shield):
 		SHIELDS.NORMAL:
 			shieldSprite.play("Default")
@@ -1374,15 +1359,15 @@ func _on_BubbleTimer_timeout() -> void:
 		bub.z_index = z_index+3
 		if airTimer > 0:
 			bub.global_position = global_position+Vector2(8*direction,0)
-			$BubbleTimer.start(max(randf()*3,0.5))
+			bubble_timer.start(max(randf()*3,0.5))
 		elif movement.y < 250:
 			bub.global_position = global_position+Vector2(0,-8)
 			# pick either 0 or 1 for the bubble type (cosmetic)
 			bub.bubbleType = int(round(randf()))
-			$BubbleTimer.start(0.1)
+			bubble_timer.start(0.1)
 		else:
 			bub.queue_free()
-			$BubbleTimer.start(max(randf()*3,0.5))
+			bubble_timer.start(max(randf()*3,0.5))
 		get_parent().add_child(bub)
 
 # player actions

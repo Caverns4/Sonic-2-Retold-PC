@@ -122,7 +122,7 @@ func _physics_process(delta: float) -> void:
 			parent.sprite.flip_h = (parent.direction < 0)
 			sliding = true
 			parent.reflective = false
-			$"../../SkidDustTimer".start(0.1)
+			parent.skid_dust_timer.start(0.1)
 			groundBuffer = 0
 		# apply ground buffer
 		elif parent.ground:
@@ -210,7 +210,7 @@ func _physics_process(delta: float) -> void:
 func _on_SkidDustTimer_timeout() -> void:
 	if parent.currentState == parent.STATES.GLIDE:
 		if !sliding or (parent.movement.x == 0 and parent.ground):
-			$"../../SkidDustTimer".stop()
+			parent.skid_dust_timer.stop()
 		elif parent.ground:
 			var dust: Node2D = parent.Particle.instantiate()
 			dust.play("SkidDust")

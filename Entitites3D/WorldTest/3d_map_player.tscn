@@ -6,7 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://dtxlqqojq48mo" path="res://Entitites3D/WorldTest/character_shadow.tscn" id="3_kpvvr"]
 [ext_resource type="Script" uid="uid://cdjmj6c80bwt5" path="res://Scripts/World3D/PlayerStates/free.gd" id="4_fvko6"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fjdrd"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fvko6"]
+radius = 0.35
 height = 1.0
 
 [node name="3DMapPlayer" type="CharacterBody3D" unique_id=1365510568 node_paths=PackedStringArray("character_puppet")]
@@ -15,13 +16,12 @@ collision_mask = 8207
 floor_stop_on_slope = false
 floor_constant_speed = true
 floor_max_angle = 0.61086524
-floor_snap_length = 0.5
 script = ExtResource("1_2s5wh")
 character_puppet = NodePath("Sonic")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=626087690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("CapsuleShape3D_fjdrd")
+shape = SubResource("CapsuleShape3D_fvko6")
 
 [node name="Sonic" parent="." unique_id=1081596978 instance=ExtResource("2_kpvvr")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -47,6 +47,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
 [node name="FloorSensor" type="RayCast3D" parent="." unique_id=483382784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 target_position = Vector3(0, -0.25, 0)
+debug_shape_custom_color = Color(1, 0, 0, 1)
+debug_shape_thickness = 3
 
 [node name="StateContainer" type="Node" parent="." unique_id=1074570129]
 

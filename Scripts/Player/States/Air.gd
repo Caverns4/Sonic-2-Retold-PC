@@ -120,7 +120,7 @@ func _physics_process(delta: float) -> void:
 		parent.character == Global.CHARACTERS.SONIC_BETA):
 			if parent.any_action_held_or_pressed() and parent.abilityUsed and (
 				parent.shield <= parent.SHIELDS.NORMAL or 
-				$"../../InvincibilityBarrier".visible):
+				parent.invincibility_stars.visible):
 				if dropTimer < 1:
 					dropTimer += (delta/20)*60 # should be ready in the equivelent of 20 frames at 60FPS
 					if dropTimer >= 1:
@@ -205,7 +205,7 @@ func _physics_process(delta: float) -> void:
 func sonic_shield_abilities() -> void:
 	parent.air_control = true
 	# check that the invincibility barrier isn't visible
-	if !$"../../InvincibilityBarrier".visible:
+	if !parent.invincibility_stars.visible:
 		match (parent.shield):
 			# insta shield
 			parent.SHIELDS.NONE:

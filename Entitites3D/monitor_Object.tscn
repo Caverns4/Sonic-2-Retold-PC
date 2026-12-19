@@ -11,6 +11,7 @@ height = 0.9
 collision_layer = 1048576
 collision_mask = 0
 script = ExtResource("1_3sm4s")
+item = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=133284623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)

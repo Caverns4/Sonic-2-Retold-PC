@@ -152,24 +152,27 @@ material = SubResource("StandardMaterial3D_3eq8p")
 
 [node name="Monitor" parent="." unique_id=295632238 instance=ExtResource("7_1lqp6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
-item_type = 2
+item = 2
 
 [node name="Monitor2" parent="." unique_id=950385817 instance=ExtResource("7_1lqp6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+item = 0
 
 [node name="Monitor3" parent="." unique_id=309318270 instance=ExtResource("7_1lqp6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -4)
+item = 0
 
 [node name="Monitor4" parent="." unique_id=1284363431 instance=ExtResource("7_1lqp6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+item = 0
 
 [node name="Monitor6" parent="." unique_id=1241755498 instance=ExtResource("7_1lqp6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 5)
-item_type = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 3)
+item = 1
 
 [node name="Monitor5" parent="." unique_id=1995333438 instance=ExtResource("7_1lqp6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 5, 0)
-item_type = 5
+item = 12
 
 [node name="3DSpring" parent="." unique_id=1792125764 instance=ExtResource("7_bdeih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)

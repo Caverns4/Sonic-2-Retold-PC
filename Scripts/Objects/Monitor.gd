@@ -8,7 +8,7 @@ var grv: float = 0.21875
 var playerTouch: Player2D = null
 
 ## The Item Type contained by default.
-@export_enum("Ring", "Speed Shoes", "Invincibility", "Shield",
+@export_enum("Super Ring", "Speed Shoes", "Invincibility", "Shield",
 "Elec Shield", "Fire Shield", "Bubble Shield", "Super",
 "Teleport", "Boost","Eggman","?", "Extra Life", "Tails Life") var item: int = 0
 
@@ -16,19 +16,19 @@ var playerTouch: Player2D = null
 @export_enum("None", "Elec Shield",
 "Fire Shield", "Bubble Shield") var shieldAffinity: int = 0
 
-enum ITEMTYPES{RING,SPEED_SHOES,INVINCIBILITY, SHIELD, ELECSHIELD, FIRESHIELD,
+enum TYPE{RING,SPEED_SHOES,INVINCIBILITY, SHIELD, ELECSHIELD, FIRESHIELD,
 BUBBLESHIELD,SUPER,TELEPORT,BOOST,EGGMAN,QMARK,LIFEP1,LIFEP2}
 
-var twoPlayerItems: Array[ITEMTYPES] = [
-	ITEMTYPES.RING,
-	ITEMTYPES.RING,
-	ITEMTYPES.SPEED_SHOES,
-	ITEMTYPES.INVINCIBILITY,
-	ITEMTYPES.SHIELD,
-	ITEMTYPES.TELEPORT,
-	ITEMTYPES.EGGMAN,
-	ITEMTYPES.LIFEP1,
-	ITEMTYPES.LIFEP2
+var twoPlayerItems: Array[TYPE] = [
+	TYPE.RING,
+	TYPE.RING,
+	TYPE.SPEED_SHOES,
+	TYPE.INVINCIBILITY,
+	TYPE.SHIELD,
+	TYPE.TELEPORT,
+	TYPE.EGGMAN,
+	TYPE.LIFEP1,
+	TYPE.LIFEP2
 ]
 
 var Explosion: PackedScene = preload("res://Entities/Misc/BadnickSmoke.tscn")
@@ -42,14 +42,14 @@ func _ready() -> void:
 		disable_collision()
 		$Animator.play("Broken")
 	if Global.two_player_mode:
-		item = ITEMTYPES.QMARK
+		item = TYPE.QMARK
 	# set frame
 	$Item.frame = item+2
 	# Life Icon (life icons are a special case)
-	if item == ITEMTYPES.LIFEP1 and !Engine.is_editor_hint():
+	if item == TYPE.LIFEP1 and !Engine.is_editor_hint():
 		if Global.livesMode:
 			$Item.frame = item+2 + Global.PlayerChar1
-	if item == ITEMTYPES.LIFEP2 and !Engine.is_editor_hint():
+	if item == TYPE.LIFEP2 and !Engine.is_editor_hint():
 		var nextFrame: int = item+1 + Global.PlayerChar2
 		$Item.frame = nextFrame
 	destroyed.connect(_on_destroyed)
@@ -58,9 +58,9 @@ func _process(_delta: float) -> void:
 	# update for editor
 	if Engine.is_editor_hint():
 		$Item.frame = item+2
-		if item == ITEMTYPES.LIFEP1:
+		if item == TYPE.LIFEP1:
 			$Item.frame = item+3
-		if item == ITEMTYPES.LIFEP2:
+		if item == TYPE.LIFEP2:
 			$Item.frame = item+3
 
 func FrameUpdate() -> void:
@@ -75,36 +75,36 @@ func destroy() -> void:
 			Global.ITEM_MODE.ALL_KINDS_ITEMS:
 				item = twoPlayerItems.pick_random()
 				$Item.frame = item+2
-				if item == ITEMTYPES.LIFEP1:
+				if item == TYPE.LIFEP1:
 					$Item.frame = item + 1 + Global.PlayerChar1
-				if item == ITEMTYPES.LIFEP2:
+				if item == TYPE.LIFEP2:
 					$Item.frame = item + Global.PlayerChar2
 			Global.ITEM_MODE.TELEPORT_ONLY:
-				item = ITEMTYPES.TELEPORT
+				item = TYPE.TELEPORT
 				$Item.frame = item+2
 			Global.ITEM_MODE.RING_ONLY:
-				item = ITEMTYPES.RING
+				item = TYPE.RING
 				$Item.frame = item+2
 			Global.ITEM_MODE.EGGMAN_ONLY:
-				item = ITEMTYPES.EGGMAN
+				item = TYPE.EGGMAN
 				$Item.frame = item+2
 
 
-	if item == ITEMTYPES.SHIELD and !Global.two_player_mode and playerTouch.shield > 0:
+	if item == TYPE.SHIELD and !Global.two_player_mode and playerTouch.shield > 0:
 		if shieldAffinity == 1:
-			item = ITEMTYPES.ELECSHIELD
+			item = TYPE.ELECSHIELD
 		if shieldAffinity == 2:
-			item = ITEMTYPES.FIRESHIELD
+			item = TYPE.FIRESHIELD
 		if shieldAffinity == 3:
-			item = ITEMTYPES.BUBBLESHIELD
+			item = TYPE.BUBBLESHIELD
 		else:
 			var rand: int = randi_range(0,2)
 			if rand == 0:
-				item = ITEMTYPES.ELECSHIELD
+				item = TYPE.ELECSHIELD
 			elif rand == 1:
-				item = ITEMTYPES.FIRESHIELD
+				item = TYPE.FIRESHIELD
 			elif rand == 2:
-				item = ITEMTYPES.BUBBLESHIELD
+				item = TYPE.BUBBLESHIELD
 		$Item.frame = item + 2
 
 	# create explosion
@@ -121,46 +121,46 @@ func destroy() -> void:
 	await $Animator.animation_changed
 	# enable effect
 	match (item):
-		ITEMTYPES.RING: # Rings
+		TYPE.RING: # Rings
 			playerTouch.rings += 10
 			$SFX/Ring.play()
-		ITEMTYPES.SPEED_SHOES: # Speed Shoes
+		TYPE.SPEED_SHOES: # Speed Shoes
 			if !playerTouch.get("is_super"):
 				playerTouch.shoe_time = 20
 				playerTouch.switch_physics()
 				SoundDriver.playMusic(SoundDriver.themes[SoundDriver.THEME.SPEED])
-		ITEMTYPES.INVINCIBILITY: # Invincibility
+		TYPE.INVINCIBILITY: # Invincibility
 			if !playerTouch.get("is_super"):
 				playerTouch.super_time = 20
 				playerTouch.shieldSprite.visible = false # turn off barrier for stars
-				playerTouch.get_node("InvincibilityBarrier").visible = true
+				playerTouch.invincibility_stars.show()
 				SoundDriver.playMusic(SoundDriver.themes[SoundDriver.THEME.INVINCIBLE])
-		ITEMTYPES.SHIELD: # Shield
+		TYPE.SHIELD: # Shield
 			playerTouch.set_shield(playerTouch.SHIELDS.NORMAL)
-		ITEMTYPES.ELECSHIELD: # Elec
+		TYPE.ELECSHIELD: # Elec
 			playerTouch.set_shield(playerTouch.SHIELDS.ELEC)
-		ITEMTYPES.FIRESHIELD: # Fire
+		TYPE.FIRESHIELD: # Fire
 			playerTouch.set_shield(playerTouch.SHIELDS.FIRE)
-		ITEMTYPES.BUBBLESHIELD: # Bubble
+		TYPE.BUBBLESHIELD: # Bubble
 			playerTouch.set_shield(playerTouch.SHIELDS.BUBBLE)
-		ITEMTYPES.SUPER: # Super
+		TYPE.SUPER: # Super
 			playerTouch.rings += 50
 			if !playerTouch.get("is_super"):
 				playerTouch.set_state(playerTouch.STATES.SUPER)
-		ITEMTYPES.TELEPORT:
+		TYPE.TELEPORT:
 			pass
-		ITEMTYPES.BOOST:
+		TYPE.BOOST:
 			pass
-		ITEMTYPES.EGGMAN:
+		TYPE.EGGMAN:
 			playerTouch.hit_player(global_position,0,6)
-		ITEMTYPES.QMARK:
+		TYPE.QMARK:
 			pass
-		ITEMTYPES.LIFEP1: # 1up
+		TYPE.LIFEP1: # 1up
 			playerTouch.update_lives_by(1)
 			if !Global.two_player_mode:
 				Global.temporary_coins += 1
 			await SoundDriver.playExtraLifeMusic()
-		ITEMTYPES.LIFEP2: #2-Player 1up
+		TYPE.LIFEP2: #2-Player 1up
 			playerTouch.update_lives_by(1)
 			await SoundDriver.playExtraLifeMusic()
 
