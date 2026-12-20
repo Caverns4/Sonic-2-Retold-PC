@@ -125,6 +125,34 @@ height = 10.0
 sides = 32
 material = SubResource("StandardMaterial3D_fai44")
 
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=635312392]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, -36, 1.5, -2)
+size = Vector3(20, 5, 6)
+material = SubResource("StandardMaterial3D_skon0")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D8" unique_id=197044800]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -10, 2.5, 0)
+operation = 2
+radius = 5.0
+height = 10.0
+sides = 32
+material = SubResource("StandardMaterial3D_fai44")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D8" unique_id=474131075]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 10, 2.5, 0)
+operation = 2
+radius = 5.0
+height = 10.0
+sides = 32
+material = SubResource("StandardMaterial3D_fai44")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D8" unique_id=580481316]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.5, 0)
+radius = 5.0
+height = 6.0
+sides = 32
+material = SubResource("StandardMaterial3D_fai44")
+
 [node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=432552724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 5.5, -2)
 size = Vector3(8, 11, 6)

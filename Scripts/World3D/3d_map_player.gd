@@ -72,6 +72,8 @@ func _ready() -> void:
 	jump_vel = character_data.jump_height
 
 func _physics_process(delta: float) -> void:
+	var was_on_floor: bool = is_on_floor()
+	
 	_align_to_floor(delta)
 	if control_lock > 0.0:
 		control_lock -= delta
@@ -81,7 +83,7 @@ func _physics_process(delta: float) -> void:
 	
 	if !is_on_floor():
 		velocity += get_gravity() * delta * 1.2
-	elif is_on_floor() and Input.is_action_just_pressed("ui_accept"):
+	elif was_on_floor and Input.is_action_just_pressed("ui_accept"):
 		apply_floor_snap()
 		velocity += up_direction * jump_vel
 		animator.play("Roll")
@@ -135,9 +137,11 @@ func _physics_process(delta: float) -> void:
 	linear_velocity = velocity - vertical_vel
 	speed = linear_velocity.length()
 	
-	if is_on_floor():
+	if was_on_floor:
 		if up_direction.dot(Vector3.UP) < 0.6 and speed < 2.0:
 			_do_slope_repel()
+		else:
+			apply_floor_snap()
 	
 	do_animation()
 	set_collision_mask_value(21,!is_attacking)
