@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://dq7iu2jaofqew"]
+[gd_scene format=3 uid="uid://dq7iu2jaofqew"]
 
-[ext_resource type="Texture2D" uid="uid://c1u8aco6qtdbl" path="res://Graphics/Misc/Kris.png" id="1_2cfbo"]
 [ext_resource type="Script" uid="uid://tsydn806aay6" path="res://Scripts/Misc/character_cameo_Root.gd" id="1_ltd1b"]
+[ext_resource type="Texture2D" uid="uid://cudvcxoyjq5dn" path="res://Graphics/Misc/MetalCameo.png" id="2_007c7"]
+[ext_resource type="Texture2D" uid="uid://d3axmk25kgugo" path="res://Graphics/Misc/HoneyCameo.png" id="2_81yvg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q6bh0"]
 size = Vector2(256, 152)
@@ -9,29 +10,30 @@ size = Vector2(256, 152)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ij583"]
 size = Vector2(26, 40)
 
-[node name="CharacterCameo" type="Node2D"]
+[node name="CharacterCameo" type="Node2D" unique_id=1137975003]
 script = ExtResource("1_ltd1b")
+characterTexture = ExtResource("2_81yvg")
 
-[node name="PlayerChecker" type="Area2D" parent="."]
+[node name="PlayerChecker" type="Area2D" parent="." unique_id=1521026893]
 visible = false
 collision_layer = 0
 collision_mask = 4096
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerChecker"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerChecker" unique_id=746407720]
 position = Vector2(0, -52)
 shape = SubResource("RectangleShape2D_q6bh0")
 debug_color = Color(1, 0.6, 1, 0.501961)
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2117065756]
 collision_layer = 0
 collision_mask = 8465
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=483234290]
 position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_ij583")
 
-[node name="CharacterSprite" type="Sprite2D" parent="CharacterBody2D"]
-texture = ExtResource("1_2cfbo")
+[node name="CharacterSprite" type="Sprite2D" parent="CharacterBody2D" unique_id=2068456022]
+texture = ExtResource("2_007c7")
 hframes = 3
 
 [connection signal="body_entered" from="PlayerChecker" to="." method="_on_player_checker_body_entered"]

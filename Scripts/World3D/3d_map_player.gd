@@ -104,7 +104,7 @@ func _physics_process(delta: float) -> void:
 	var direction: Vector3 = get_direction_from_input()
 	
 	if direction.length() > 1.0: direction = direction.normalized()
-	if direction:
+	if !direction.is_zero_approx():
 		var is_braking: bool = linear_velocity.dot(direction) < 0.0
 		if is_braking: #Braking, in air or on the ground.
 			linear_velocity = linear_velocity.move_toward(direction*top_speed,brake_speed*delta)
@@ -154,12 +154,17 @@ func get_direction_from_input() -> Vector3:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	input_dir = input_dir.length() * _normalize_vec(input_dir)
 	var direction: Vector3 = (global_basis * Vector3(input_dir.x, 0, input_dir.y))
 	
 	direction = direction.rotated(Vector3.UP,camera.rotation.y)
 	
 	# TODO: Figure out how to get the camera roation without messing up slope physics...?
 	return direction
+
+func _normalize_vec(input: Vector2) -> Vector2:
+	var out_angle := snappedf(input.angle(),TAU/16)
+	return Vector2.from_angle(out_angle)
 
 func _do_slope_resist(linear_velocity: Vector3, delta: float) -> Vector3:
 	var downhill: Vector3 = Vector3.DOWN - up_direction * Vector3.DOWN.dot(up_direction)

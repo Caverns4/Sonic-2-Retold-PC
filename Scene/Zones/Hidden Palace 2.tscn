@@ -35,7 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://msycxndhmuin" path="res://Entities/Obstacles/InvisibleBarrier.tscn" id="34_kj37b"]
 [ext_resource type="PackedScene" uid="uid://dq7iu2jaofqew" path="res://Entities/Misc/character_cameo.tscn" id="35_o1y58"]
 [ext_resource type="PackedScene" uid="uid://gklj3ebdwveu" path="res://Entities/Items/Monitor.tscn" id="36_wdk6q"]
-[ext_resource type="Texture2D" uid="uid://d3axmk25kgugo" path="res://Graphics/Misc/Honey.png" id="37_74d0b"]
+[ext_resource type="Texture2D" uid="uid://d3axmk25kgugo" path="res://Graphics/Misc/HoneyCameo.png" id="37_74d0b"]
 [ext_resource type="PackedScene" uid="uid://bct374kjctkxr" path="res://Entities/Items/Checkpoint.tscn" id="37_nssuk"]
 [ext_resource type="PackedScene" uid="uid://l26y1wupkm3f" path="res://Entities/MainObjects/Signpost_New.tscn" id="38_47n6l"]
 [ext_resource type="PackedScene" uid="uid://jgm0h2yu3hvb" path="res://Entities/Enemies/Redz.tscn" id="39_rlief"]
