@@ -54,6 +54,7 @@ texture = ExtResource("2_wn7oi")
 position = Vector2(-105, 0)
 collision_layer = 0
 collision_mask = 4096
+monitoring = false
 script = ExtResource("5_r3wjn")
 
 [node name="Grab" type="AudioStreamPlayer" parent="GrabArea" unique_id=856977053]

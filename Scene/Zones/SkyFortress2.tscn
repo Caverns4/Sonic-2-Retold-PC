@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b8tktdmoqx6ix" path="res://Scripts/Level/Level.gd" id="1_bgm8p"]
 [ext_resource type="AudioStream" uid="uid://chigxw75acdkr" path="res://Audio/Soundtrack/s2br_SkyFortress.ogg" id="2_1cysq"]
 [ext_resource type="PackedScene" uid="uid://cm6qjxupawbta" path="res://Scene/Backgrounds/15-SkyFortress.tscn" id="3_sfen5"]
+[ext_resource type="PackedScene" uid="uid://d2ectm23ulm50" path="res://Scene/Backgrounds/16-DeathEgg.tscn" id="4_xs3d1"]
 [ext_resource type="PackedScene" uid="uid://c30uceea18q1w" path="res://Entities/Misc/HUD.tscn" id="5_20kpp"]
 [ext_resource type="PackedScene" uid="uid://cb8fqvfn4u1ht" path="res://Scene/level_layouts/layout_sfz_2.scn" id="5_x2o55"]
 [ext_resource type="PackedScene" uid="uid://oce7phvjxdbv" path="res://Entities/Misc/Tornado.tscn" id="6_0fwjd"]
@@ -66,6 +67,9 @@ end_cutscene = true
 
 [node name="15-skyFortress" parent="." unique_id=924459020 instance=ExtResource("3_sfen5")]
 
+[node name="15-deathEgg" parent="." unique_id=472269115 instance=ExtResource("4_xs3d1")]
+visible = false
+
 [node name="HUD" parent="." unique_id=1194614244 instance=ExtResource("5_20kpp")]
 
 [node name="Layout_SFZ2" parent="." unique_id=1698725087 instance=ExtResource("5_x2o55")]
@@ -89,6 +93,7 @@ position = Vector2(0, 72)
 pilotType = 3
 
 [node name="StartTornadoPath" type="Path2D" parent="Entities" unique_id=677702498]
+visible = false
 position = Vector2(64, 1152)
 curve = SubResource("Curve2D_ulsoj")
 
@@ -603,11 +608,12 @@ keepRightLocked = false
 keepBottomLocked = false
 lockRight = false
 
-[node name="SkyLaser" parent="Boss" unique_id=1540087462 node_paths=PackedStringArray("eggman", "laserwalls") instance=ExtResource("40_w0x7d")]
+[node name="SkyLaser" parent="Boss" unique_id=1540087462 node_paths=PackedStringArray("eggman", "laserwalls", "new_sky") instance=ExtResource("40_w0x7d")]
 z_index = 1
 position = Vector2(11136, 1120)
 eggman = NodePath("../SCZ_Boss_Platform/Eggman_Mechless")
 laserwalls = [NodePath("../WFZBossBarrier"), NodePath("../WFZBossBarrier2")]
+new_sky = NodePath("../../15-deathEgg")
 
 [node name="SCZ_Boss_Platform" parent="Boss" unique_id=939047003 node_paths=PackedStringArray("controller") instance=ExtResource("39_x62n7")]
 z_index = 1
@@ -652,8 +658,6 @@ shape = SubResource("RectangleShape2D_vq7xd")
 [node name="Node2D" type="Node2D" parent="." unique_id=695749698]
 position = Vector2(10472, 1064)
 script = ExtResource("43_vq7xd")
-debug_only = true
-currentCharacter = 6
 
 [connection signal="screen_exited" from="Boss/SCZ_Boss_Platform/VisibleOnScreenNotifier2D" to="Boss/SCZ_Boss_Platform" method="_on_visible_on_screen_notifier_2d_screen_exited"]
 [connection signal="body_entered" from="Cutscene_Obj/WFZ_CutsceneTrigger" to="Cutscene_Obj/WFZ_CutsceneTrigger" method="_on_body_entered"]

@@ -791,6 +791,7 @@ layout_mode = 2
 size_flags_vertical = 8
 
 [node name="PanelContainer2" type="PanelContainer" parent="HUDContainer" unique_id=1942639901]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_viguv")
@@ -879,9 +880,8 @@ anchor_left = 1.0
 anchor_top = 0.003
 anchor_right = 1.0
 anchor_bottom = 0.003
-offset_left = -32.0
 offset_top = -86.272
-offset_right = 36390.4
+offset_right = 36422.4
 offset_bottom = 169.728
 grow_horizontal = 0
 grow_vertical = 2

@@ -2,6 +2,7 @@ extends BossBase
 
 @export var eggman: CutsceneEggman = null
 @export var laserwalls: Array[WFZBoss_Barrier]
+@export var new_sky: ParallaxBackground
 
 func _ready() -> void:
 	super()
@@ -22,6 +23,7 @@ func on_first_defeat() -> void:
 	super()
 	smoke_timer.start(0.01667*7)
 	eggman.target_animation = "Fear"
+	new_sky.show()
 
 func _mark_defeated() -> void:
 	super()
