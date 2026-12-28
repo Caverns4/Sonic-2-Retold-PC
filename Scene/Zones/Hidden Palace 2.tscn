@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cx126ulu8rjba"]
 
 [ext_resource type="Script" uid="uid://b8tktdmoqx6ix" path="res://Scripts/Level/Level.gd" id="1_74d0b"]
+[ext_resource type="AudioStream" uid="uid://bjoynvot2wdjm" path="res://Audio/Soundtrack/s2br_HiddenPalace.ogg" id="2_74d0b"]
 [ext_resource type="AudioStream" uid="uid://bg1fcuqr8mk1d" path="res://Audio/Soundtrack/s2br_Jewel.ogg" id="3_2gqg0"]
 [ext_resource type="Texture2D" uid="uid://tdr31l1fyfos" path="res://Graphics/Palettes/HPZ_Pal_Dry.png" id="3_ionbr"]
 [ext_resource type="Texture2D" uid="uid://cqxsc88x0mm7k" path="res://Graphics/Palettes/HPZ_Pal_Wet.png" id="4_74d0b"]
@@ -35,7 +36,6 @@
 [ext_resource type="PackedScene" uid="uid://msycxndhmuin" path="res://Entities/Obstacles/InvisibleBarrier.tscn" id="34_kj37b"]
 [ext_resource type="PackedScene" uid="uid://dq7iu2jaofqew" path="res://Entities/Misc/character_cameo.tscn" id="35_o1y58"]
 [ext_resource type="PackedScene" uid="uid://gklj3ebdwveu" path="res://Entities/Items/Monitor.tscn" id="36_wdk6q"]
-[ext_resource type="Texture2D" uid="uid://d3axmk25kgugo" path="res://Graphics/Misc/HoneyCameo.png" id="37_74d0b"]
 [ext_resource type="PackedScene" uid="uid://bct374kjctkxr" path="res://Entities/Items/Checkpoint.tscn" id="37_nssuk"]
 [ext_resource type="PackedScene" uid="uid://l26y1wupkm3f" path="res://Entities/MainObjects/Signpost_New.tscn" id="38_47n6l"]
 [ext_resource type="PackedScene" uid="uid://jgm0h2yu3hvb" path="res://Entities/Enemies/Redz.tscn" id="39_rlief"]
@@ -89,7 +89,7 @@ _data = {
 script = ExtResource("1_74d0b")
 zone_id = 1
 act_number = 2
-music = ExtResource("3_2gqg0")
+music = ExtResource("2_74d0b")
 music2P = ExtResource("3_2gqg0")
 animal1 = 8
 animal2 = 5
@@ -1031,7 +1031,6 @@ position = Vector2(11152, 1448)
 [node name="CharacterCameo" parent="Items" unique_id=853293716 instance=ExtResource("35_o1y58")]
 position = Vector2(10960, 232)
 present = 4
-characterTexture = ExtResource("37_74d0b")
 
 [node name="SignpostNew" parent="Items" unique_id=1993653771 instance=ExtResource("38_47n6l")]
 position = Vector2(11648, 1472)

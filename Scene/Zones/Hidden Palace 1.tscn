@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cun7sa0v2mwiq"]
 
 [ext_resource type="Script" uid="uid://b8tktdmoqx6ix" path="res://Scripts/Level/Level.gd" id="1_snbg3"]
+[ext_resource type="AudioStream" uid="uid://bjoynvot2wdjm" path="res://Audio/Soundtrack/s2br_HiddenPalace.ogg" id="2_4xjsl"]
 [ext_resource type="AudioStream" uid="uid://bg1fcuqr8mk1d" path="res://Audio/Soundtrack/s2br_Jewel.ogg" id="2_tvhrw"]
 [ext_resource type="Texture2D" uid="uid://tdr31l1fyfos" path="res://Graphics/Palettes/HPZ_Pal_Dry.png" id="3_4xjsl"]
 [ext_resource type="Texture2D" uid="uid://cqxsc88x0mm7k" path="res://Graphics/Palettes/HPZ_Pal_Wet.png" id="4_7ayah"]
@@ -205,7 +206,7 @@ _data = {
 [node name="HiddenPalace1" type="Node2D" unique_id=517213821]
 script = ExtResource("1_snbg3")
 zone_id = 1
-music = ExtResource("2_tvhrw")
+music = ExtResource("2_4xjsl")
 music2P = ExtResource("2_tvhrw")
 animal1 = 8
 animal2 = 5
@@ -340,41 +341,41 @@ bottomBoundry = 3072
 [node name="SetWaterLevel4" parent="Entities" unique_id=760060878 instance=ExtResource("37_i58hy")]
 position = Vector2(9872, 1992)
 scale = Vector2(2, 100)
-setSpeed = 256
+setSpeed = 256.0
 
 [node name="SetWaterLevel9" parent="Entities" unique_id=1698293848 instance=ExtResource("37_i58hy")]
 position = Vector2(12568, 1920)
 scale = Vector2(2, 32)
-setSpeed = 64
+setSpeed = 64.0
 
 [node name="SetWaterLevel7" parent="Entities" unique_id=799320759 instance=ExtResource("37_i58hy")]
 position = Vector2(6784, 1792)
 scale = Vector2(1, 64)
-setSpeed = 64
+setSpeed = 64.0
 
 [node name="SetWaterLevel10" parent="Entities" unique_id=909103074 instance=ExtResource("37_i58hy")]
 position = Vector2(5880, 2816)
 scale = Vector2(1, 8)
-setWaterLevel = -1025
-setSpeed = 64
+setWaterLevel = -1025.0
+setSpeed = 64.0
 
 [node name="SetWaterLevel5" parent="Entities" unique_id=1295349445 instance=ExtResource("37_i58hy")]
 position = Vector2(13712, 1560)
 scale = Vector2(2, 96)
-setWaterLevel = 360
-setSpeed = 128
+setWaterLevel = 360.0
+setSpeed = 128.0
 
 [node name="SetWaterLevel6" parent="Entities" unique_id=1219573635 instance=ExtResource("37_i58hy")]
 position = Vector2(11872, 1472)
 scale = Vector2(2, 32)
-setWaterLevel = 200
-setSpeed = 256
+setWaterLevel = 200.0
+setSpeed = 256.0
 
 [node name="SetWaterLevel8" parent="Entities" unique_id=1548072839 instance=ExtResource("37_i58hy")]
 position = Vector2(11904, 768)
 scale = Vector2(2, 32)
-setWaterLevel = 904
-setSpeed = 256
+setWaterLevel = 904.0
+setSpeed = 256.0
 
 [node name="BubbleGenerator" parent="Entities" unique_id=1789927849 instance=ExtResource("39_1erbe")]
 position = Vector2(3436, 2808)
@@ -518,40 +519,51 @@ animationName = "OPEN"
 
 [node name="Spring" parent="Entities" unique_id=525322135 instance=ExtResource("31_ir4cg")]
 position = Vector2(1936, 2616)
+new_layer = 0
 
 [node name="Spring2" parent="Entities" unique_id=1401538422 instance=ExtResource("31_ir4cg")]
 position = Vector2(3968, 2800)
 scale = Vector2(-1, 1)
 spring_direction = 3
+new_layer = 0
 
 [node name="Spring3" parent="Entities" unique_id=1496228580 instance=ExtResource("31_ir4cg")]
 position = Vector2(8072, 1904)
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring4" parent="Entities" unique_id=501059311 instance=ExtResource("31_ir4cg")]
 position = Vector2(9840, 1848)
+new_layer = 0
 
 [node name="Spring5" parent="Entities" unique_id=237080372 instance=ExtResource("31_ir4cg")]
 position = Vector2(10304, 1328)
 spring_direction = 4
+new_layer = 0
 
 [node name="Spring6" parent="Entities" unique_id=1287336529 instance=ExtResource("31_ir4cg")]
 position = Vector2(10432, 1592)
+new_layer = 0
 
 [node name="Spring7" parent="Entities" unique_id=776591824 instance=ExtResource("31_ir4cg")]
 position = Vector2(11072, 1272)
+new_layer = 0
 
 [node name="Spring8" parent="Entities" unique_id=53916595 instance=ExtResource("31_ir4cg")]
 position = Vector2(11072, 1720)
+new_layer = 0
 
 [node name="Spring9" parent="Entities" unique_id=503141956 instance=ExtResource("31_ir4cg")]
 position = Vector2(11328, 1464)
+new_layer = 0
 
 [node name="Spring10" parent="Entities" unique_id=1042684129 instance=ExtResource("31_ir4cg")]
 position = Vector2(13504, 2232)
+new_layer = 0
 
 [node name="Spring11" parent="Entities" unique_id=1425135055 instance=ExtResource("31_ir4cg")]
 position = Vector2(14272, 2168)
+new_layer = 0
 
 [node name="BubbleGenerator2" parent="Entities" unique_id=427524169 instance=ExtResource("39_1erbe")]
 position = Vector2(9152, 1336)

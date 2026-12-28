@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bufpacdd4qqgr"]
 
 [ext_resource type="Script" uid="uid://b8tktdmoqx6ix" path="res://Scripts/Level/Level.gd" id="1_bq4rn"]
-[ext_resource type="AudioStream" uid="uid://cmtn72t7dtgf" path="res://Audio/Soundtrack/s2br_Tropical.ogg" id="2_qonje"]
+[ext_resource type="AudioStream" uid="uid://bg1fcuqr8mk1d" path="res://Audio/Soundtrack/s2br_Jewel.ogg" id="2_2so01"]
 [ext_resource type="AudioStream" uid="uid://bqki542g2mt4h" path="res://Audio/Soundtrack/s2br_Metropolis3.ogg" id="3_ofqvb"]
 [ext_resource type="AudioStream" uid="uid://brayuk75sxk0i" path="res://Audio/SiivaGunner/Emerald Hill Zone 2P SiIvaGunner.ogg" id="4_2so01"]
 [ext_resource type="PackedScene" uid="uid://da47pd80u7kac" path="res://Scene/Backgrounds/08-WoodGadget.tscn" id="5_lmmyl"]
@@ -28,7 +28,7 @@
 [node name="WoodGadget1" type="Node2D" unique_id=526083953]
 script = ExtResource("1_bq4rn")
 zone_id = 8
-music = ExtResource("2_qonje")
+music = ExtResource("2_2so01")
 music2P = ExtResource("3_ofqvb")
 silvagunner_music = ExtResource("4_2so01")
 animal1 = 11
@@ -96,62 +96,77 @@ leftLayer = 0
 [node name="Spring" parent="Entities" unique_id=1329241203 instance=ExtResource("9_fveb4")]
 position = Vector2(272, 760)
 type = 1
+new_layer = 0
 
 [node name="Spring2" parent="Entities" unique_id=511319439 instance=ExtResource("9_fveb4")]
 position = Vector2(264, 1136)
 type = 1
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring3" parent="Entities" unique_id=48209305 instance=ExtResource("9_fveb4")]
 position = Vector2(1808, 376)
+new_layer = 0
 
 [node name="Spring4" parent="Entities" unique_id=1477801520 instance=ExtResource("9_fveb4")]
 position = Vector2(2424, 560)
 scale = Vector2(-1, 1)
 type = 1
 spring_direction = 3
+new_layer = 0
 
 [node name="Spring5" parent="Entities" unique_id=1831450105 instance=ExtResource("9_fveb4")]
 position = Vector2(2800, 696)
+new_layer = 0
 
 [node name="Spring6" parent="Entities" unique_id=736701110 instance=ExtResource("9_fveb4")]
 position = Vector2(3312, 1336)
+new_layer = 0
 
 [node name="Spring7" parent="Entities" unique_id=469272343 instance=ExtResource("9_fveb4")]
 position = Vector2(3936, 1160)
 type = 1
+new_layer = 0
 
 [node name="Spring8" parent="Entities" unique_id=1344104142 instance=ExtResource("9_fveb4")]
 position = Vector2(5624, 496)
 scale = Vector2(-1, 1)
 type = 1
 spring_direction = 3
+new_layer = 0
 
 [node name="Spring9" parent="Entities" unique_id=1230795231 instance=ExtResource("9_fveb4")]
 position = Vector2(5752, 1072)
 scale = Vector2(-1, 1)
 spring_direction = 3
+new_layer = 0
 
 [node name="Spring10" parent="Entities" unique_id=1048117641 instance=ExtResource("9_fveb4")]
 position = Vector2(6768, 1016)
+new_layer = 0
 
 [node name="Spring11" parent="Entities" unique_id=1573217162 instance=ExtResource("9_fveb4")]
 position = Vector2(7944, 368)
 type = 1
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring12" parent="Entities" unique_id=1831929341 instance=ExtResource("9_fveb4")]
 position = Vector2(7952, 1272)
+new_layer = 0
 
 [node name="Spring13" parent="Entities" unique_id=1324303075 instance=ExtResource("9_fveb4")]
 position = Vector2(8688, 376)
+new_layer = 0
 
 [node name="Spring14" parent="Entities" unique_id=1771492293 instance=ExtResource("9_fveb4")]
 position = Vector2(9584, 1272)
+new_layer = 0
 
 [node name="Spring15" parent="Entities" unique_id=1248231067 instance=ExtResource("9_fveb4")]
 position = Vector2(9816, 1032)
 type = 1
+new_layer = 0
 
 [node name="Bridge" parent="Entities" unique_id=1337869209 instance=ExtResource("10_12egf")]
 position = Vector2(5256, 1032)

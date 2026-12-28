@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bsn2mq5y0ftjy"]
 
 [ext_resource type="Script" uid="uid://b8tktdmoqx6ix" path="res://Scripts/Level/Level.gd" id="1_vg3f0"]
-[ext_resource type="AudioStream" uid="uid://cmtn72t7dtgf" path="res://Audio/Soundtrack/s2br_Tropical.ogg" id="2_0b10k"]
+[ext_resource type="AudioStream" uid="uid://bg1fcuqr8mk1d" path="res://Audio/Soundtrack/s2br_Jewel.ogg" id="2_rkisb"]
 [ext_resource type="AudioStream" uid="uid://bqki542g2mt4h" path="res://Audio/Soundtrack/s2br_Metropolis3.ogg" id="3_0b10k"]
 [ext_resource type="PackedScene" uid="uid://da47pd80u7kac" path="res://Scene/Backgrounds/08-WoodGadget.tscn" id="4_un5s1"]
 [ext_resource type="PackedScene" uid="uid://c30uceea18q1w" path="res://Entities/Misc/HUD.tscn" id="5_vkwgj"]
@@ -16,7 +16,7 @@
 script = ExtResource("1_vg3f0")
 zone_id = 8
 act_number = 2
-music = ExtResource("2_0b10k")
+music = ExtResource("2_rkisb")
 music2P = ExtResource("3_0b10k")
 animal1 = 11
 animal2 = 12

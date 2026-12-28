@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dldinsc8u4m2q"]
 
 [ext_resource type="Script" uid="uid://b8tktdmoqx6ix" path="res://Scripts/Level/Level.gd" id="1_7bqi0"]
-[ext_resource type="AudioStream" uid="uid://bg1fcuqr8mk1d" path="res://Audio/Soundtrack/s2br_Jewel.ogg" id="3_y5ytd"]
+[ext_resource type="AudioStream" uid="uid://cmtn72t7dtgf" path="res://Audio/Soundtrack/s2br_Tropical.ogg" id="2_0foq0"]
 [ext_resource type="PackedScene" uid="uid://dnch22ynqwt5e" path="res://Scene/Backgrounds/10-JewelGrotto.tscn" id="3_ywmy4"]
 [ext_resource type="PackedScene" uid="uid://c30uceea18q1w" path="res://Entities/Misc/HUD.tscn" id="5_onpmc"]
 [ext_resource type="TileSet" uid="uid://ctbov0uv4xqwe" path="res://Tileset/Levels/HPZ_Tiles.tres" id="6_dtvom"]
@@ -14,8 +14,7 @@
 [node name="JewelGrotto1" type="Node2D" unique_id=437902492]
 script = ExtResource("1_7bqi0")
 zone_id = 10
-music = ExtResource("3_y5ytd")
-music2P = ExtResource("3_y5ytd")
+music = ExtResource("2_0foq0")
 animal1 = 8
 animal2 = 3
 
