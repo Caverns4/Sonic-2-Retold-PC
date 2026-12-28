@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c5bsudiuaxexk" path="res://Scripts/Player/player_skin.gd" id="1_etfdb"]
 [ext_resource type="Texture2D" uid="uid://cqk04hqgn2v8b" path="res://Graphics/Players/Sonic_Beta.png" id="2_f1p4t"]
 [ext_resource type="Texture2D" uid="uid://b8ug1pisnbbfm" path="res://Graphics/Players/Sonic_Beta_Super.png" id="2_gqvge"]
-[ext_resource type="Material" uid="uid://dexuh4kudaynx" path="res://Resources/CharacterPalettes/Sonic_Beta_Pal.tres" id="3_etfdb"]
 [ext_resource type="Material" uid="uid://dnu0ybveitkt4" path="res://Resources/CharacterPalettes/Sonic_Pal.tres" id="3_gqvge"]
 [ext_resource type="Texture2D" uid="uid://dlomjk6vm15ep" path="res://Graphics/Misc/DashDust.png" id="3_ucwrt"]
 [ext_resource type="Texture2D" uid="uid://dvqglf8dididc" path="res://Graphics/Items/shield_plain.png" id="4_kiud2"]
@@ -936,7 +935,7 @@ autoplay = &"idle"
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1123826933]
 light_mask = 4096
 z_index = 5
-material = ExtResource("3_etfdb")
+material = ExtResource("3_gqvge")
 texture = ExtResource("2_f1p4t")
 offset = Vector2(0, -5)
 hframes = 16
