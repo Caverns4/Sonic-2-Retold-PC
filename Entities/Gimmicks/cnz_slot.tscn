@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://maxhev4qup18"]
+[gd_scene format=3 uid="uid://maxhev4qup18"]
 
 [ext_resource type="Texture2D" uid="uid://4knghu3g2j37" path="res://Graphics/Gimmicks/CNZ_Slots.png" id="1_1sglj"]
 [ext_resource type="Script" uid="uid://ctyaufaji0jrl" path="res://Scripts/Gimmicks/cnz_slot.gd" id="1_mem5k"]
@@ -12,37 +12,37 @@ size = Vector2(8, 48)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8dxh6"]
 size = Vector2(32, 32)
 
-[node name="CNZSlot" type="Node2D"]
+[node name="CNZSlot" type="Node2D" unique_id=365423316]
 script = ExtResource("1_mem5k")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1328327702]
 collision_layer = 14
 collision_mask = 14
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=497221233]
 position = Vector2(-20, 0)
 shape = SubResource("RectangleShape2D_870o4")
 
-[node name="Node2D" type="Node2D" parent="."]
+[node name="Node2D" type="Node2D" parent="." unique_id=1584606756]
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="Node2D"]
+[node name="StaticBody2D2" type="StaticBody2D" parent="Node2D" unique_id=1741151177]
 collision_layer = 14
 collision_mask = 14
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Node2D/StaticBody2D2"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Node2D/StaticBody2D2" unique_id=1568268900]
 position = Vector2(20, 0)
 shape = SubResource("RectangleShape2D_b12g2")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=158872196]
 z_index = 10
 texture = ExtResource("1_1sglj")
 hframes = 2
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=2043277713]
 collision_layer = 0
 collision_mask = 4096
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1842213302]
 shape = SubResource("RectangleShape2D_8dxh6")
 debug_color = Color(1, 1, 0, 0.501961)
 

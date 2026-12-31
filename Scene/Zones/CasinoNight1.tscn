@@ -91,19 +91,24 @@ forceDirection = 3
 
 [node name="Spring" parent="Entities" unique_id=1381647890 instance=ExtResource("12_8gpk4")]
 position = Vector2(2608, 1784)
+new_layer = 0
 
 [node name="Spring1" parent="Entities" unique_id=2077202039 instance=ExtResource("12_8gpk4")]
 position = Vector2(2672, 696)
 type = 1
+new_layer = 0
 
 [node name="Spring2" parent="Entities" unique_id=1775354730 instance=ExtResource("12_8gpk4")]
 position = Vector2(2672, 1400)
+new_layer = 0
 
 [node name="Spring3" parent="Entities" unique_id=2026535168 instance=ExtResource("12_8gpk4")]
 position = Vector2(3056, 696)
+new_layer = 0
 
 [node name="Spring4" parent="Entities" unique_id=1004174248 instance=ExtResource("12_8gpk4")]
 position = Vector2(3056, 1464)
+new_layer = 0
 
 [node name="Bumper" parent="Entities" unique_id=1441471830 instance=ExtResource("13_1an8l")]
 position = Vector2(3968, 1024)
@@ -436,26 +441,26 @@ position = Vector2(10432, 1696)
 [node name="ConveyorBelt" parent="Entities" unique_id=390614292 instance=ExtResource("14_2w5tg")]
 position = Vector2(1152, 784)
 constant_linear_velocity = Vector2(-60, 0)
-speed = -60
-length = 7
+speed = -60.0
+length = 7.0
 
 [node name="ConveyorBelt2" parent="Entities" unique_id=1936118976 instance=ExtResource("14_2w5tg")]
 position = Vector2(3968, 656)
 constant_linear_velocity = Vector2(-60, 0)
-speed = -60
-length = 7
+speed = -60.0
+length = 7.0
 
 [node name="ConveyorBelt3" parent="Entities" unique_id=1970266642 instance=ExtResource("14_2w5tg")]
 position = Vector2(5824, 912)
 constant_linear_velocity = Vector2(-60, 0)
-speed = -60
-length = 3
+speed = -60.0
+length = 3.0
 
 [node name="ConveyorBelt4" parent="Entities" unique_id=1819361438 instance=ExtResource("14_2w5tg")]
 position = Vector2(6272, 1168)
 constant_linear_velocity = Vector2(-60, 0)
-speed = -60
-length = 7
+speed = -60.0
+length = 7.0
 
 [node name="CNZ_PressureSpring3" parent="Entities" unique_id=359437415 instance=ExtResource("15_6uxr1")]
 position = Vector2(3596, 1884)
@@ -1778,7 +1783,7 @@ position = Vector2(4208, 1672)
 script = ExtResource("32_6uxr1")
 
 [node name="CnzCharacterReels2" parent="SlotMachineManager" unique_id=1658668713 instance=ExtResource("13_gf317")]
-position = Vector2(1216, 1184)
+position = Vector2(1216, 1056)
 
 [node name="CnzCharacterReels4" parent="SlotMachineManager" unique_id=310747597 instance=ExtResource("13_gf317")]
 position = Vector2(1728, 544)

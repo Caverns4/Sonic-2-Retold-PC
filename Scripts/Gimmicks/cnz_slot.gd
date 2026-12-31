@@ -1,27 +1,30 @@
+class_name SlotMachineCage
 extends Node2D
 
-@export_enum("Points Only", "Slot Machine") var type = 0
+@export_enum("Points Only", "Slot Machine") var type: int = 0
 
-var SFX = preload("res://Audio/SFX/Objects/s2br_CNZSlot.wav")
+var SFX: AudioStream = preload("res://Audio/SFX/Objects/s2br_CNZSlot.wav")
 
-var ringprize = preload("res://Entities/Gimmicks/Ring_Prize.tscn")
-var spikeprize = preload("res://Entities/Gimmicks/spike_prize.tscn")
+var ringprize: PackedScene = preload("res://Entities/Gimmicks/Ring_Prize.tscn")
+var spikeprize: PackedScene = preload("res://Entities/Gimmicks/spike_prize.tscn")
 
 const POINTS_TIME = 1.0
 
 var player: Player2D = null
-var timer = 2.0 # Not used for Character reels, that will be signal-based.
-var sfxTimer = 0.0
+var timer: float = 2.0 # Not used for Character reels, that will be signal-based.
+var sfxTimer: float = 0.0
 
-enum SLOT{SONIC_NULL,TAILS,KNUCKLES,EGGMAN,RING,JACKPOT,SONIC}
+enum SLOT{SONIC,TAILS,KNUCKLES,EGGMAN,RING,JACKPOT}
 
 enum STATES{NONE,WAITING_REEL,GIVING_PRIZE,PRIZE_GIVEN}
-var state = STATES.NONE
+var state: STATES = STATES.NONE
 
-var reels = []
+var reels: Array = []
 var prizes: int = 0
-var prize_spawn_angle = 0
+var prize_spawn_angle: float = 0.0
 var prize_nodes = []
+
+signal PrizeGiven
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -83,19 +86,23 @@ func _process(delta: float) -> void:
 						if timer < 0:
 							dropPlayer()
 							state = STATES.NONE
+							PrizeGiven.emit()
+							prize_nodes.clear()
 
 
-func reward_player():
-	if !player:
-		return
+func reward_player() -> void:
+	if !player: return
 	if player == Global.players[0] or Global.two_player_mode:
 		state = STATES.GIVING_PRIZE
 		prizes = Parse_Prize()
 	else:
 		dropPlayer()
 		state = STATES.NONE
+		PrizeGiven.emit()
+		prize_nodes.clear()
+	
 
-func dropPlayer():
+func dropPlayer() -> void:
 	if player:
 		#Reset this cage
 		$Sprite2D.frame = 0
@@ -112,60 +119,65 @@ func dropPlayer():
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if !player:
-		player = body
-		body.set_state(body.STATES.ANIMATION)
-		body.animator.play("roll")
-		body.global_position = global_position
-		body.movement = Vector2.ZERO
-		body.controlObject = self
-		state = STATES.WAITING_REEL
-		if type > 0 and !Global.character_reels.is_in_use:
+		if type == 0:
+			player = body
+			lock_player(player)
+		elif type > 0 and !Global.character_reels.is_in_use:
+			player = body
+			lock_player(player)
 			reels = determine_each_slot()
 			Global.character_reels.roll_character_slots(reels,self)
 
-func determine_each_slot():
-	var a = randi_range(1,SLOT.size()-1)
-	var b = randi_range(1,SLOT.size()-1)
-	var c = randi_range(1,SLOT.size()-1)
+func lock_player(pl: Player2D) -> void:
+	pl.set_state(pl.STATES.ANIMATION)
+	pl.animator.play("roll")
+	pl.global_position = global_position
+	pl.movement = Vector2.ZERO
+	pl.controlObject = self
+	state = STATES.WAITING_REEL
+
+func determine_each_slot() -> Array[int]:
+	var a: int = randi_range(SLOT.SONIC,SLOT.size()-1)
+	var b: int = randi_range(SLOT.SONIC,SLOT.size()-1)
+	var c: int = randi_range(SLOT.SONIC,SLOT.size()-1)
 	
-	var p = randi_range(0,100)
-	# 10% chance of trips
-	if p < 10:
-		b = a
-		c = a
-	elif p < 20:
-		c = a
-	elif p < 30:
-		b = a
-	elif p < 40:
-		b = SLOT.RING
-	elif p > 95:
+	while a == b and a == c:
+		b = randi_range(SLOT.SONIC,SLOT.size()-1)
+		c = randi_range(SLOT.SONIC,SLOT.size()-1)
+	
+	var p: int = randi_range(1,100)
+	if p <= 5:
 		b = SLOT.JACKPOT
 		c = SLOT.JACKPOT
+	elif p <= 20:
+		b = SLOT.RING
+	elif p == 67:
+		a = SLOT.JACKPOT
+		b = SLOT.JACKPOT
+		c = SLOT.EGGMAN
+	elif p == 69:
+		a = SLOT.JACKPOT
+		b = SLOT.SONIC
+		c = SLOT.JACKPOT
+	elif p > 95:
+		b = a
+		c = a
 	
-	var d = [a,b,c]
+	var d: Array[int] = [a,b,c]
 	return d
 
-func Parse_Prize():
-	var ring_reward = 0
-	# 5 rings per Ring
-	for i in reels:
-		if i == SLOT.RING:
-			ring_reward += 5
-	var compare = 1
-	for jack in reels:
-		if jack == SLOT.JACKPOT:
-			compare +=1
-	ring_reward *= compare
-	# If the player got even one Ring, they can't have gotten any other outcome.
-	if ring_reward:
-		return ring_reward
+func Parse_Prize() -> int:
 	# 3 jackpots alwas == 100 rings.
 	if reels == [SLOT.JACKPOT,SLOT.JACKPOT,SLOT.JACKPOT]:
-		ring_reward = 100
-		return ring_reward
+		return 100
 	
-	compare = 0
+	var num_jackpots: int = reels.count(SLOT.JACKPOT)
+	# 5 rings per Ring
+	if reels.has(SLOT.RING):
+		return reels.count(SLOT.RING) * 5 * (num_jackpots + 1)
+	
+	var ring_reward: int = 0
+	var compare: int = 0
 	# Set up the base reward
 	if reels.has(SLOT.SONIC):
 		ring_reward = 50
@@ -180,11 +192,9 @@ func Parse_Prize():
 		ring_reward = -100
 		compare = SLOT.EGGMAN
 	# Check if there are any characters that break the chain.
-	for character in reels:
+	for character: SLOT in reels:
 		if character != compare and character != SLOT.JACKPOT:
 			ring_reward = 0
 	# Times for the number of Jackpots if any
-	var num_jackpots = reels.count(SLOT.JACKPOT)
 	ring_reward *= (num_jackpots+1)
-	
 	return ring_reward
