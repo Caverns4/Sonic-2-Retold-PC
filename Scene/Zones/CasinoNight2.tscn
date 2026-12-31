@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://brtxcccqfvmca"]
 
 [ext_resource type="Script" uid="uid://b8tktdmoqx6ix" path="res://Scripts/Level/Level.gd" id="1_766pe"]
-[ext_resource type="AudioStream" uid="uid://c354qh8pof6fe" path="res://Audio/Soundtrack/s2br_CasinoNight.ogg" id="2_kas0w"]
+[ext_resource type="AudioStream" uid="uid://qpautdhp0awv" path="res://Audio/Soundtrack/s2br_OldCasinoNight.ogg" id="2_f6rj5"]
 [ext_resource type="AudioStream" uid="uid://bp1gu4a6y3bo0" path="res://Audio/Soundtrack/s2br_OilOcean.ogg" id="3_lgk7y"]
 [ext_resource type="PackedScene" uid="uid://c30uceea18q1w" path="res://Entities/Misc/HUD.tscn" id="4_3n00e"]
 [ext_resource type="PackedScene" uid="uid://bbvj2re4dx40p" path="res://Scene/Backgrounds/09-CasinoNight.tscn" id="4_rm0tf"]
@@ -37,7 +37,7 @@
 script = ExtResource("1_766pe")
 zone_id = 9
 act_number = 2
-music = ExtResource("2_kas0w")
+music = ExtResource("2_f6rj5")
 music2P = ExtResource("3_lgk7y")
 animal1 = 13
 animal2 = 0
@@ -114,11 +114,13 @@ size = Vector2i(1, 8)
 position = Vector2(648, 1520)
 type = 1
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring2" parent="Entities" unique_id=1812450841 instance=ExtResource("9_0rvpe")]
 position = Vector2(1672, 1384)
 type = 1
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring3" parent="Entities" unique_id=1829287787 instance=ExtResource("9_0rvpe")]
 position = Vector2(4024, 1584)
@@ -126,30 +128,37 @@ rotation = -3.1415927
 scale = Vector2(-1, 1)
 type = 1
 spring_direction = 3
+new_layer = 0
 
 [node name="Spring4" parent="Entities" unique_id=779562870 instance=ExtResource("9_0rvpe")]
 position = Vector2(4144, 1528)
 type = 1
+new_layer = 0
 
 [node name="Spring5" parent="Entities" unique_id=975992957 instance=ExtResource("9_0rvpe")]
 position = Vector2(4784, 1784)
 type = 1
+new_layer = 0
 
 [node name="Spring6" parent="Entities" unique_id=1352927643 instance=ExtResource("9_0rvpe")]
 position = Vector2(5168, 1272)
 type = 1
+new_layer = 0
 
 [node name="Spring7" parent="Entities" unique_id=382048103 instance=ExtResource("9_0rvpe")]
 position = Vector2(5424, 1528)
 type = 1
+new_layer = 0
 
 [node name="Spring8" parent="Entities" unique_id=860355613 instance=ExtResource("9_0rvpe")]
 position = Vector2(5640, 1136)
 type = 1
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring9" parent="Entities" unique_id=1386925754 instance=ExtResource("9_0rvpe")]
 position = Vector2(6160, 504)
+new_layer = 0
 
 [node name="Bumper" parent="Entities" unique_id=1091917297 instance=ExtResource("10_0t848")]
 position = Vector2(3736, 1440)
@@ -162,21 +171,6 @@ position = Vector2(3776, 1376)
 
 [node name="Bumper4" parent="Entities" unique_id=1820640379 instance=ExtResource("10_0t848")]
 position = Vector2(3648, 1632)
-
-[node name="Bumper5" parent="Entities" unique_id=1625647329 instance=ExtResource("10_0t848")]
-position = Vector2(4928, 400)
-
-[node name="Bumper6" parent="Entities" unique_id=1460405603 instance=ExtResource("10_0t848")]
-position = Vector2(4992, 392)
-
-[node name="Bumper7" parent="Entities" unique_id=182211266 instance=ExtResource("10_0t848")]
-position = Vector2(5056, 384)
-
-[node name="Bumper8" parent="Entities" unique_id=1668272188 instance=ExtResource("10_0t848")]
-position = Vector2(5120, 376)
-
-[node name="Bumper9" parent="Entities" unique_id=287821635 instance=ExtResource("10_0t848")]
-position = Vector2(5184, 368)
 
 [node name="Bumper11" parent="Entities" unique_id=1342615770 instance=ExtResource("10_0t848")]
 position = Vector2(6144, 1920)
@@ -246,27 +240,27 @@ position = Vector2(2304, 1384)
 type = 1
 
 [node name="CnzFlipper2" parent="Entities" unique_id=1912455598 instance=ExtResource("11_67vxw")]
-position = Vector2(2456, 888)
+position = Vector2(2440, 888)
 
 [node name="CnzFlipper6" parent="Entities" unique_id=1330533976 instance=ExtResource("11_67vxw")]
-position = Vector2(3736, 1800)
+position = Vector2(3720, 1800)
 
 [node name="CnzFlipper8" parent="Entities" unique_id=1330414318 instance=ExtResource("11_67vxw")]
-position = Vector2(5336, 1032)
+position = Vector2(5320, 1032)
 
 [node name="CnzFlipper7" parent="Entities" unique_id=1203501745 instance=ExtResource("11_67vxw")]
-position = Vector2(3816, 1800)
+position = Vector2(3832, 1800)
 scale = Vector2(-1, 1)
 
 [node name="CnzFlipper5" parent="Entities" unique_id=1154847811 instance=ExtResource("11_67vxw")]
-position = Vector2(3256, 728)
+position = Vector2(3240, 720)
 
 [node name="CnzFlipper3" parent="Entities" unique_id=1369609282 instance=ExtResource("11_67vxw")]
-position = Vector2(2920, 1080)
+position = Vector2(2936, 1080)
 scale = Vector2(-1, 1)
 
 [node name="CnzFlipper4" parent="Entities" unique_id=904279625 instance=ExtResource("11_67vxw")]
-position = Vector2(2920, 776)
+position = Vector2(2936, 776)
 scale = Vector2(-1, 1)
 
 [node name="InvisibleBarrier" parent="Entities" unique_id=1808619231 instance=ExtResource("12_trns2")]
@@ -317,6 +311,12 @@ constant_linear_velocity = Vector2(-60, 0)
 speed = -60.0
 length = 7.0
 
+[node name="ConveyorBelt5" parent="Entities" unique_id=1207900214 instance=ExtResource("13_1h3r1")]
+position = Vector2(4992, 400)
+constant_linear_velocity = Vector2(-60, 0)
+speed = -60.0
+length = 7.0
+
 [node name="ConveyorBelt3" parent="Entities" unique_id=245575127 instance=ExtResource("13_1h3r1")]
 position = Vector2(6144, 784)
 constant_linear_velocity = Vector2(-60, 0)
@@ -330,57 +330,57 @@ speed = -60.0
 length = 7.0
 
 [node name="CnzFlipper9" parent="Entities" unique_id=233529392 instance=ExtResource("11_67vxw")]
-position = Vector2(9112, 872)
+position = Vector2(9096, 872)
 
 [node name="CnzFlipper25" parent="Entities" unique_id=263945435 instance=ExtResource("11_67vxw")]
-position = Vector2(9112, 648)
+position = Vector2(9096, 648)
 
 [node name="CnzFlipper21" parent="Entities" unique_id=1098428974 instance=ExtResource("11_67vxw")]
-position = Vector2(9112, 392)
+position = Vector2(9096, 392)
 
 [node name="CnzFlipper16" parent="Entities" unique_id=1215343006 instance=ExtResource("11_67vxw")]
-position = Vector2(9176, 1024)
+position = Vector2(9160, 1024)
 
 [node name="CnzFlipper22" parent="Entities" unique_id=578454061 instance=ExtResource("11_67vxw")]
-position = Vector2(9240, 1160)
+position = Vector2(9224, 1160)
 
 [node name="CnzFlipper23" parent="Entities" unique_id=1351710598 instance=ExtResource("11_67vxw")]
-position = Vector2(9496, 904)
+position = Vector2(9512, 904)
 scale = Vector2(-1, 1)
 
 [node name="CnzFlipper24" parent="Entities" unique_id=753507825 instance=ExtResource("11_67vxw")]
-position = Vector2(9576, 768)
+position = Vector2(9592, 768)
 scale = Vector2(-1, 1)
 
 [node name="CnzFlipper17" parent="Entities" unique_id=856702997 instance=ExtResource("11_67vxw")]
-position = Vector2(9368, 1448)
+position = Vector2(9352, 1448)
 
 [node name="CnzFlipper18" parent="Entities" unique_id=263308508 instance=ExtResource("11_67vxw")]
-position = Vector2(9448, 1448)
+position = Vector2(9464, 1448)
 scale = Vector2(-1, 1)
 
 [node name="CnzFlipper19" parent="Entities" unique_id=510285625 instance=ExtResource("11_67vxw")]
-position = Vector2(9496, 1448)
+position = Vector2(9480, 1448)
 
 [node name="CnzFlipper20" parent="Entities" unique_id=512741858 instance=ExtResource("11_67vxw")]
-position = Vector2(9576, 1448)
+position = Vector2(9592, 1448)
 scale = Vector2(-1, 1)
 
 [node name="CnzFlipper10" parent="Entities" unique_id=1694552056 instance=ExtResource("11_67vxw")]
-position = Vector2(6480, 1416)
+position = Vector2(6496, 1416)
 scale = Vector2(-1, 1)
 
 [node name="CnzFlipper11" parent="Entities" unique_id=167887495 instance=ExtResource("11_67vxw")]
-position = Vector2(6576, 1416)
+position = Vector2(6552, 1416)
 
 [node name="CnzFlipper13" parent="Entities" unique_id=717066285 instance=ExtResource("11_67vxw")]
-position = Vector2(7704, 1160)
+position = Vector2(7688, 1160)
 
 [node name="CnzFlipper15" parent="Entities" unique_id=890743066 instance=ExtResource("11_67vxw")]
-position = Vector2(7448, 712)
+position = Vector2(7432, 712)
 
 [node name="CnzFlipper14" parent="Entities" unique_id=1965378892 instance=ExtResource("11_67vxw")]
-position = Vector2(7848, 1160)
+position = Vector2(7864, 1160)
 scale = Vector2(-1, 1)
 
 [node name="CnzFlipper12" parent="Entities" unique_id=1941982068 instance=ExtResource("11_67vxw")]
@@ -633,6 +633,11 @@ position = Vector2(5088, 672)
 rotation = -3.14159
 scale = Vector2(1, -1)
 
+[node name="TriangleBumper13" parent="Bumpers" unique_id=1807578466 instance=ExtResource("9_1i62p")]
+position = Vector2(5216, 480)
+rotation = -3.14159
+scale = Vector2(1, -1)
+
 [node name="CNZ-BigBumper" parent="Bumpers" unique_id=1612644393 instance=ExtResource("10_hsayb")]
 position = Vector2(5568, 480)
 
@@ -702,7 +707,7 @@ position = Vector2(6976, 2016)
 position = Vector2(7744, 480)
 
 [node name="CNZ-BigBumper28" parent="Bumpers" unique_id=1637231706 instance=ExtResource("10_hsayb")]
-position = Vector2(7744, 544)
+position = Vector2(7744, 528)
 rotation = 3.14159
 
 [node name="CNZ-BigBumper29" parent="Bumpers" unique_id=1008926265 instance=ExtResource("10_hsayb")]
@@ -716,7 +721,7 @@ position = Vector2(8192, 1424)
 rotation = 3.14159
 
 [node name="CNZ-BigBumper30" parent="Bumpers" unique_id=467149211 instance=ExtResource("10_hsayb")]
-position = Vector2(7872, 544)
+position = Vector2(7872, 528)
 rotation = 3.14159
 
 [node name="CNZ-BigBumper39" parent="Bumpers" unique_id=436845661 instance=ExtResource("10_hsayb")]
@@ -741,10 +746,6 @@ rotation = 3.14159
 
 [node name="CNZ-BigBumper7" parent="Bumpers" unique_id=2020757515 instance=ExtResource("10_hsayb")]
 position = Vector2(6288, 576)
-rotation = 1.5708
-
-[node name="CNZ-BigBumper10" parent="Bumpers" unique_id=1329183244 instance=ExtResource("10_hsayb")]
-position = Vector2(7440, 576)
 rotation = 1.5708
 
 [node name="CNZ-BigBumper31" parent="Bumpers" unique_id=2095038832 instance=ExtResource("10_hsayb")]

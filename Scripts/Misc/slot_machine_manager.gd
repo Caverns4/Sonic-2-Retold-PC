@@ -58,7 +58,8 @@ func _process(delta: float) -> void:
 					var prev_val: float = wrapf(slot_offsets[i],-1,SLOT.JACKPOT)
 					slot_offsets[i] += step
 					var next_val: float = prev_val + step
-					if prev_val <= slot_targets[i] and next_val > slot_targets[i]:
+					#if prev_val <= slot_targets[i] and next_val > slot_targets[i]:
+					if snappedf(prev_val,0.1):
 						slot_offsets[i] = slot_targets[i]
 					#slot_offsets[i] = fposmod(slot_offsets[i] + step, float(SLOT.size())) 
 			if slot_offsets == slot_targets:

@@ -219,7 +219,7 @@ position = Vector2(10840, 656)
 leftBoundry = 10400
 topBoundry = 512
 setRight = false
-rightBoundry = 11000
+rightBoundry = 11064
 bottomBoundry = 784
 
 [node name="Platforms" type="Node" parent="." unique_id=1887446974]

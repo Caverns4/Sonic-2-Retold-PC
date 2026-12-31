@@ -226,7 +226,7 @@ rotation = 3.1415927
 scale = Vector2(1, -1)
 
 [node name="CnzFlipper5" parent="Casino_Parts" unique_id=1798046974 instance=ExtResource("13_wyhjd")]
-position = Vector2(1600, 776)
+position = Vector2(1616, 776)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 
@@ -236,10 +236,10 @@ rotation = 3.1415927
 scale = Vector2(1, -1)
 
 [node name="CnzFlipper8" parent="Casino_Parts" unique_id=1443631212 instance=ExtResource("13_wyhjd")]
-position = Vector2(1592, 600)
+position = Vector2(1576, 600)
 
 [node name="CnzFlipper9" parent="Casino_Parts" unique_id=574186405 instance=ExtResource("13_wyhjd")]
-position = Vector2(1648, 632)
+position = Vector2(1632, 632)
 
 [node name="CnzFlipper11" parent="Casino_Parts" unique_id=710565458 instance=ExtResource("13_wyhjd")]
 position = Vector2(2568, 512)
@@ -251,46 +251,46 @@ position = Vector2(3080, 328)
 position = Vector2(3592, 968)
 
 [node name="CnzFlipper15" parent="Casino_Parts" unique_id=1159376200 instance=ExtResource("13_wyhjd")]
-position = Vector2(5016, 936)
+position = Vector2(5000, 936)
 
 [node name="CnzFlipper36" parent="Casino_Parts" unique_id=1376363171 instance=ExtResource("13_wyhjd")]
 position = Vector2(5120, 1384)
 type = 1
 
 [node name="CnzFlipper17" parent="Casino_Parts" unique_id=1840348922 instance=ExtResource("13_wyhjd")]
-position = Vector2(5528, 1256)
+position = Vector2(5512, 1256)
 
 [node name="CnzFlipper21" parent="Casino_Parts" unique_id=1084330480 instance=ExtResource("13_wyhjd")]
-position = Vector2(7208, 872)
+position = Vector2(7192, 872)
 
 [node name="CnzFlipper22" parent="Casino_Parts" unique_id=1612651997 instance=ExtResource("13_wyhjd")]
-position = Vector2(7960, 1032)
+position = Vector2(7944, 1032)
 
 [node name="CnzFlipper23" parent="Casino_Parts" unique_id=688337780 instance=ExtResource("13_wyhjd")]
-position = Vector2(8088, 1256)
+position = Vector2(8072, 1256)
 
 [node name="CnzFlipper24" parent="Casino_Parts" unique_id=2100374826 instance=ExtResource("13_wyhjd")]
-position = Vector2(8296, 1288)
+position = Vector2(8312, 1288)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 
 [node name="CnzFlipper25" parent="Casino_Parts" unique_id=759750228 instance=ExtResource("13_wyhjd")]
-position = Vector2(8088, 1600)
+position = Vector2(8072, 1600)
 
 [node name="CnzFlipper27" parent="Casino_Parts" unique_id=1700097149 instance=ExtResource("13_wyhjd")]
 position = Vector2(8984, 1320)
 
 [node name="CnzFlipper32" parent="Casino_Parts" unique_id=60470806 instance=ExtResource("13_wyhjd")]
-position = Vector2(8728, 616)
+position = Vector2(8712, 616)
 
 [node name="CnzFlipper35" parent="Casino_Parts" unique_id=858845897 instance=ExtResource("13_wyhjd")]
 position = Vector2(8856, 856)
 
 [node name="CnzFlipper29" parent="Casino_Parts" unique_id=975787957 instance=ExtResource("13_wyhjd")]
-position = Vector2(9368, 1512)
+position = Vector2(9352, 1512)
 
 [node name="CnzFlipper30" parent="Casino_Parts" unique_id=2074483115 instance=ExtResource("13_wyhjd")]
-position = Vector2(9528, 1808)
+position = Vector2(9512, 1808)
 
 [node name="CnzFlipper31" parent="Casino_Parts" unique_id=460485684 instance=ExtResource("13_wyhjd")]
 position = Vector2(9728, 1896)
@@ -302,7 +302,7 @@ rotation = 3.1415927
 scale = Vector2(1, -1)
 
 [node name="CnzFlipper33" parent="Casino_Parts" unique_id=1047212509 instance=ExtResource("13_wyhjd")]
-position = Vector2(8880, 616)
+position = Vector2(8896, 616)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 
@@ -312,22 +312,22 @@ rotation = 3.1415927
 scale = Vector2(1, -1)
 
 [node name="CnzFlipper26" parent="Casino_Parts" unique_id=1864388284 instance=ExtResource("13_wyhjd")]
-position = Vector2(8232, 1600)
+position = Vector2(8248, 1600)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 
 [node name="CnzFlipper16" parent="Casino_Parts" unique_id=1226157721 instance=ExtResource("13_wyhjd")]
-position = Vector2(5352, 968)
+position = Vector2(5368, 968)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 
 [node name="CnzFlipper18" parent="Casino_Parts" unique_id=299288884 instance=ExtResource("13_wyhjd")]
-position = Vector2(5800, 1224)
+position = Vector2(5816, 1224)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 
 [node name="CnzFlipper19" parent="Casino_Parts" unique_id=1266488991 instance=ExtResource("13_wyhjd")]
-position = Vector2(5736, 360)
+position = Vector2(5752, 360)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 
@@ -343,7 +343,7 @@ rotation = 3.1415927
 scale = Vector2(1, -1)
 
 [node name="CnzFlipper6" parent="Casino_Parts" unique_id=1249650336 instance=ExtResource("13_wyhjd")]
-position = Vector2(1464, 1040)
+position = Vector2(1480, 1040)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 
@@ -362,7 +362,7 @@ type = 1
 position = Vector2(672, 768)
 
 [node name="CnzFlipper4" parent="Casino_Parts" unique_id=695339919 instance=ExtResource("13_wyhjd")]
-position = Vector2(2456, 1480)
+position = Vector2(2440, 1480)
 
 [node name="Entities" type="Node" parent="." unique_id=1718334597]
 
