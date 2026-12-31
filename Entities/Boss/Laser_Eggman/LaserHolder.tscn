@@ -147,6 +147,12 @@ one_shot = true
 [node name="AnimationTime" type="Timer" parent="Timers" unique_id=1877849111]
 one_shot = true
 
+[node name="LeftPoint" type="Node2D" parent="." unique_id=587455545]
+position = Vector2(-112, 0)
+
+[node name="RightPoint" type="Node2D" parent="." unique_id=796168674]
+position = Vector2(112, 0)
+
 [connection signal="area_entered" from="HitBox" to="." method="_on_DamageArea_area_entered"]
 [connection signal="area_exited" from="HitBox" to="." method="_on_HitBox_area_exited"]
 [connection signal="body_entered" from="HitBox" to="." method="_on_body_entered"]

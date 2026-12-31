@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bsmv5004imwh0"]
+
+[ext_resource type="Script" uid="uid://jds8tgsd7p3n" path="res://Scripts/Objects/scz_boss_platform.gd" id="1_ssge5"]
+[ext_resource type="Texture2D" uid="uid://b7f28ot475rae" path="res://Graphics/Hazards/SCZ_SpikeyPlatform.png" id="2_xxo1a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34fct"]
+atlas = ExtResource("2_xxo1a")
+region = Rect2(0, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8dyt"]
+atlas = ExtResource("2_xxo1a")
+region = Rect2(0, 24, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q41k"]
+atlas = ExtResource("2_xxo1a")
+region = Rect2(0, 48, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbtem"]
+atlas = ExtResource("2_xxo1a")
+region = Rect2(0, 72, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8nwt"]
+atlas = ExtResource("2_xxo1a")
+region = Rect2(0, 96, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8y7uf"]
+atlas = ExtResource("2_xxo1a")
+region = Rect2(0, 120, 32, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ghbcs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34fct")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8dyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5q41k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbtem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8nwt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8y7uf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xxo1a"]
+size = Vector2(32, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_34fct"]
+size = Vector2(32, 8)
+
+[node name="BossPlatform" type="CharacterBody2D" unique_id=18895346]
+collision_layer = 0
+collision_mask = 12287
+script = ExtResource("1_ssge5")
+
+[node name="PlatformSprite" type="AnimatedSprite2D" parent="." unique_id=778302891]
+sprite_frames = SubResource("SpriteFrames_ghbcs")
+autoplay = "default"
+frame_progress = 0.08192035
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1758549233]
+shape = SubResource("RectangleShape2D_xxo1a")
+
+[node name="PlayerCollider" type="AnimatableBody2D" parent="." unique_id=1127989555]
+position = Vector2(0, -8)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollider" unique_id=814982848]
+shape = SubResource("RectangleShape2D_34fct")
+debug_color = Color(1, 0, 1, 0.50200003)
