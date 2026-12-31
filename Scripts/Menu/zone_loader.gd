@@ -1,11 +1,8 @@
 extends CanvasLayer
 
 func _ready() -> void:
-	#await Main.scene_faded
 	Global.Clean_Up_Object_References()
-	
 	Global.beta_mode = Input.is_action_pressed("ui_cancel")
-	
 	SoundDriver.music.stop()
 	await queue_level()
 

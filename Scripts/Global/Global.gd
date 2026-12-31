@@ -412,6 +412,7 @@ func getPlayerIDsFromPlayerMode(mode: int = 0) -> void:
 			Global.PlayerChar1 = mode
 			Global.PlayerChar2 = Global.CHARACTERS.NONE
 
+
 func loadNextLevel() -> void:
 	Global.current_zone_pointer = Global.next_zone_pointer
 	
@@ -422,61 +423,53 @@ func loadNextLevel() -> void:
 		return
 	
 	saved_act_id +=1
-	if saved_act_id >= 2:
+	if saved_act_id >= get_zone_act_count(saved_zone_id):
+		saved_act_id = 0
 		match saved_zone_id:
 			ZONES.EMERALD_HILL:
-				saved_act_id = 0
 				saved_zone_id = ZONES.HILL_TOP
 			ZONES.HIDDEN_PALACE:
-				saved_act_id = 0
 				saved_zone_id = ZONES.CASINO_NIGHT
 			ZONES.HILL_TOP:
-				saved_act_id = 0
 				saved_zone_id = ZONES.DUST_HILL
 			ZONES.CHEMICAL_PLANT:
-				saved_act_id = 0
 				saved_zone_id = ZONES.CASINO_NIGHT
 			ZONES.OIL_OCEAN:
-				saved_act_id = 0
 				saved_zone_id = ZONES.METROPOLIS
 			ZONES.NEO_GREEN_HILL:
-				saved_act_id = 0
 				saved_zone_id = ZONES.CHEMICAL_PLANT
 			ZONES.METROPOLIS:
-				saved_act_id = 1 ## Skip Cyber City 1 for now
 				saved_zone_id = ZONES.CYBER_CITY
 			ZONES.DUST_HILL:
-				saved_act_id = 0
 				saved_zone_id = ZONES.HIDDEN_PALACE
 			ZONES.WOOD_GADGET:
-				saved_act_id = 0
 				saved_zone_id = ZONES.DUST_HILL
 			ZONES.CASINO_NIGHT:
-				saved_act_id = 0
 				saved_zone_id = ZONES.METROPOLIS
 			ZONES.JEWEL_GROTTO:
-				saved_act_id = 0
 				saved_zone_id = ZONES.SAND_SHOWER
 			ZONES.WINTER:
-				saved_act_id = 0
 				saved_zone_id = ZONES.EMERALD_HILL
 			ZONES.SAND_SHOWER:
-				saved_act_id = 0
 				saved_zone_id = ZONES.OIL_OCEAN
 			ZONES.TROPICAL:
-				saved_act_id = 0
 				saved_zone_id = ZONES.ENDING
 			ZONES.CYBER_CITY:
-				saved_act_id = 0
 				saved_zone_id = ZONES.ENDING
 			ZONES.SKY_FORTRESS:
-				saved_act_id = 0
 				saved_zone_id = ZONES.DEATH_EGG
 			# Death Egg is a special case.
 		if !two_player_mode:
 			save_coin_count()
 			SaveGameFile()
 	await Main.change_scene("res://Scene/Presentation/ZoneLoader.tscn")
+
+## Return the total number of acts in a given zone.
+func get_zone_act_count(zone: Global.ZONES) -> int:
+	match zone:
+		ZONES.CYBER_CITY:
+			return 1
+	return 2
 
 func save_coin_count() -> void:
 	totalCoins += temporary_coins

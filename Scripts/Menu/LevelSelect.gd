@@ -43,7 +43,7 @@ var levelLabels: Array[String] = [ #Every one of these is a line, and some are s
 	"Jewel Grotto    1",
 	"                2",
 	"",
-	"Sand Shower     1",
+	"Sand Hill       1",
 	"                2",
 	"",
 	"Sky Fortress    1",
