@@ -1,6 +1,8 @@
 class_name MainGameScene
 extends CanvasLayer
 
+@export var zone_order: Dictionary[Global.ZONES,Global.ZONES] = {}
+
 ## Emited when the scene fades, used to load in level details and data to hide it from the player
 signal scene_faded
 ## If the game can be paused in its current state

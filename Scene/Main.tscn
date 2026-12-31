@@ -158,6 +158,22 @@ _data = {
 
 [node name="Main" type="CanvasLayer" unique_id=1710196764]
 script = ExtResource("2")
+zone_order = Dictionary[int, int]({
+0: 5,
+1: 4,
+2: 7,
+3: 9,
+4: 6,
+5: 3,
+6: 14,
+7: 1,
+8: 2,
+9: 2,
+10: 4,
+12: 4,
+13: 3,
+14: 15
+})
 
 [node name="Music" type="Node" parent="." unique_id=943185699]
 process_mode = 1

@@ -425,39 +425,7 @@ func loadNextLevel() -> void:
 	saved_act_id +=1
 	if saved_act_id >= get_zone_act_count(saved_zone_id):
 		saved_act_id = 0
-		match saved_zone_id:
-			ZONES.EMERALD_HILL:
-				saved_zone_id = ZONES.HILL_TOP
-			ZONES.HIDDEN_PALACE:
-				saved_zone_id = ZONES.CASINO_NIGHT
-			ZONES.HILL_TOP:
-				saved_zone_id = ZONES.DUST_HILL
-			ZONES.CHEMICAL_PLANT:
-				saved_zone_id = ZONES.CASINO_NIGHT
-			ZONES.OIL_OCEAN:
-				saved_zone_id = ZONES.METROPOLIS
-			ZONES.NEO_GREEN_HILL:
-				saved_zone_id = ZONES.CHEMICAL_PLANT
-			ZONES.METROPOLIS:
-				saved_zone_id = ZONES.CYBER_CITY
-			ZONES.DUST_HILL:
-				saved_zone_id = ZONES.HIDDEN_PALACE
-			ZONES.WOOD_GADGET:
-				saved_zone_id = ZONES.DUST_HILL
-			ZONES.CASINO_NIGHT:
-				saved_zone_id = ZONES.METROPOLIS
-			ZONES.JEWEL_GROTTO:
-				saved_zone_id = ZONES.SAND_SHOWER
-			ZONES.WINTER:
-				saved_zone_id = ZONES.EMERALD_HILL
-			ZONES.SAND_SHOWER:
-				saved_zone_id = ZONES.OIL_OCEAN
-			ZONES.TROPICAL:
-				saved_zone_id = ZONES.ENDING
-			ZONES.CYBER_CITY:
-				saved_zone_id = ZONES.ENDING
-			ZONES.SKY_FORTRESS:
-				saved_zone_id = ZONES.DEATH_EGG
+		saved_zone_id = Main.zone_order.get(saved_zone_id,ZONES.EMERALD_HILL)
 			# Death Egg is a special case.
 		if !two_player_mode:
 			save_coin_count()
