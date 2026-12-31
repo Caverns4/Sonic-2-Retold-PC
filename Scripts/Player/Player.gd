@@ -169,7 +169,8 @@ var air_control: bool = true
 var attacking: bool = false
 
 # States
-enum STATES {NORMAL, AIR, JUMP, ROLL, SPINDASH, PEELOUT, ANIMATION, HIT, DIE, CORKSCREW, JUMPCANCEL,
+enum STATES {
+NORMAL, AIR, JUMP, ROLL, SPINDASH, PEELOUT, ANIMATION, HIT, DIE, CORKSCREW, JUMPCANCEL,
 SUPER, FLY, RESPAWN, HANG, GLIDE, WALLCLIMB, AMYHAMMER}
 var currentState: int = STATES.AIR
 @onready var hitbox: CollisionShape2D = $HitBox
@@ -1045,7 +1046,7 @@ func hit_player(damagePoint: Vector2 = global_position, damageType: int = 0, sou
 			allowTranslate = false
 		disconect_from_floor()
 		set_state(STATES.HIT)
-		$Shields/InstaShieldHitbox/HitBox.disabled = true
+		$Shields/InstaShieldHitbox/HitBox.set_deferred("disabled",true)
 		invTime = 120 # Ivulnerable for 2 seconds. Starts counting *after* landing.
 		# Ring loss
 		if (shield == SHIELDS.NONE and rings > 0 and (playerControl == 1 or Global.two_player_mode)):

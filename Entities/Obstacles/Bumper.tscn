@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dwybbnboecmkw"]
+[gd_scene format=3 uid="uid://dwybbnboecmkw"]
 
 [ext_resource type="Script" uid="uid://cm4dj6awr1s37" path="res://Scripts/Objects/Bumper.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://twldqgya2vgk" path="res://Graphics/Obstacles/bumpers.png" id="2"]
@@ -36,20 +36,22 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="Bumper" type="StaticBody2D"]
+[node name="Bumper" type="StaticBody2D" unique_id=241510374]
+use_parent_material = true
 collision_layer = 65536
 collision_mask = 8192
 script = ExtResource("1")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1467162938]
 modulate = Color(0.968627, 0, 1, 1)
 shape = SubResource("5")
 
-[node name="Bumper" type="AnimatedSprite2D" parent="."]
+[node name="Bumper" type="AnimatedSprite2D" parent="." unique_id=281576189]
+use_parent_material = true
 sprite_frames = SubResource("4")
 frame = 2
 frame_progress = 1.0
 
-[node name="BumperSFX" type="AudioStreamPlayer" parent="."]
+[node name="BumperSFX" type="AudioStreamPlayer" parent="." unique_id=1439277829]
 stream = ExtResource("3_7wf1r")
 bus = &"SFX"
