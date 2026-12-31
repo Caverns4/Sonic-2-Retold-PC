@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 			move_left_right(delta)
 		8: # Escape phase
 			if smoke_timer.is_stopped():
-				scrap(delta)
+				flee(delta)
 	move_and_slide()
 
 func run_intro_phase(_delta: float) -> void:
@@ -91,27 +91,13 @@ func move_left_right(delta: float) -> void:
 		currentPoint = 1-currentPoint
 		phase_timer = 0
 
-func scrap(delta:float) -> void:
-	phase_timer -= delta
-	# if about to hit 1.5 seconds, set velocity downward
-	if phase_timer > 1.5:
-		if phase_timer-delta <= 1.5:
-			set_animation("exploded",1.5)
-			velocity.y = 200
-	# if above 0.5 seconds left, move the momentum upwards until it's about -200
-	elif phase_timer > 0.5:
-		if velocity.y > -200:
-			velocity.y -= 400*delta
-		# if the next step is going to be below 0.5 seconds then stop moving
-		if phase_timer-delta <= 0.5:
-			velocity.y = 0
-			
-	# start running away once timer hits 0
-	if phase_timer <= 0:
-		velocity = Vector2(200,-25)
-		scale.x = -abs(scale.x)
-
-
+func flee(delta:float) -> void:
+	if global_position.x < getPose[1].x + 640:
+		if velocity.x < 360:
+			velocity.x += delta*100
+	else:
+		queue_free()
+	move_and_slide()
 
 # boss defeated
 func on_first_defeat() -> void:
@@ -129,4 +115,7 @@ func start_defeated_phase() -> void:
 	phase_timer = 0.0
 	@warning_ignore("missing_await")
 	super()
+	direction = 1
+	updateDirection()
 	_mark_defeated()
+	set_animation("exploded")

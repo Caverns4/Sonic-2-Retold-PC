@@ -34,6 +34,8 @@
 [ext_resource type="PackedScene" uid="uid://dggjdwwkl527b" path="res://Entities/Items/Ring.tscn" id="31_o8xb1"]
 [ext_resource type="PackedScene" uid="uid://cxflei1nuvbmq" path="res://Entities/Enemies/Wisp.tscn" id="33_cvu85"]
 [ext_resource type="PackedScene" uid="uid://ch1qrcq0vtwe0" path="res://Entities/Enemies/ChopChop.tscn" id="33_gnnd6"]
+[ext_resource type="PackedScene" uid="uid://vh0ailk0432j" path="res://Entities/Boss/BossBoundrySetter.tscn" id="35_x0b4g"]
+[ext_resource type="PackedScene" uid="uid://c8yrn3upxlkyv" path="res://Entities/Boss/Wrecking Eggman/WreckingEggman.tscn" id="36_pv4u6"]
 
 [node name="NeoGreenHill2" type="Node2D" unique_id=369776615]
 script = ExtResource("1_uxs8x")
@@ -162,70 +164,86 @@ leftLayer = 0
 [node name="Spring" parent="Entities" unique_id=21311055 instance=ExtResource("13_vp61d")]
 position = Vector2(1480, 1600)
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring2" parent="Entities" unique_id=688328766 instance=ExtResource("13_vp61d")]
 position = Vector2(2120, 1728)
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring3" parent="Entities" unique_id=1015448851 instance=ExtResource("13_vp61d")]
 position = Vector2(2512, 904)
+new_layer = 0
 
 [node name="Spring4" parent="Entities" unique_id=389154788 instance=ExtResource("13_vp61d")]
 position = Vector2(3216, 1144)
 type = 1
+new_layer = 0
 
 [node name="Spring5" parent="Entities" unique_id=1471587326 instance=ExtResource("13_vp61d")]
 position = Vector2(3248, 1144)
 type = 1
+new_layer = 0
 
 [node name="Spring6" parent="Entities" unique_id=728408882 instance=ExtResource("13_vp61d")]
 position = Vector2(3656, 704)
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring7" parent="Entities" unique_id=1248026321 instance=ExtResource("13_vp61d")]
 position = Vector2(3912, 1248)
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring8" parent="Entities" unique_id=774407061 instance=ExtResource("13_vp61d")]
 position = Vector2(4488, 1216)
 type = 1
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring9" parent="Entities" unique_id=58953008 instance=ExtResource("13_vp61d")]
 position = Vector2(4936, 1088)
 type = 1
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring10" parent="Entities" unique_id=1563159107 instance=ExtResource("13_vp61d")]
 position = Vector2(5560, 1856)
 rotation = -3.1415927
 scale = Vector2(-1, 1)
 spring_direction = 3
+new_layer = 0
 
 [node name="Spring11" parent="Entities" unique_id=1939787031 instance=ExtResource("13_vp61d")]
 position = Vector2(5688, 1312)
 scale = Vector2(-1, 1)
 type = 1
 spring_direction = 3
+new_layer = 0
 
 [node name="Spring12" parent="Entities" unique_id=1899191106 instance=ExtResource("13_vp61d")]
 position = Vector2(6216, 1920)
 spring_direction = 2
+new_layer = 0
 
 [node name="Spring13" parent="Entities" unique_id=202008109 instance=ExtResource("13_vp61d")]
 position = Vector2(7472, 872)
+new_layer = 0
 
 [node name="Spring14" parent="Entities" unique_id=2060442960 instance=ExtResource("13_vp61d")]
 position = Vector2(7536, 1384)
+new_layer = 0
 
 [node name="Spring15" parent="Entities" unique_id=115543667 instance=ExtResource("13_vp61d")]
 position = Vector2(7664, 1160)
 type = 1
+new_layer = 0
 
 [node name="Spring16" parent="Entities" unique_id=1534077873 instance=ExtResource("13_vp61d")]
 position = Vector2(8904, 1216)
 type = 1
 spring_direction = 2
+new_layer = 0
 
 [node name="BubbleGenerator" parent="Entities" unique_id=1553651587 instance=ExtResource("14_8s6h0")]
 position = Vector2(1536, 1608)
@@ -406,7 +424,7 @@ position = Vector2(8144, 904)
 position = Vector2(8144, 888)
 
 [node name="ArrowShooter13" parent="Entities" unique_id=451458826 instance=ExtResource("22_dpw6l")]
-position = Vector2(8272, 936)
+position = Vector2(8272, 920)
 
 [node name="ArrowShooter14" parent="Entities" unique_id=789725927 instance=ExtResource("22_dpw6l")]
 position = Vector2(8736, 1168)
@@ -720,7 +738,7 @@ position = Vector2(5152, 1344)
 behavior = 0
 
 [node name="Grounder5" parent="Badniks" unique_id=1921223122 instance=ExtResource("31_gyd1w")]
-position = Vector2(7656, 824)
+position = Vector2(7840, 864)
 
 [node name="ChopChop" parent="Badniks" unique_id=753895371 instance=ExtResource("33_gnnd6")]
 position = Vector2(1504, 1504)
@@ -1434,3 +1452,22 @@ position = Vector2(6920, 1848)
 
 [node name="Capsule" parent="Boss" unique_id=2078360686 instance=ExtResource("15_amq1q")]
 position = Vector2(11520, 1200)
+
+[node name="BossBoundrySetter" parent="Boss" unique_id=267494378 instance=ExtResource("35_x0b4g")]
+position = Vector2(11008, 1152)
+bossPath = NodePath("../WreckingEggman")
+keepRightLocked = false
+ratchetScrollRight = true
+
+[node name="WreckingEggman" parent="Boss" unique_id=2093113368 instance=ExtResource("36_pv4u6")]
+position = Vector2(11008, 1088)
+
+[node name="Platform11" parent="Boss" unique_id=1510081572 instance=ExtResource("20_n7h8v")]
+position = Vector2(10848, 1176)
+platform_sprite = ExtResource("21_7rt3i")
+endPosition = Vector2(0, 0)
+
+[node name="Platform12" parent="Boss" unique_id=1833502787 instance=ExtResource("20_n7h8v")]
+position = Vector2(11168, 1176)
+platform_sprite = ExtResource("21_7rt3i")
+endPosition = Vector2(0, 0)

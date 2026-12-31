@@ -1,13 +1,15 @@
 extends StaticBody2D
 
+@export var spring_sfx: AudioStream = preload("res://Audio/SFX/Gimmicks/s2br_Spring.wav")
+
 const DOWN_TIME = 1.0/30.0
 
-var players = []
-var direction = 0
-var WeightVal = 0.0
-var downTimer = 0.0
+var players: Array[Player2D] = []
+var direction: int = 0
+var downTimer: float = 0.0
 
-var lauchSpeeds = [0, 1,  1,  2,  2,  3,  3,  3,  4]
+## TODO: Come back later and make math for this. 
+var lauchSpeeds: Array[float] = [0, 1,  1,  2,  2,  3,  3,  3,  4]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,7 +21,7 @@ func _physics_process(delta: float) -> void:
 	
 	if downTimer <= 0.0 and $Sprite2D.frame != 0:
 		$Sprite2D.frame = 0
-		$SpringSound.play()
+		SoundDriver.play_sound(spring_sfx)
 		SpringCharacters()
 		players = []
 	
@@ -28,31 +30,30 @@ func _physics_process(delta: float) -> void:
 	else:
 		$CollisionPolygon2D.scale.y = 1.0
 
-func physics_collision(body, hitVector):
+func physics_collision(body: Player2D, hitVector: Vector2) -> void:
 	#If player(s) are standing on the objects, detect the furthest one out.
 	if hitVector.y > 0.0:
 		players.append(body)
 		if downTimer <= 0.0:
-			var temp = max(abs(direction * (body.global_position.x - global_position.x)),0)
+			var temp: float = max(abs(direction * (body.global_position.x - global_position.x)),0)
 			temp -= (16*direction)
 			if temp > 0:
 				downTimer = DOWN_TIME
 				$Sprite2D.frame = 1
 
-func SpringCharacters():
-	for i in players.size():
-		var node = players[i]
-		var temp = round(abs((direction * (global_position.x - node.global_position.x))-24)/8)
+func SpringCharacters() -> void:
+	for player in players:
+		var temp: int = round(abs((direction * (global_position.x - player.global_position.x))-24)/8)
 		temp = min(max(temp,0),lauchSpeeds.size()-1)
-		var speedSet = (lauchSpeeds[temp]) * 60
+		var speedSet: float = (lauchSpeeds[temp]) * 60
 		
-		node.set_state(node.STATES.AIR)
-		node.ground = false
-		node.air_control = true
-		node.animator.queue("walk")
-		node.animator.play("corkScrew")
+		player.disconect_from_floor(true)
+		player.air_control = true
+		player.set_state(player.STATES.AIR)
+		player.movement.y = -240 - (speedSet)
+		player.animator.queue("walk")
+		player.animator.play("corkScrew")
 		
-		node.movement.y = -240 - (speedSet)
-		if abs(node.movement.x) > 360:
+		if abs(player.movement.x) > 360:
 			speedSet *= direction
-			node.movement.x -= speedSet
+			player.movement.x -= speedSet

@@ -1,6 +1,6 @@
 extends EnemyBase
 
-@onready var onscreen = $VisibleOnScreenNotifier2D
+@onready var onscreen: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
 enum STATES{MAIN,WAIT,CIRCLE,FLEE}
 
 var state = 0
@@ -43,4 +43,5 @@ func _physics_process(delta: float) -> void:
 		STATES.FLEE:
 			if !onscreen.is_on_screen():
 				queue_free()
+	move_and_slide()
 	$AnimatedSprite2D.scale.x = 0-direction

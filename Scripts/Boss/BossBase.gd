@@ -131,7 +131,6 @@ func do_laugh() -> void:
 
 # animation to play, time is how long the animation should play for until it stops
 func set_animation(animation: StringName = "default", time: float = 0.0) -> void:
-	
 	if eggman_face and animationPriority.has(animation) and eggman_face.is_playing():
 		var animID: int = animationPriority.find(animation)
 		var currentAnimID: int = animationPriority.find(eggman_face.animation)

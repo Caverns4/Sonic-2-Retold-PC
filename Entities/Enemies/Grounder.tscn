@@ -88,7 +88,7 @@ size = Vector2(128, 144)
 
 [node name="Grounder" type="CharacterBody2D" unique_id=1144728531 groups=["Enemy"]]
 collision_layer = 16384
-collision_mask = 12287
+collision_mask = 4095
 floor_snap_length = 4.0
 script = ExtResource("1_yhgh2")
 behavior = 1
