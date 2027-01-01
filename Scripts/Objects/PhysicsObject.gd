@@ -92,6 +92,13 @@ func _ready() -> void:
 	connectCeiling.connect(On_connectCeiling)
 	positionChanged.connect(On_positionChanged)
 
+## Collision masks of tha always-solid layers. 0 based rather than 1 seen in the editor.
+const SOLID_LAYERS: int = (1 << 0 | 1 << 1 | 1 << 2 | 1 << 3)
+## Collision masks of the variable layers. 0 based rather than 1 seen in the editor.
+const PATH_LAYERS: int = (
+	1 << 4 | 1 << 5 | 1 << 6 | 1 << 7 | 1 << 8 | 1 << 9 | 1 << 10 | 1 << 11
+)
+
 func update_sensors() -> void:
 	var rotationSnap: float = snapped(rotation,deg_to_rad(90))
 	var shape: Vector2 = $HitBox.shape.size/2
@@ -181,22 +188,12 @@ func update_sensors() -> void:
 		i.set_collision_mask_value(2,i.target_position.rotated(rotationSnap).x > 0)
 		i.set_collision_mask_value(3,i.target_position.rotated(rotationSnap).x < 0)
 		i.set_collision_mask_value(4,i.target_position.rotated(rotationSnap).y < 0)
-		# reset layer masks
-		i.set_collision_mask_value(5,false)
-		i.set_collision_mask_value(6,false)
-		i.set_collision_mask_value(7,false)
-		i.set_collision_mask_value(8,false)
-		i.set_collision_mask_value(9,false)
-		i.set_collision_mask_value(10,false)
-		i.set_collision_mask_value(11,false)
-		i.set_collision_mask_value(12,false)
+		# reset layer masks by anding out layers 5-12 (4-11 since 0 based)
+		i.collision_mask &= ~PATH_LAYERS
 		
 		# set layer masks
-		i.set_collision_mask_value(1+((current_path+1)*4),i.get_collision_mask_value(1))
-		i.set_collision_mask_value(2+((current_path+1)*4),i.get_collision_mask_value(2))
-		i.set_collision_mask_value(3+((current_path+1)*4),i.get_collision_mask_value(3))
-		i.set_collision_mask_value(4+((current_path+1)*4),i.get_collision_mask_value(4))
-	
+		var solid_layers: int = i.collision_mask & SOLID_LAYERS
+		i.collision_mask |= solid_layers << (current_path+1)*4
 	
 	horizontalSensor.force_raycast_update()
 	backSensor.force_raycast_update()

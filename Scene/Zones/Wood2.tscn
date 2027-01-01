@@ -87,24 +87,20 @@ leftLayer = 0
 [node name="Items" type="Node" parent="." unique_id=1918293375]
 
 [node name="Checkpoint" parent="Items" unique_id=1088349333 instance=ExtResource("6_5cfpl")]
-position = Vector2(1608, 296)
+position = Vector2(3456, 232)
+checkpoint_id = 1
 
 [node name="Checkpoint2" parent="Items" unique_id=323570422 instance=ExtResource("6_5cfpl")]
 position = Vector2(2888, 616)
+checkpoint_id = 2
 
 [node name="Monitor" parent="Items" unique_id=609924426 instance=ExtResource("7_5cfpl")]
-position = Vector2(1424, 304)
+position = Vector2(2192, 752)
+item = 4
 
-[node name="Monitor2" parent="Items" unique_id=1418855469 instance=ExtResource("7_5cfpl")]
-position = Vector2(1456, 304)
-
-[node name="Monitor3" parent="Items" unique_id=765527643 instance=ExtResource("7_5cfpl")]
-position = Vector2(1488, 304)
-
-[node name="Monitor4" parent="Items" unique_id=1877108310 instance=ExtResource("7_5cfpl")]
-position = Vector2(1520, 304)
-
-[node name="Monitor5" parent="Items" unique_id=256429781 instance=ExtResource("7_5cfpl")]
-position = Vector2(1552, 304)
+[node name="Monitor2" parent="Items" unique_id=2054791048 instance=ExtResource("7_5cfpl")]
+position = Vector2(2224, 752)
 
 [node name="Badniks" type="Node" parent="." unique_id=1167607835]
+
+[node name="Rings" type="Node" parent="." unique_id=1937994911]

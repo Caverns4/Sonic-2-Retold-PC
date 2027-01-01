@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://l26y1wupkm3f" path="res://Entities/MainObjects/Signpost_New.tscn" id="19_q3qpr"]
 [ext_resource type="PackedScene" uid="uid://c3dq6cs7sku84" path="res://Entities/Gimmicks/CNZFlipper.tscn" id="22_8gs7u"]
 [ext_resource type="PackedScene" uid="uid://cqcgjcw101xxo" path="res://Entities/Enemies/MotoBug.tscn" id="23_ofqvb"]
+[ext_resource type="PackedScene" uid="uid://dggjdwwkl527b" path="res://Entities/Items/Ring.tscn" id="25_vbn45"]
 
 [node name="WoodGadget1" type="Node2D" unique_id=526083953]
 script = ExtResource("1_bq4rn")
@@ -71,6 +72,18 @@ leftLayer = 0
 position = Vector2(4224, 56)
 onlyOnFloor = true
 
+[node name="LayerSwitcher10" parent="Entities" unique_id=1655934060 instance=ExtResource("8_wqog5")]
+position = Vector2(1720, 192)
+size = Vector2i(1, 24)
+leftLayer = 0
+onlyOnFloor = true
+
+[node name="LayerSwitcher11" parent="Entities" unique_id=2136180859 instance=ExtResource("8_wqog5")]
+position = Vector2(1928, 192)
+size = Vector2i(1, 24)
+leftLayer = 0
+onlyOnFloor = true
+
 [node name="LayerSwitcher5" parent="Entities" unique_id=113334424 instance=ExtResource("8_wqog5")]
 position = Vector2(4424, 136)
 size = Vector2i(1, 16)
@@ -106,7 +119,7 @@ new_layer = 0
 
 [node name="Spring3" parent="Entities" unique_id=48209305 instance=ExtResource("9_fveb4")]
 position = Vector2(1808, 376)
-new_layer = 0
+new_layer = 2
 
 [node name="Spring4" parent="Entities" unique_id=1477801520 instance=ExtResource("9_fveb4")]
 position = Vector2(2424, 560)
@@ -235,7 +248,7 @@ length = 9.0
 
 [node name="Platform" parent="Platforms" unique_id=367511617 instance=ExtResource("12_futd0")]
 position = Vector2(2096, 448)
-chains = 4
+chains = 6
 plat_img = ExtResource("13_7nrc5")
 chain_img = ExtResource("14_x8v2y")
 
@@ -458,3 +471,114 @@ position = Vector2(2360, 560)
 position = Vector2(5648, 1264)
 
 [node name="Rings" type="Node" parent="." unique_id=647289672]
+
+[node name="Ring" parent="Rings" unique_id=193852301 instance=ExtResource("25_vbn45")]
+position = Vector2(296, 432)
+
+[node name="Ring2" parent="Rings" unique_id=488186483 instance=ExtResource("25_vbn45")]
+position = Vector2(320, 432)
+
+[node name="Ring3" parent="Rings" unique_id=2011157146 instance=ExtResource("25_vbn45")]
+position = Vector2(344, 432)
+
+[node name="Ring4" parent="Rings" unique_id=686662166 instance=ExtResource("25_vbn45")]
+position = Vector2(1576, 80)
+
+[node name="Ring5" parent="Rings" unique_id=221536378 instance=ExtResource("25_vbn45")]
+position = Vector2(1600, 80)
+
+[node name="Ring6" parent="Rings" unique_id=2062122844 instance=ExtResource("25_vbn45")]
+position = Vector2(1624, 80)
+
+[node name="Ring7" parent="Rings" unique_id=978445076 instance=ExtResource("25_vbn45")]
+position = Vector2(1576, 620)
+
+[node name="Ring8" parent="Rings" unique_id=165600769 instance=ExtResource("25_vbn45")]
+position = Vector2(1600, 620)
+
+[node name="Ring9" parent="Rings" unique_id=1318238035 instance=ExtResource("25_vbn45")]
+position = Vector2(1624, 620)
+
+[node name="Ring10" parent="Rings" unique_id=1983001522 instance=ExtResource("25_vbn45")]
+position = Vector2(2472, 160)
+
+[node name="Ring11" parent="Rings" unique_id=1501108233 instance=ExtResource("25_vbn45")]
+position = Vector2(2496, 160)
+
+[node name="Ring12" parent="Rings" unique_id=939257975 instance=ExtResource("25_vbn45")]
+position = Vector2(2520, 160)
+
+[node name="Ring13" parent="Rings" unique_id=1378722852 instance=ExtResource("25_vbn45")]
+position = Vector2(1072, 1136)
+
+[node name="Ring14" parent="Rings" unique_id=442295704 instance=ExtResource("25_vbn45")]
+position = Vector2(1096, 1136)
+
+[node name="Ring15" parent="Rings" unique_id=199100095 instance=ExtResource("25_vbn45")]
+position = Vector2(1120, 1136)
+
+[node name="Ring16" parent="Rings" unique_id=1559039965 instance=ExtResource("25_vbn45")]
+position = Vector2(1368, 1264)
+
+[node name="Ring17" parent="Rings" unique_id=323794201 instance=ExtResource("25_vbn45")]
+position = Vector2(1392, 1264)
+
+[node name="Ring18" parent="Rings" unique_id=1777852942 instance=ExtResource("25_vbn45")]
+position = Vector2(1416, 1264)
+
+[node name="Ring19" parent="Rings" unique_id=31309318 instance=ExtResource("25_vbn45")]
+position = Vector2(2112, 1216)
+
+[node name="Ring20" parent="Rings" unique_id=881638260 instance=ExtResource("25_vbn45")]
+position = Vector2(2136, 1160)
+
+[node name="Ring21" parent="Rings" unique_id=1426043120 instance=ExtResource("25_vbn45")]
+position = Vector2(2104, 1096)
+
+[node name="Ring22" parent="Rings" unique_id=930720084 instance=ExtResource("25_vbn45")]
+position = Vector2(2048, 1080)
+
+[node name="Ring23" parent="Rings" unique_id=1230043437 instance=ExtResource("25_vbn45")]
+position = Vector2(1992, 1096)
+
+[node name="Ring24" parent="Rings" unique_id=1766319741 instance=ExtResource("25_vbn45")]
+position = Vector2(1960, 1160)
+
+[node name="Ring25" parent="Rings" unique_id=1794697980 instance=ExtResource("25_vbn45")]
+position = Vector2(1984, 1216)
+
+[node name="Ring26" parent="Rings" unique_id=1392691159 instance=ExtResource("25_vbn45")]
+position = Vector2(2408, 1152)
+
+[node name="Ring27" parent="Rings" unique_id=1314996640 instance=ExtResource("25_vbn45")]
+position = Vector2(2432, 1152)
+
+[node name="Ring28" parent="Rings" unique_id=1065323808 instance=ExtResource("25_vbn45")]
+position = Vector2(2456, 1152)
+
+[node name="Ring29" parent="Rings" unique_id=1218968436 instance=ExtResource("25_vbn45")]
+position = Vector2(2984, 1128)
+
+[node name="Ring30" parent="Rings" unique_id=1992232549 instance=ExtResource("25_vbn45")]
+position = Vector2(3008, 1128)
+
+[node name="Ring31" parent="Rings" unique_id=132860475 instance=ExtResource("25_vbn45")]
+position = Vector2(3032, 1128)
+
+[node name="Ring32" parent="Rings" unique_id=1329962422 instance=ExtResource("25_vbn45")]
+position = Vector2(3520, 1136)
+
+[node name="Ring33" parent="Rings" unique_id=823941027 instance=ExtResource("25_vbn45")]
+position = Vector2(3544, 1136)
+
+[node name="Ring34" parent="Rings" unique_id=342320792 instance=ExtResource("25_vbn45")]
+position = Vector2(3568, 1136)
+
+[node name="Ring35" parent="Rings" unique_id=1326146192 instance=ExtResource("25_vbn45")]
+position = Vector2(3760, 1088)
+
+[node name="Ring36" parent="Rings" unique_id=75489319 instance=ExtResource("25_vbn45")]
+position = Vector2(3784, 1088)
+
+[node name="Ring37" parent="Rings" unique_id=1886274168 instance=ExtResource("25_vbn45")]
+position = Vector2(3808, 1088)
