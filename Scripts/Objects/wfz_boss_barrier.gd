@@ -10,7 +10,9 @@ var run_time: float = 0.0
 
 func _ready() -> void:
 	active = active_at_start
-	set_collision_layer_value(14,active)
+	set_collision_layer_value(1,active)
+	set_collision_layer_value(2,active)
+	set_collision_layer_value(3,active)
 
 
 func _process(delta: float) -> void:
@@ -22,6 +24,8 @@ func _process(delta: float) -> void:
  
 func set_active_state(state: bool) -> void:
 	active = state
-	set_collision_layer_value(14,active)
+	set_collision_layer_value(1,active)
+	set_collision_layer_value(2,active)
+	set_collision_layer_value(3,active)
 	if !active:
 		run_time = 0.0

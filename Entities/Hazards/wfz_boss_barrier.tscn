@@ -6,7 +6,7 @@
 size = Vector2(16, 160)
 
 [node name="WFZBossBarrier" type="StaticBody2D" unique_id=1039786323]
-collision_layer = 8192
+collision_layer = 14
 collision_mask = 0
 script = ExtResource("1_ricar")
 

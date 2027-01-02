@@ -8,6 +8,7 @@ var sfx: AudioStream = preload("res://Audio/SFX/Objects/s2br_Destroy.wav")
 # physics collision check, see physics object
 func physics_collision(body: Player2D, hitVector: Vector2) -> void:
 	if body.attacking and hitVector.y > 0:
+		body.movement.y = 0-3*60
 		var explod:AnimatedSprite2D = explosion_scene.instantiate()
 		explod.play("Explosion")
 		explod.global_position = global_position

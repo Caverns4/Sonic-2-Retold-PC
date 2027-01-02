@@ -39,7 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://bmsutfc5bals8" path="res://Entities/Boss/eggman_mechless.tscn" id="38_77ws5"]
 [ext_resource type="PackedScene" uid="uid://b7f14jop4aapu" path="res://Entities/Boss/Laser_Eggman/scz_boss_platform.tscn" id="39_x62n7"]
 [ext_resource type="PackedScene" uid="uid://cyyvgba5rqy12" path="res://Entities/Boss/Laser_Eggman/LaserHolder.tscn" id="40_w0x7d"]
-[ext_resource type="PackedScene" uid="uid://bsmv5004imwh0" path="res://Entities/Hazards/SCZBossPlatform.tscn" id="42_johrv"]
+[ext_resource type="PackedScene" uid="uid://bsmv5004imwh0" path="res://Entities/Hazards/SCZBossSpikePlatform.tscn" id="42_johrv"]
 [ext_resource type="Script" uid="uid://717sk6crjpup" path="res://Scripts/Boss/scz_boss_platform.gd" id="42_ugna3"]
 [ext_resource type="PackedScene" uid="uid://bnp0s5xat640j" path="res://Entities/Cutscene/egg_shuttle.tscn" id="42_xs3d1"]
 [ext_resource type="Script" uid="uid://b4ans1jyjei3n" path="res://Scripts/Objects/wfz_cutscene_trigger.gd" id="43_johrv"]
@@ -654,6 +654,12 @@ script = ExtResource("43_johrv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cutscene_Obj/WFZ_CutsceneTrigger" unique_id=1309334558]
 shape = SubResource("RectangleShape2D_vq7xd")
+
+[node name="BossSpikePlatform" parent="Cutscene_Obj" unique_id=694925766 instance=ExtResource("42_johrv")]
+position = Vector2(11136, 1176)
+
+[node name="BossSpikePlatform2" parent="Cutscene_Obj" unique_id=972369715 instance=ExtResource("42_johrv")]
+position = Vector2(11136, 1208)
 
 [node name="Node2D" type="Node2D" parent="." unique_id=695749698]
 position = Vector2(10472, 1064)

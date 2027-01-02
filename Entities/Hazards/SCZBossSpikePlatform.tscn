@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://jds8tgsd7p3n" path="res://Scripts/Objects/scz_boss_platform.gd" id="1_ssge5"]
 [ext_resource type="Texture2D" uid="uid://b7f28ot475rae" path="res://Graphics/Hazards/SCZ_SpikeyPlatform.png" id="2_xxo1a"]
+[ext_resource type="Script" uid="uid://dy2gqcb551jcu" path="res://Scripts/Objects/Hazard.gd" id="3_34fct"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_34fct"]
 atlas = ExtResource("2_xxo1a")
@@ -59,9 +60,13 @@ size = Vector2(32, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_34fct"]
 size = Vector2(32, 8)
 
-[node name="BossPlatform" type="CharacterBody2D" unique_id=18895346]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8dyt"]
+size = Vector2(30, 10)
+
+[node name="BossSpikePlatform" type="CharacterBody2D" unique_id=18895346]
+process_priority = 10
 collision_layer = 0
-collision_mask = 12287
+collision_mask = 4094
 script = ExtResource("1_ssge5")
 
 [node name="PlatformSprite" type="AnimatedSprite2D" parent="." unique_id=778302891]
@@ -73,9 +78,28 @@ frame_progress = 0.08192035
 shape = SubResource("RectangleShape2D_xxo1a")
 
 [node name="PlayerCollider" type="AnimatableBody2D" parent="." unique_id=1127989555]
+process_priority = 10
 position = Vector2(0, -8)
+collision_layer = 8193
 collision_mask = 0
+sync_to_physics = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollider" unique_id=814982848]
 shape = SubResource("RectangleShape2D_34fct")
+one_way_collision = true
 debug_color = Color(1, 0, 1, 0.50200003)
+
+[node name="Hazard" type="Area2D" parent="." unique_id=1781351221]
+collision_layer = 0
+collision_mask = 4096
+script = ExtResource("3_34fct")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard" unique_id=1125053292]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_a8dyt")
+debug_color = Color(1, 0, 0, 0.50200003)
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1112687629]
+process_priority = 11
+target_position = Vector2(18, 0)
+collision_mask = 8206
