@@ -20,7 +20,6 @@ music = ExtResource("2_rkisb")
 music2P = ExtResource("3_0b10k")
 animal1 = 11
 animal2 = 12
-defaultRightBoundry = 11008
 defaultBottomBoundry = 1664
 
 [node name="08-WoodGadget" parent="." unique_id=391094276 instance=ExtResource("4_un5s1")]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://da47pd80u7kac"]
+[gd_scene format=3 uid="uid://da47pd80u7kac"]
 
 [ext_resource type="Texture2D" uid="uid://dd3h6qs42ia2p" path="res://Graphics/Backgrounds/WGZ/WGZ_BG.png" id="1_4hq0v"]
 [ext_resource type="Script" uid="uid://b7uf2e51efe40" path="res://Scripts/Backgrounds/WGZ_Parallax.gd" id="1_cqcnr"]
@@ -16,41 +16,48 @@ gradient = SubResource("Gradient_vjwa3")
 fill_from = Vector2(0, 0.65)
 fill_to = Vector2(0, 1)
 
-[node name="08-WoodGadget" type="ParallaxBackground"]
+[node name="08-WoodGadget" type="ParallaxBackground" unique_id=1748764028]
+scroll_base_scale = Vector2(1, 0.25)
 script = ExtResource("1_cqcnr")
 
-[node name="ParallaxLayer" type="ParallaxLayer" parent="."]
-motion_scale = Vector2(0.12, 0.25)
+[node name="ParallaxLayer" type="ParallaxLayer" parent="." unique_id=874206298]
+motion_scale = Vector2(0.12, 1)
 motion_mirroring = Vector2(512, 0)
 
-[node name="TextureRect" type="TextureRect" parent="ParallaxLayer"]
+[node name="TextureRect" type="TextureRect" parent="ParallaxLayer" unique_id=1003055675]
 offset_right = 512.0
 offset_bottom = 184.0
 texture = SubResource("GradientTexture2D_x0tsl")
 
-[node name="TextureRect3" type="TextureRect" parent="ParallaxLayer"]
+[node name="TextureRect3" type="TextureRect" parent="ParallaxLayer" unique_id=1990647078]
 offset_top = 104.0
 offset_right = 512.0
 offset_bottom = 200.0
 texture = ExtResource("1_x62de")
 stretch_mode = 1
 
-[node name="Clouds1" type="ParallaxLayer" parent="."]
-motion_scale = Vector2(0.5, 0.25)
+[node name="ColorRect" type="ColorRect" parent="ParallaxLayer" unique_id=1483140621]
+offset_top = 184.0
+offset_right = 512.0
+offset_bottom = 240.0
+color = Color(0, 0.13333334, 0.13333334, 1)
+
+[node name="Clouds1" type="ParallaxLayer" parent="." unique_id=1819062811]
+motion_scale = Vector2(0.5, 1)
 motion_mirroring = Vector2(512, 0)
 
-[node name="TextureRect" type="TextureRect" parent="Clouds1"]
+[node name="TextureRect" type="TextureRect" parent="Clouds1" unique_id=297031991]
 offset_top = 16.0
 offset_right = 512.0
 offset_bottom = 48.0
 texture = ExtResource("1_g5rty")
 stretch_mode = 1
 
-[node name="Clouds2" type="ParallaxLayer" parent="."]
-motion_scale = Vector2(0.25, 0.25)
+[node name="Clouds2" type="ParallaxLayer" parent="." unique_id=1339091948]
+motion_scale = Vector2(0.25, 1)
 motion_mirroring = Vector2(512, 0)
 
-[node name="TextureRect" type="TextureRect" parent="Clouds2"]
+[node name="TextureRect" type="TextureRect" parent="Clouds2" unique_id=1546062872]
 offset_top = 56.0
 offset_right = 512.0
 offset_bottom = 72.0
@@ -58,11 +65,11 @@ texture = ExtResource("2_7atag")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Clouds3" type="ParallaxLayer" parent="."]
-motion_scale = Vector2(0.125, 0.25)
+[node name="Clouds3" type="ParallaxLayer" parent="." unique_id=131163106]
+motion_scale = Vector2(0.125, 1)
 motion_mirroring = Vector2(512, 0)
 
-[node name="TextureRect" type="TextureRect" parent="Clouds3"]
+[node name="TextureRect" type="TextureRect" parent="Clouds3" unique_id=1661402454]
 offset_top = 80.0
 offset_right = 512.0
 offset_bottom = 96.0
@@ -70,12 +77,12 @@ texture = ExtResource("3_2v1bw")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="ForestFar" type="ParallaxLayer" parent="."]
-position = Vector2(0, 192)
-motion_scale = Vector2(0.25, 0.25)
+[node name="ForestFar" type="ParallaxLayer" parent="." unique_id=486640859]
+position = Vector2(0, 228)
+motion_scale = Vector2(0.25, 1)
 motion_mirroring = Vector2(512, 0)
 
-[node name="TextureRect" type="TextureRect" parent="ForestFar"]
+[node name="TextureRect" type="TextureRect" parent="ForestFar" unique_id=2081904580]
 offset_top = 24.0
 offset_right = 512.0
 offset_bottom = 1048.0
@@ -83,7 +90,7 @@ texture = ExtResource("1_4hq0v")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="TextureRect2" type="TextureRect" parent="ForestFar"]
+[node name="TextureRect2" type="TextureRect" parent="ForestFar" unique_id=311356695]
 offset_top = -56.0
 offset_right = 512.0
 offset_bottom = 24.0
